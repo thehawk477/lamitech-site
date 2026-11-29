@@ -643,6 +643,7 @@ ol.steps p{margin:0;color:var(--muted);font-size:15px}
 .ct-status.ok{padding:14px;border-radius:12px;border:1px solid var(--ok);color:#bbf7d0;background:rgba(52,211,153,.08)}
 .ct-status.bad{padding:14px;border-radius:12px;border:1px solid #fca5a5;color:#fecaca;background:rgba(252,165,165,.08)}
 .ct-status a{color:inherit}
+.ct-fb{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.ct-fb .btn{flex:1 1 160px;justify-content:center}
 .ct-err-sum{padding:12px 14px;border:1px solid #fca5a5;border-radius:12px;color:#fecaca;margin-bottom:14px;font-weight:600}
 .ct-err-sum:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 @media (max-width:860px){.ct-grid{grid-template-columns:1fr}}
@@ -2020,9 +2021,14 @@ document.addEventListener('click',function(e){
       })
       .catch(function(){
         status.className='ct-status bad'; status.innerHTML='';
-        status.appendChild(document.createTextNode('Sorry, that didn\'t go through. Please text me at '));
-        var a=document.createElement('a'); a.href='sms:+18572441258'; a.textContent='(857) 244-1258'; status.appendChild(a);
-        status.appendChild(document.createTextNode(' or email lamitechrepair@gmail.com.'));
+        status.appendChild(document.createTextNode('The form couldn\'t send right now. Your message is still here: tap a button to send it by text or email instead.'));
+        var body=msg.value.trim()+((name.value.trim())?'\n\n'+name.value.trim():'')+((phone.value.trim())?'\n'+phone.value.trim():'')+((email.value.trim())?'\n'+email.value.trim():'');
+        var row=document.createElement('div'); row.className='ct-fb';
+        var t=document.createElement('a'); t.className='btn primary'; t.href='sms:+18572441258?&body='+encodeURIComponent(body); t.textContent='Send by text';
+        var m=document.createElement('a'); m.className='btn ghost'; m.href='mailto:lamitechrepair@gmail.com?subject='+encodeURIComponent('Repair question from the website')+'&body='+encodeURIComponent(body); m.textContent='Send by email';
+        row.appendChild(t); row.appendChild(m); status.appendChild(row);
+        var p2=document.createElement('p'); p2.style.margin='10px 0 0'; p2.style.fontWeight='400'; p2.textContent='Or text (857) 244-1258, or email lamitechrepair@gmail.com.'; status.appendChild(p2);
+        if(typeof gtag==='function') gtag('event','contact_form_failed');
       })
       .then(function(){ send.disabled=false; send.textContent='Send message'; });
   });
