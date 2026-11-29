@@ -1977,13 +1977,13 @@ document.addEventListener('click',function(e){
   track.addEventListener('scroll',function(){ window.requestAnimationFrame(upd); },{passive:true});
   window.addEventListener('resize',upd); upd();
 })();
-/* Contact form: email or phone required, sends through FormSubmit to my inbox */
+/* Contact form: email or phone required, sends through Web3Forms to my inbox */
 (function(){
   var f=document.getElementById('ctForm'); if(!f) return;
   var name=f.querySelector('#ctName'), email=f.querySelector('#ctEmail'), phone=f.querySelector('#ctPhone'), msg=f.querySelector('#ctMsg'),
       honey=f.querySelector('#ctHoney'), send=f.querySelector('#ctSend'), status=f.querySelector('#ctStatus'), sum=f.querySelector('#ctErrSum');
   var E={email:f.querySelector('#ctEmailErr'),phone:f.querySelector('#ctPhoneErr'),reach:f.querySelector('#ctReachErr'),msg:f.querySelector('#ctMsgErr')};
-  var ENDPOINT='https://formsubmit.co/ajax/lamitechrepair@gmail.com';
+  var ENDPOINT='https://api.web3forms.com/submit', W3F_KEY='88e78d6d-1286-4bbd-85d5-f524b300db92';
   function setErr(input,el,text){ el.textContent=text; if(input){ if(text) input.setAttribute('aria-invalid','true'); else input.removeAttribute('aria-invalid'); } }
   function digits(v){ return v.replace(/\D/g,''); }
   function validate(){
@@ -2007,9 +2007,9 @@ document.addEventListener('click',function(e){
     }
     sum.hidden=true;
     if(honey.value){ status.className='ct-status ok'; status.textContent='Thanks! Your message was sent.'; f.reset(); return; }
-    var data={name:name.value.trim()||'(not given)',email:email.value.trim()||'(not given)',phone:phone.value.trim()||'(not given)',message:msg.value.trim(),
-      _subject:'New repair message from lamitechrepair.com',_template:'table',_captcha:'false'};
-    if(email.value.trim()) data._replyto=email.value.trim();
+    var data={access_key:W3F_KEY,subject:'New repair message from lamitechrepair.com',from_name:'Lami Tech Repair website',
+      name:name.value.trim()||'(not given)',phone:phone.value.trim()||'(not given)',message:msg.value.trim()};
+    if(email.value.trim()){ data.email=email.value.trim(); data.replyto=email.value.trim(); }
     send.disabled=true; send.textContent='Sending...';
     fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
       .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ return {ok:r.ok,j:j}; }); })
