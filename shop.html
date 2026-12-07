@@ -15,12 +15,12 @@
 <meta name="theme-color" content="#0b1422">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Buy &amp; Sell Consoles and Controllers | Lami Tech Repair</title>
-<meta name="description" content="I buy electronics in any condition and sell repaired, cleaned and tested consoles and controllers. Cash or Zelle. Peabody, MA.">
+<meta name="description" content="I buy electronics in any condition and sell repaired, cleaned and tested consoles and controllers. Peabody, MA.">
 <link rel="canonical" href="https://www.lamitechrepair.com/shop">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Lami Tech Repair">
 <meta property="og:title" content="Buy &amp; Sell Consoles and Controllers | Lami Tech Repair">
-<meta property="og:description" content="I buy electronics in any condition and sell repaired, cleaned and tested consoles and controllers. Cash or Zelle. Peabody, MA.">
+<meta property="og:description" content="I buy electronics in any condition and sell repaired, cleaned and tested consoles and controllers. Peabody, MA.">
 <meta property="og:url" content="https://www.lamitechrepair.com/shop">
 <meta property="og:image" content="https://www.lamitechrepair.com/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -239,7 +239,14 @@ button.btn{cursor:pointer;font-family:"Geist",system-ui,sans-serif}
 .rules ol{margin:0 0 14px;padding-left:22px;display:grid;gap:8px}
 .rules li{color:var(--muted);font-size:15px}.rules li b{color:var(--fg)}
 details.rules-d{background:var(--panel);border:1px solid var(--line);border-radius:14px;margin:14px 0;padding:0 16px}
-details.rules-d summary{cursor:pointer;font-weight:700;padding:12px 0;min-height:44px;display:flex;align-items:center}
+details.rules-d summary{cursor:pointer;font-weight:700;padding:12px 0;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none}
+details.rules-d summary::-webkit-details-marker{display:none}
+details.rules-d summary::after{content:"";flex:none;width:9px;height:9px;border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(45deg) translate(-2px,-2px);transition:transform .15s}
+details.rules-d[open] summary::after{transform:rotate(-135deg) translate(-2px,-2px)}
+@media (prefers-reduced-motion:reduce){details.rules-d summary::after{transition:none}}
+.lock{margin:2px 0 8px;color:var(--muted);font-size:14px}
+.lock.ok{display:none}
+.agree input:disabled{cursor:not-allowed;opacity:.5}
 details.rules-d[open] summary{border-bottom:1px solid var(--line);margin-bottom:12px}
 .agree{display:flex;align-items:flex-start;gap:12px;min-height:44px;padding:8px 0;cursor:pointer;color:var(--fg)}
 .agree input{width:24px;height:24px;flex:none;margin:2px 0 0;accent-color:var(--accent)}
@@ -330,7 +337,7 @@ details.rules-d[open] summary{border-bottom:1px solid var(--line);margin-bottom:
 </header>
 <main class="page townp" id="main">
   <h1>Buy &amp; sell.</h1>
-  <p class="lede">I buy electronics in any condition, from consoles and controllers to phones, and I sell the ones I've repaired, cleaned and tested. Cash or Zelle.</p>
+  <p class="lede">I buy electronics in any condition, from consoles and controllers to phones, and I sell the ones I've repaired, cleaned and tested.</p>
   <nav aria-label="Jump to a section"><ul class="near"><li><a href="#for-sale">For sale</a></li><li><a href="#sell">Sell me your device</a></li></ul></nav>
 
   <section class="shop-sec" id="for-sale" aria-labelledby="sale-h">
@@ -358,7 +365,8 @@ details.rules-d[open] summary{border-bottom:1px solid var(--line);margin-bottom:
             <li><b>I can say no to any deal.</b> I won't buy anything I think is stolen, and I may report it to the police.</li>
           </ol></div>
     </details>
-    <label class="agree" for="sellAgree"><input type="checkbox" id="sellAgree"> <span>I've read and agree to the rules for selling.</span></label>
+    <label class="agree" for="sellAgree"><input type="checkbox" id="sellAgree" disabled aria-describedby="sellLock"> <span>I've read and agree to the rules for selling.</span></label>
+    <p class="lock" id="sellLock">Open the rules above first, then you can agree.</p>
     <p class="err" id="sellAgreeErr" role="alert"></p>
     <form class="sform" id="sellForm" novalidate>
       <label for="sWhat">What are you selling?</label>
@@ -380,9 +388,9 @@ details.rules-d[open] summary{border-bottom:1px solid var(--line);margin-bottom:
         <div><label for="sTown">Your town (optional)</label><input id="sTown" type="text" autocomplete="address-level2" maxlength="40"></div>
       </div>
       <p class="err" id="sellErr" role="alert"></p>
-      <div class="acts"><button class="btn primary" type="submit">Text it to me</button></div>
+      <div class="acts"><button class="btn primary" type="submit" data-via="text">Text it to me</button><button class="btn ghost" type="submit" data-via="email">Email it to me</button></div>
       <div class="fb" id="sellFb" hidden>
-        <p><b>Your text app should open.</b> Didn't? Copy this and text it to (857) 244-1258, or email it.</p>
+        <p><b>Your text or email app should open.</b> Didn't? Copy this and text it to (857) 244-1258, or email it.</p>
         <label for="sMsg" class="vh">Your message</label>
         <textarea class="msgbox" id="sMsg" readonly rows="4"></textarea>
         <div class="acts"><button class="btn ghost" type="button" id="sCopy">Copy</button><a class="btn ghost" id="sMail" href="mailto:lamitechrepair@gmail.com">Email it</a></div>
@@ -434,29 +442,30 @@ details.rules-d[open] summary{border-bottom:1px solid var(--line);margin-bottom:
   <div class="box">
     <div class="dh"><h2 id="buyTitle">Buy this</h2><button class="x" type="button" data-close aria-label="Close">&times;</button></div>
     <div id="buyStep1">
-      <p class="hint" style="margin-top:10px">Read the rules first. You have to agree before you can message me.</p>
-      <div class="rules" style="margin-top:12px"><ol>
+      <p class="hint" style="margin-top:10px">Open and read the rules. You have to agree before you can message me.</p>
+      <details class="rules-d" id="buyRules"><summary>Rules for buying from me</summary><div class="rules"><ol>
             <li><b>Tested before sale.</b> Any flaws are listed with the price.</li>
             <li><b>The listed price is the price.</b> Cash or Zelle when you pick it up.</li>
             <li><b>Test it at pickup.</b> Try it in front of me before you pay.</li>
             <li><b>30-day guarantee.</b> If it stops working because of a defect, I fix it free. If I can't fix it, I refund you.</li>
             <li><b>Not covered:</b> drops, cracks, liquid, or problems caused by someone else opening or repairing it after the sale.</li>
             <li><b>Reset and clean.</b> Every device is factory reset, with no one else's account or data on it.</li>
-          </ol></div>
-      <label class="agree" for="buyAgree"><input type="checkbox" id="buyAgree"> <span>I've read and agree to the rules for buying.</span></label>
+          </ol></div></details>
+      <label class="agree" for="buyAgree"><input type="checkbox" id="buyAgree" disabled aria-describedby="buyLock"> <span>I've read and agree to the rules for buying.</span></label>
+      <p class="lock" id="buyLock">Open the rules above first, then you can agree.</p>
       <p class="err" id="buyErr1" role="alert"></p>
       <div class="acts"><button class="btn primary" type="button" id="buyNext">Continue</button></div>
       <p class="hint">Full rules: <a href="/legal#terms">Terms of Service</a>.</p>
     </div>
     <div id="buyStep2" hidden>
       <div class="sum"><p id="buyName"></p><p class="price" id="buyPrice"></p></div>
-      <p>Tap below and your text app opens with the message ready. Pickup is free within 5 miles of Peabody.</p>
-      <div class="acts"><a class="btn primary" id="buySms" href="sms:+18572441258">Text me to buy</a></div>
+      <p>Text or email me. Your app opens with the message ready. Pickup is free within 5 miles of Peabody.</p>
+      <div class="acts"><a class="btn primary" id="buySms" href="sms:+18572441258">Text me to buy</a><a class="btn ghost" id="buyMail2" href="mailto:lamitechrepair@gmail.com">Email me to buy</a></div>
       <div class="fb">
-        <p>On a computer? Copy this and text it to (857) 244-1258, or email it.</p>
+        <p>Neither app opened? Copy this and send it to (857) 244-1258.</p>
         <label for="buyMsg" class="vh">Your message</label>
         <textarea class="msgbox" id="buyMsg" readonly rows="4"></textarea>
-        <div class="acts"><button class="btn ghost" type="button" id="buyCopy">Copy</button><a class="btn ghost" id="buyMail" href="mailto:lamitechrepair@gmail.com">Email it</a></div>
+        <div class="acts"><button class="btn ghost" type="button" id="buyCopy">Copy</button></div>
       </div>
       <p class="hint">Nothing is sent from this page. Your text or email app sends it.</p>
     </div>
@@ -511,20 +520,22 @@ var ITEMS=[
 
   /* Buy dialog */
   var d=$('buyDlg'), cur=null, opener=null;
+  function lockUntilOpen(det,box,note){ det.addEventListener('toggle',function(){ if(det.open){ box.disabled=false; note.classList.add('ok'); } }); }
+  lockUntilOpen($('buyRules'),$('buyAgree'),$('buyLock'));
   function step(n){ $('buyStep1').hidden=n!==1; $('buyStep2').hidden=n!==2; (n===1?$('buyAgree'):$('buySms')).focus(); }
   function openBuy(i,btn){
     var items=window.ITEMS||ITEMS; cur=items[i]; opener=btn;
-    $('buyAgree').checked=false; $('buyErr1').textContent='';
+    $('buyAgree').checked=false; $('buyAgree').disabled=true; $('buyLock').classList.remove('ok'); $('buyRules').open=false; $('buyErr1').textContent='';
     if(d.showModal) d.showModal(); else d.setAttribute('open','');
     step(1);
   }
   $('buyNext').addEventListener('click',function(){
-    if(!$('buyAgree').checked){ $('buyErr1').textContent='Please check the box to agree to the rules first.'; $('buyAgree').focus(); return; }
+    if(!$('buyAgree').checked){ if(!$('buyRules').open){ $('buyErr1').textContent='Please open and read the rules first.'; $('buyRules').querySelector('summary').focus(); return; } $('buyErr1').textContent='Please check the box to agree to the rules first.'; $('buyAgree').focus(); return; }
     $('buyErr1').textContent='';
     var msg='Hi Lami Tech Repair, I want to buy the '+cur.name+' for '+money(cur.price)+'. I read and agree to your buying rules.';
     $('buyName').textContent=cur.name; $('buyPrice').textContent=money(cur.price);
     $('buySms').href=sms(msg); $('buyMsg').value=msg;
-    $('buyMail').href='mailto:'+EMAIL+'?subject='+encodeURIComponent('Buying: '+cur.name)+'&body='+encodeURIComponent(msg);
+    $('buyMail2').href='mailto:'+EMAIL+'?subject='+encodeURIComponent('Buying: '+cur.name)+'&body='+encodeURIComponent(msg);
     step(2);
   });
   $('buyAgree').addEventListener('change',function(){ if(this.checked) $('buyErr1').textContent=''; });
@@ -535,10 +546,11 @@ var ITEMS=[
 
   /* Sell form */
   var det=$('sellRules'), ag=$('sellAgree');
+  lockUntilOpen(det,ag,$('sellLock'));
   ag.addEventListener('change',function(){ if(this.checked) $('sellAgreeErr').textContent=''; });
   $('sellForm').addEventListener('submit',function(e){
     e.preventDefault();
-    if(!ag.checked){ det.open=true; $('sellAgreeErr').textContent='Please read the rules and check the box to agree first.'; ag.focus(); return; }
+    if(!ag.checked){ if(!det.open){ det.open=true; $('sellAgreeErr').textContent='Please read the rules first, then check the box to agree.'; det.querySelector('summary').focus(); return; } $('sellAgreeErr').textContent='Please check the box to agree to the rules first.'; ag.focus(); return; }
     var what=$('sWhat').value, name=$('sName').value.trim();
     if(!what){ $('sellErr').textContent="Pick what you're selling."; $('sWhat').focus(); return; }
     $('sellErr').textContent='';
@@ -549,7 +561,8 @@ var ITEMS=[
       ' I read and agree to your selling rules.';
     $('sMsg').value=msg; $('sMail').href='mailto:'+EMAIL+'?subject='+encodeURIComponent('Selling a device')+'&body='+encodeURIComponent(msg);
     $('sellFb').hidden=false;
-    window.location.href=sms(msg);
+    var via=(e.submitter&&e.submitter.getAttribute('data-via'))||'text';
+    window.location.href=via==='email'?$('sMail').href:sms(msg);
   });
   $('sCopy').addEventListener('click',function(){ copyFrom(this,$('sMsg')); });
 
