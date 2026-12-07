@@ -342,8 +342,7 @@ input.invalid,textarea.invalid{border-color:#f87171!important;box-shadow:0 0 0 2
 .gal img{display:block;width:100%;height:260px;object-fit:cover}
 .gal figcaption{padding:10px 12px 12px;font-size:14px;line-height:1.45;color:var(--muted)}
 @media (max-width:900px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:640px){.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-inline:-16px;padding:0 16px 8px;scrollbar-width:none}.gal::-webkit-scrollbar{display:none}.gal li{flex:0 0 78%;scroll-snap-align:start}.gal img{height:300px}}
-.gal-hint{display:none;color:var(--muted);font-size:14px;margin:10px 0 0}@media (max-width:640px){.gal-hint{display:block}}
+@media (max-width:640px){.gal{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.gal img{height:170px}.gal figcaption{font-size:13px;padding:8px 10px 10px}}
 .band h2{font-size:clamp(38px,5.4vw,60px);font-weight:700;letter-spacing:-.035em;line-height:1.04;margin-bottom:12px}
 .lede{color:var(--muted);max-width:46ch;margin:0 0 40px;font-size:clamp(18px,1.8vw,21px);line-height:1.45;font-weight:500}
 .band > .wrap > .eyebrow,.band > .wrap > h2,.band > .wrap > .lede{text-align:center;margin-inline:auto}
@@ -458,6 +457,21 @@ table.prices{width:100%;border-collapse:collapse;min-width:560px;font-variant-nu
 .prices .mine{font:800 24px/1 var(--display);color:var(--accent);white-space:nowrap}
 .prices .soon{color:var(--muted);font-size:14px;white-space:nowrap}
 .prices .save{color:#86efac;font-weight:600;white-space:nowrap}
+@media (max-width:640px){
+ .price-wrap{overflow:visible;border:0;background:none}
+ table.prices{min-width:0;display:block}
+ .prices thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+ .prices tbody{display:grid;gap:12px;width:100%;min-width:0}
+ .prices tr{min-width:0}
+ .prices caption{display:block}
+ .prices tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 10px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
+ .prices td{display:block;padding:0;border:0!important;white-space:normal!important;min-width:0;overflow-wrap:anywhere}
+ .prices td.svc{grid-column:1/-1;padding-bottom:6px;border-bottom:1px solid var(--line)!important;margin-bottom:2px}
+ .prices td[data-l]::before{content:attr(data-l);display:inline-block;width:100%;font:600 12px var(--body);color:var(--muted);text-decoration:none;margin-bottom:4px}
+ .prices .shop{display:block}
+ .prices .shop::before{text-decoration:none}
+ .prices .mine{font-size:22px}
+}
 .deal{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin-top:20px;padding:18px 20px;border:1px dashed var(--accent);border-radius:12px}
 .deal b{font:800 20px var(--display)}
 .deal span{color:var(--muted);font-size:15px}
@@ -682,7 +696,8 @@ ol.steps p{margin:0;color:var(--muted);font-size:15px}
 .rv-also{text-align:center;color:var(--muted);margin:14px 0 0}
 .rv-also a{color:var(--fg);display:inline-block;padding-block:3px}
 @media (max-width:900px){.rv-track{grid-auto-columns:minmax(260px,calc((100% - 16px)/2))}}
-@media (max-width:600px){.rv-nav{display:none}.rv-carousel{grid-template-columns:minmax(0,1fr)}.rv-track{grid-auto-columns:86%}.rv-top{padding:20px}}
+@media (max-width:600px){.rv-nav{display:none}.rv-carousel{grid-template-columns:minmax(0,1fr)}.rv-track{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:minmax(0,1fr);overflow:visible;scroll-snap-type:none}.rv-top{padding:20px}.rv-track.short>li:nth-child(n+5){display:none}div.rv-more{display:flex}}
+.rv-more{display:none;justify-content:center;margin-top:12px}.rv-more .btn{cursor:pointer}
 @media (prefers-reduced-motion:reduce){.rv-track{scroll-behavior:auto}}
 @media (forced-colors:active){.rv-card,.rv-top{border:1px solid CanvasText}.rv-ring{border:2px solid CanvasText}}
 /* Coming soon, compact */
@@ -856,7 +871,7 @@ html.locked{overflow:hidden}
 <header>
   <div class="wrap">
     <a class="brand" href="#top" aria-label="Lami Tech Repair, back to top"><svg aria-hidden="true"><use href="#logo"/></svg><span>Lami Tech <b>Repair</b></span></a>
-    <nav class="hnav" aria-label="Main"><a href="#fix">Repairs</a><a href="#prices">Prices</a><a href="#buying">Buy &amp; sell</a><a href="#reviews">Reviews</a></nav>
+    <nav class="hnav" aria-label="Main"><a href="#fix">Repairs</a><a href="#prices">Prices</a><a href="/shop">Buy &amp; sell</a><a href="#reviews">Reviews</a></nav>
     <a class="nav-quote" href="#fix">Get a quote</a>
     <a class="nav-call" href="tel:+18572441258">(857)&nbsp;244&#8209;1258</a>
     <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menuPanel"><span class="bars" aria-hidden="true"><i></i></span><span class="lbl">Menu</span></button>
@@ -884,7 +899,7 @@ html.locked{overflow:hidden}
           <li><a href="mailto:lamitechrepair@gmail.com">Email me</a></li>
         </ul></div>
         <div class="mcol"><h2 class="mh" id="mh4">More</h2><ul aria-labelledby="mh4">
-          <li><a href="#buying">Buy &amp; sell</a></li>
+          <li><a href="/shop">Buy &amp; sell</a></li>
           <li><a href="/legal#terms">Repair &amp; pickup rules</a></li>
           <li><a href="/legal#terms">Terms of Service</a></li>
           <li><a href="/legal#privacy">Privacy Policy</a></li>
@@ -972,16 +987,16 @@ html.locked{overflow:hidden}
           <caption class="vh">Repair prices: typical price, my starting price, and what you save</caption>
           <thead><tr><th scope="col">Repair</th><th scope="col">Typical price</th><th scope="col">My price</th><th scope="col">You save</th></tr></thead>
           <tbody>
-            <tr><td class="svc"><b>Console deep clean</b><span>PS5 (any model) or Xbox Series X|S. Fan, heatsink and vents. Xbox also gets fresh thermal paste.</span></td><td class="shop">$119 to $200</td><td class="mine">$70+</td><td class="save">Often $49+</td></tr>
-            <tr><td class="svc"><b>Bumper repair</b><span>Any PlayStation or Xbox controller.</span></td><td class="shop">Varies</td><td class="mine">$25+</td><td class="save">Varies</td></tr>
-            <tr><td class="svc"><b>Battery replacement</b><span>Any PlayStation or Xbox controller with a built-in battery. Battery included.</span></td><td class="shop">Varies</td><td class="mine">$40+</td><td class="save">Varies</td></tr>
-            <tr><td class="svc"><b>Stick drift cleaning</b><span>Any PlayStation or Xbox controller. One or both sticks. Cleaning only, no stick replacement. <a href="/drift-test">Test yours for drift</a>.</span></td><td class="shop">Varies</td><td class="mine">$30+</td><td class="save">Varies</td></tr>
-            <tr><td class="svc"><b>Soldering and board repair</b><span>HDMI ports, charging ports.</span></td><td class="shop">$80 to $150</td><td class="soon">Coming soon</td><td class="save">Soon</td></tr>
+            <tr><td class="svc"><b>Console deep clean</b><span>PS5 (any model) or Xbox Series X|S. Fan, heatsink and vents. Xbox also gets fresh thermal paste.</span></td><td class="shop" data-l="Typical">$119 to $200</td><td class="mine" data-l="My price">$70+</td><td class="save" data-l="You save">Often $49+</td></tr>
+            <tr><td class="svc"><b>Bumper repair</b><span>Any PlayStation or Xbox controller.</span></td><td class="shop" data-l="Typical">Varies</td><td class="mine" data-l="My price">$25+</td><td class="save" data-l="You save">Varies</td></tr>
+            <tr><td class="svc"><b>Battery replacement</b><span>Any PlayStation or Xbox controller with a built-in battery. Battery included.</span></td><td class="shop" data-l="Typical">Varies</td><td class="mine" data-l="My price">$40+</td><td class="save" data-l="You save">Varies</td></tr>
+            <tr><td class="svc"><b>Stick drift cleaning</b><span>Any PlayStation or Xbox controller. One or both sticks. Cleaning only, no stick replacement. <a href="/drift-test">Test yours for drift</a>.</span></td><td class="shop" data-l="Typical">Varies</td><td class="mine" data-l="My price">$30+</td><td class="save" data-l="You save">Varies</td></tr>
+            <tr><td class="svc"><b>Soldering and board repair</b><span>HDMI ports, charging ports.</span></td><td class="shop" data-l="Typical">$80 to $150</td><td class="soon" data-l="My price">Coming soon</td><td class="save" data-l="You save">Soon</td></tr>
           </tbody>
         </table>
       </div>
       <p class="fine">"+" is the starting price. It only goes up if you need a part, and I text you first. Drift is a cleaning fix, one price for one or both sticks. Edge and Elite: priced after I see them. Pay cash or Zelle when it's done.</p>
-      <p class="fine">Full details for each repair: <a href="/ps5-repair">PS5</a> &middot; <a href="/xbox-repair">Xbox</a> &middot; <a href="/ps5-controller-repair">PS5 controller</a> &middot; <a href="/xbox-controller-repair">Xbox controller</a></p>
+      <p class="fine">Full details: <a href="/consoles">Consoles</a> &middot; <a href="/controllers">Controllers</a></p>
       <details class="method"><summary>Where the "typical" prices come from</summary>
         <p>Prices other repair shops post online, checked November 2026. Shops change prices often, so treat these as a rough guide.</p>
         <ul>
@@ -1004,7 +1019,7 @@ html.locked{overflow:hidden}
       </ol>
       <div class="how-more">
         <p><b>Looking for something else?</b></p>
-        <div class="how-btns"><a class="btn ghost" href="#fix">Get a repair quote</a><button class="btn ghost" type="button" data-bs="sell">Sell me a device</button><button class="btn ghost" type="button" data-bs="buy">Buy from me</button></div>
+        <div class="how-btns"><a class="btn ghost" href="#fix">Get a repair quote</a><a class="btn ghost" href="/shop#sell">Sell me a device</a><a class="btn ghost" href="/shop#for-sale">See what's for sale</a></div>
       </div>
       <p class="fine">Farther than 5 miles? <a href="#pcForm">See what pickup costs from your town</a>.</p>
     </div>
@@ -1023,7 +1038,6 @@ html.locked{overflow:hidden}
         <li><figure><img src="/img/work-console-strip.webp" width="1200" height="900" loading="lazy" decoding="async" alt="A PlayStation console fully stripped down, with the fan, hard drive, heatsink and copper heat pipes separated for cleaning"><figcaption>PlayStation deep clean.</figcaption></figure></li>
         <li><figure><img src="/img/work-ps3-open.webp" width="1200" height="900" loading="lazy" decoding="async" alt="An original PS3 with the top cover removed, showing the power supply and the metal heatsink brackets"><figcaption>PS3 opened for diagnosis.</figcaption></figure></li>
       </ul>
-      <p class="gal-hint" aria-hidden="true">Swipe for more &rsaquo;</p>
     </div>
   </section>
 
@@ -1083,7 +1097,7 @@ html.locked{overflow:hidden}
       </div>
       <div class="rv-carousel">
         <button class="rv-nav" type="button" id="rvPrev" aria-controls="rvTrack" aria-label="Previous reviews"><span aria-hidden="true">&lsaquo;</span></button>
-        <ul class="rv-track" id="rvTrack" tabindex="0" aria-label="Customer reviews. Scroll sideways for more.">
+        <ul class="rv-track short" id="rvTrack" tabindex="0" aria-label="Customer reviews">
           <li class="rv-card">
             <div class="rv-who"><span class="rv-av" aria-hidden="true">C</span><div><b>Chris L.</b><span>Google review &middot; Nov 2026</span></div></div>
             <div class="rv-stars" role="img" aria-label="5 out of 5 stars"><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg></div>
@@ -1171,6 +1185,7 @@ html.locked{overflow:hidden}
         </ul>
         <button class="rv-nav" type="button" id="rvNext" aria-controls="rvTrack" aria-label="Next reviews"><span aria-hidden="true">&rsaquo;</span></button>
       </div>
+      <div class="rv-more"><button class="btn ghost" type="button" id="rvMore" aria-controls="rvTrack" aria-expanded="false">Show all reviews</button></div>
       <p class="rv-also">Also on <a href="https://www.facebook.com/profile.php?id=61596750237914" target="_blank" rel="noopener">Facebook</a>, <a href="https://www.instagram.com/lamitechrepair/" target="_blank" rel="noopener">Instagram</a>, <a href="https://www.yelp.com/biz/lami-tech-repair-peabody" target="_blank" rel="noopener">Yelp</a> and <a href="https://nextdoor.com/page/lami-tech-repair-peabody-ma" target="_blank" rel="noopener">Nextdoor</a>.</p>
     </div>
   </section>
@@ -1179,7 +1194,7 @@ html.locked{overflow:hidden}
     <div class="wrap">
       <p class="eyebrow">Buy &amp; sell</p>
       <h2>Buy and sell.</h2>
-      <div class="bs-hero" id="rules">
+      <div class="bs-hero">
         <div class="bs-top"><span>Buy &amp; sell desk</span><span>Cash or Zelle</span></div>
         <h3>Got a broken PS5, Xbox, phone, or a drawer of old controllers?</h3>
         <p>Skip the marketplace back-and-forth and the selling fees. I buy electronics in any condition, from consoles and controllers to phones, and I sell the ones I've repaired, cleaned and tested.</p>
@@ -1188,8 +1203,8 @@ html.locked{overflow:hidden}
           <li><b>Controllers</b><span>Drifting, dead buttons, any brand.</span></li>
           <li><b>Paid on the spot</b><span>Cash or Zelle, once I've checked it in person.</span></li>
         </ul>
-        <div class="bs-btns"><button class="btn primary" type="button" data-bs="sell">Get an offer</button><button class="btn ghost" type="button" data-bs="buy">Buy from me</button></div>
-        <p class="bs-note">Nothing for sale right now. Tell me what you're looking for and I'll text you when I have one.</p>
+        <div class="bs-btns"><a class="btn primary" href="/shop#sell">Get an offer</a><a class="btn ghost" href="/shop#for-sale">See what's for sale</a></div>
+        <p class="bs-note">Everything I sell has a fixed price, is tested, and comes with a 30-day guarantee.</p>
       </div>
       <p class="fine">Meetups happen in a public place. Pickup, drop-off and meetups are free within 5 miles of Peabody. The full rules are in the <a href="/legal#terms-selling-a-device-to-me">Terms of Service</a>.</p>
     </div>
@@ -1295,8 +1310,8 @@ html.locked{overflow:hidden}
       <ul>
         <li><a href="#about">About me</a></li>
         <li><a href="#reviews">Reviews</a></li>
-        <li><a href="#buying">Buy &amp; sell</a></li>
-        <li><a href="#rules">Selling rules</a></li>
+        <li><a href="/shop">Buy &amp; sell</a></li>
+        <li><a href="/shop#sell">Selling rules</a></li>
         <li><a href="#area">Service area</a></li>
         <li><a href="#faq">FAQ</a></li>
       </ul>
@@ -1321,66 +1336,6 @@ html.locked{overflow:hidden}
 </footer>
 
 
-<dialog id="bsDlg" aria-labelledby="bsTitle">
-  <div class="dlg">
-    <div class="dlg-head">
-      <h2 id="bsTitle">Sell me your device</h2>
-      <button class="x" type="button" data-close aria-label="Close">&times;</button>
-    </div>
-    <div id="bsStep1">
-      <p class="bs-sub" id="bsSub1">Read the rules first. You have to agree before you can send me anything.</p>
-      <div class="bs-rules" id="bsRulesSell"><ol>
-            <li><b>You must be 18 or older.</b> Under 18? A parent or guardian has to be there and make the sale.</li>
-            <li><b>Show a valid photo ID.</b> I write down your name, contact info, the device, its serial number, the price and the date. I don't keep a copy of your ID.</li>
-            <li><b>It has to be yours.</b> No stolen, borrowed or unpaid financed devices.</li>
-            <li><b>Remove your account first.</b> Sign out of PlayStation Network or Xbox. I can't buy a device that's banned or locked to an account.</li>
-            <li><b>Tell me every problem.</b> My offer is based on what you tell me. If I find something you didn't mention, I'll make a new offer before paying, and you can say no.</li>
-            <li><b>I check it, then I pay.</b> Cash or Zelle, right there.</li>
-            <li><b>I can say no to any deal.</b> I won't buy anything I think is stolen, and I may report it to the police.</li>
-          </ol></div>
-      <div class="bs-rules" id="bsRulesBuy" hidden><ol>
-            <li><b>Tested before sale.</b> Any flaws are listed with the price.</li>
-            <li><b>The listed price is the price.</b> Cash or Zelle when you pick it up.</li>
-            <li><b>Test it at pickup.</b> Try it in front of me before you pay.</li>
-            <li><b>30-day guarantee.</b> If it stops working because of a defect, I fix it free. If I can't fix it, I refund you.</li>
-            <li><b>Not covered:</b> drops, cracks, liquid, or problems caused by someone else opening or repairing it after the sale.</li>
-            <li><b>Reset and clean.</b> Every device is factory reset, with no one else's account or data on it.</li>
-          </ol></div>
-      <label class="agree"><input type="checkbox" id="bsAgree"> <span id="bsAgreeTxt">I've read and agree to the rules for selling.</span></label>
-      <p class="err" id="bsErr1" role="alert"></p>
-      <div class="dlg-actions"><button class="btn primary" type="button" id="bsNext">Continue</button></div>
-      <p class="hint">Full rules: <a href="/legal#terms-selling-a-device-to-me">Terms of Service</a>.</p>
-    </div>
-    <form id="bsStep2" novalidate hidden>
-      <div class="ho-grid">
-        <div><label for="bsWhat" id="bsWhatLbl">What are you selling?</label>
-          <select id="bsWhat">
-            <option value="">Choose one</option>
-            <option>PS5 (disc or digital)</option><option>PS5 Slim</option><option>PS5 Pro</option>
-            <option>Xbox Series X</option><option>Xbox Series S</option>
-            <option>PS5 controller (DualSense)</option><option>DualSense Edge</option>
-            <option>Xbox controller</option><option>Xbox Elite controller</option>
-            <option>Nintendo Switch</option><option>Phone (iPhone or Android)</option><option>Tablet or laptop</option>
-            <option>Something else</option>
-          </select></div>
-        <div><label for="bsPrice" id="bsPriceLbl">Price you have in mind (optional)</label><input id="bsPrice" type="text" inputmode="decimal" maxlength="12" autocomplete="off"></div>
-      </div>
-      <div class="other-box"><label for="bsInfo" id="bsInfoLbl">What's wrong with it? Tell me every problem.</label><textarea id="bsInfo" maxlength="500"></textarea></div>
-      <div class="ho-grid" style="margin-top:12px">
-        <div><label for="bsName">Your first name</label><input id="bsName" type="text" autocomplete="given-name" maxlength="40"></div>
-        <div><label for="bsTown">Your town (optional)</label><input id="bsTown" type="text" autocomplete="address-level2" maxlength="40"></div>
-      </div>
-      <p class="err" id="bsErr2" role="alert"></p>
-      <div class="dlg-actions"><button class="btn primary" type="submit">Text it to me</button><button class="btn ghost" type="button" id="bsBack">Back to rules</button></div>
-      <div class="bs-fb" id="bsFb" hidden>
-        <p><b>Your text app should open.</b> Didn't? Copy this and text it to (857) 244-1258, or email it.</p>
-        <textarea id="bsMsg" readonly rows="4"></textarea>
-        <div class="dlg-actions"><button class="btn ghost" type="button" id="bsCopy">Copy</button><a class="btn ghost" id="bsMail" href="mailto:lamitechrepair@gmail.com">Email it</a></div>
-      </div>
-      <p class="hint">Nothing is sent from this page. Your text or email app sends it.</p>
-    </form>
-  </div>
-</dialog>
 <dialog id="issueDlg" aria-labelledby="issueTitle">
   <div class="dlg">
     <div class="dlg-head">
@@ -1909,9 +1864,9 @@ document.addEventListener('click',function(e){
     {label:'Check the problem yourself',note:'1-minute self-check',go:'#fix',k:['diagnose','diagnosis','not sure','whats wrong','what is wrong','troubleshoot','troubleshooting','check','self check','help me figure','problem','fix it myself','safe mode','reset controller']},
     {label:'Prices',note:'Price list',go:'#prices',k:['price','prices','pricing','cost','costs','how much','quote','estimate','cheap','rate','rates']},
     {label:'Reviews',note:'What customers say',go:'#reviews',k:['review','reviews','rating','ratings','stars','testimonials','google reviews','yelp']},
-    {label:'Devices for sale',note:'Tested, 30-day guarantee',go:'#shop',k:['for sale','buy a ps5','buy ps5','buy xbox','used ps5','used xbox','refurbished','shop','store','buy a controller']},
-    {label:'Rules for buying and selling',note:'ID, age, guarantee',go:'#rules',k:['rules','policy','id','photo id','age','18','minor','stolen','serial','guardian']},
-    {label:'Sell me your broken console',note:'Cash or Zelle',go:'#buying',k:['sell','selling','buy','buying','cash','trade','trade in','broken console','sell controller','sell ps5','sell xbox','for parts']},
+    {label:'Devices for sale',note:'Tested, 30-day guarantee',go:'/shop#for-sale',k:['for sale','buy a ps5','buy ps5','buy xbox','used ps5','used xbox','refurbished','shop','store','buy a controller']},
+    {label:'Rules for buying and selling',note:'ID, age, guarantee',go:'/shop#sell',k:['rules','policy','id','photo id','age','18','minor','stolen','serial','guardian']},
+    {label:'Sell me your device',note:'Cash or Zelle',go:'/shop#sell',k:['sell','selling','buy','buying','cash','trade','trade in','broken console','sell controller','sell ps5','sell xbox','for parts']},
     {label:'Service area',note:'Pickup cost by town or ZIP',go:'#area',k:['area','service area','towns','where','location','near me','north shore','meet','meetup','pickup','pick up','drop off','dropoff','travel','delivery'].concat(TOWNS)},
     {label:'Questions and guarantee',note:'FAQ',go:'#faq',k:['faq','question','questions','guarantee','warranty','how long','time','payment','pay','zelle','venmo','refund']},
     {label:'Contact me',note:'Call, text or email',go:'#contact',k:['message','form','contact form','send message','email me','write','contact']},
@@ -1975,49 +1930,7 @@ document.addEventListener('click',function(e){
 })();
 </script>
 <script>
-/* Buy & sell window: agree to the rules first, then tell me what you want */
-(function(){
-  var d=document.getElementById('bsDlg'); if(!d||!d.showModal) return;
-  var mode='sell', opener=null, $=function(id){return document.getElementById(id);};
-  var T={sell:{t:'Sell me your device',a:"I've read and agree to the rules for selling.",w:'What are you selling?',p:'Price you have in mind (optional)',i:"What's wrong with it? Tell me every problem."},
-         buy:{t:'Buy from me',a:"I've read and agree to the rules for buying.",w:'What are you looking for?',p:'Your budget (optional)',i:'Anything else? Condition, color, storage, when you need it.'}};
-  function step(n){ $('bsStep1').hidden=n!==1; $('bsStep2').hidden=n!==2; (n===1?$('bsAgree'):$('bsWhat')).focus(); }
-  function open(m,btn){
-    mode=m; opener=btn; var t=T[m];
-    $('bsTitle').textContent=t.t; $('bsAgreeTxt').textContent=t.a; $('bsWhatLbl').textContent=t.w; $('bsPriceLbl').textContent=t.p; $('bsInfoLbl').textContent=t.i;
-    $('bsRulesSell').hidden=m!=='sell'; $('bsRulesBuy').hidden=m!=='buy';
-    $('bsAgree').checked=false; $('bsErr1').textContent=''; $('bsErr2').textContent=''; $('bsFb').hidden=true;
-    d.showModal(); step(1);
-  }
-  document.querySelectorAll('[data-bs]').forEach(function(b){ b.addEventListener('click',function(){ open(b.getAttribute('data-bs'),b); }); });
-  $('bsNext').addEventListener('click',function(){
-    if(!$('bsAgree').checked){ $('bsErr1').textContent='Please check the box to agree to the rules first.'; $('bsAgree').focus(); return; }
-    $('bsErr1').textContent=''; step(2);
-  });
-  $('bsAgree').addEventListener('change',function(){ if(this.checked) $('bsErr1').textContent=''; });
-  $('bsBack').addEventListener('click',function(){ step(1); });
-  $('bsStep2').addEventListener('submit',function(e){
-    e.preventDefault();
-    var what=$('bsWhat').value, name=$('bsName').value.trim();
-    if(!what){ $('bsErr2').textContent='Pick what you\'re '+(mode==='sell'?'selling':'looking for')+'.'; $('bsWhat').focus(); return; }
-    $('bsErr2').textContent='';
-    var price=$('bsPrice').value.trim(), info=$('bsInfo').value.trim(), town=$('bsTown').value.trim();
-    var msg='Hi Lami Tech Repair'+(name?', this is '+name:'')+'. '+(mode==='sell'?'I want to sell: ':'I\'m looking to buy: ')+what+'.'+
-      (info?' '+(mode==='sell'?'Problems: ':'Details: ')+info+(/[.!?]$/.test(info)?'':'.'):'')+
-      (price?' '+(mode==='sell'?'Price in mind: ':'Budget: ')+price+'.':'')+(town?' I\'m in '+town+'.':'')+
-      ' I read and agree to your '+(mode==='sell'?'selling':'buying')+' rules.';
-    $('bsMsg').value=msg; $('bsMail').href='mailto:lamitechrepair@gmail.com?subject='+encodeURIComponent(mode==='sell'?'Selling a device':'Looking to buy')+'&body='+encodeURIComponent(msg);
-    $('bsFb').hidden=false;
-    window.location.href='sms:+18572441258?&body='+encodeURIComponent(msg);
-  });
-  $('bsCopy').addEventListener('click',function(){ var b=this,t=$('bsMsg'); function done(ok){ b.textContent=ok?'Copied':'Select the text above'; if(!ok){t.focus();t.select();} setTimeout(function(){b.textContent='Copy';},1800);} try{ navigator.clipboard.writeText(t.value).then(function(){done(true)},function(){done(false)}); }catch(x){ done(false); } });
-  d.querySelectorAll('[data-close]').forEach(function(b){ b.addEventListener('click',function(){ d.close(); }); });
-  d.addEventListener('click',function(e){ if(e.target===d) d.close(); });
-  d.addEventListener('close',function(){ if(opener&&opener.focus) opener.focus(); });
-  // links to #rules (menu, other pages) open the selling rules
-  function fromHash(){ if(location.hash==='#rules'&&!d.open){ var c=document.getElementById('rules'); if(c) c.scrollIntoView(); open('sell',null); } }
-  window.addEventListener('hashchange',fromHash); fromHash();
-})();
+
 /* Reloading always starts at the top. In-page links still jump to their section,
    then the #section part is cleared from the address so a reload doesn't jump back. */
 (function(){
@@ -2058,6 +1971,7 @@ document.addEventListener('click',function(e){
 
 <script>
 /* Reviews: read more + carousel arrows */
+(function(){ var b=document.getElementById('rvMore'), t=document.getElementById('rvTrack'); if(!b||!t) return; var n=t.children.length; b.textContent='Show all '+n+' reviews'; b.addEventListener('click',function(){ t.classList.remove('short'); b.setAttribute('aria-expanded','true'); b.parentNode.style.display='none'; var f=t.children[4]; if(f){ f.setAttribute('tabindex','-1'); f.focus(); } }); })();
 (function(){
   var track=document.getElementById('rvTrack'); if(!track) return;
   track.querySelectorAll('.rv-card').forEach(function(c){
