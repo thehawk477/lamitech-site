@@ -430,7 +430,11 @@ table.prices{width:100%;border-collapse:collapse;min-width:560px;font-variant-nu
 .deal span{color:var(--muted);font-size:15px}
 .fine{color:var(--muted);font-size:13px;margin:14px 0 0}
 .method{margin-top:10px;color:var(--muted);font-size:14px}
-.method summary{cursor:pointer;color:var(--fg);font-weight:600;padding:6px 0;display:inline-block}
+.method summary{cursor:pointer;color:var(--accent);font-weight:600;padding:6px 0;display:inline-flex;align-items:center;gap:6px;list-style:none;min-height:24px}
+.method summary::-webkit-details-marker{display:none}
+.method summary::after{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .15s}
+.method[open] summary::after{transform:rotate(-135deg) translateY(-2px)}
+@media (prefers-reduced-motion:reduce){.method summary::after{transition:none}}
 .method summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
 .method ul{margin:6px 0 0;padding-left:20px}
 .method li{margin-bottom:6px}
