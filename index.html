@@ -374,6 +374,7 @@ input.invalid,textarea.invalid{border-color:#f87171!important;box-shadow:0 0 0 2
 .hero-bg .wrap{grid-template-columns:minmax(0,1fr);min-height:min(78vh,640px)}
 .hero-bg .h2-copy{max-width:620px}
 .hero-bg .h2-kicker{color:#e7eef6;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+@media (min-width:1600px){.hero-bg{background:linear-gradient(90deg,#0b1422 0%,rgba(11,20,34,.92) 25%,rgba(11,20,34,.55) 45%,rgba(11,20,34,.12) 70%,rgba(11,20,34,.05) 100%),url(/img/hero-bench-wide.webp) right center/cover no-repeat #0b1422}}
 @media (max-width:900px){.hero-bg{background:linear-gradient(180deg,rgba(11,20,34,.35) 0%,rgba(11,20,34,.55) 45%,rgba(11,20,34,.92) 100%),url(/img/hero-bench.webp) 40% center/cover no-repeat}.hero-bg .wrap{min-height:440px;align-content:end}.hero-bg h1{text-shadow:0 2px 18px rgba(0,0,0,.55)}}
 .hero2 .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:48px;align-items:center;padding-block:56px 48px;text-align:left}
 .hero2 h1{font-size:clamp(52px,8vw,96px)}
@@ -397,7 +398,12 @@ input.invalid,textarea.invalid{border-color:#f87171!important;box-shadow:0 0 0 2
 .strip.tiles a:hover b{color:var(--accent)}
 @media (max-width:900px){.hero2 .wrap{grid-template-columns:1fr;gap:28px;padding-block:36px 32px}.strip.tiles .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
  .strip.tiles .wrap > div{margin:0;border-radius:0}.strip.tiles .wrap > div:nth-child(1){border-radius:16px 0 0 0}.strip.tiles .wrap > div:nth-child(2){border-radius:0 16px 0 0}.strip.tiles .wrap > div:nth-child(3){border-radius:0 0 0 16px}.strip.tiles .wrap > div:nth-child(4){border-radius:0 0 16px 0}}
-@media (max-width:420px){.strip.tiles .wrap{grid-template-columns:1fr}.strip.tiles .wrap > div{border-radius:0!important}.strip.tiles .wrap > div:first-child{border-radius:16px 16px 0 0!important}.strip.tiles .wrap > div:last-child{border-radius:0 0 16px 16px!important}}
+.strip.tiles{padding-top:20px}
+.strip.tiles .wrap > div{display:grid;grid-template-columns:30px 1fr;column-gap:12px;align-items:start;align-content:start;padding:16px 18px}
+.strip.tiles .si{grid-row:span 2;width:26px;height:26px;margin:1px 0 0}
+.strip.tiles b{font:700 17px var(--display);margin:0 0 2px;color:var(--fg)}
+.strip.tiles + .band{padding-top:36px}
+@media (max-width:900px){.strip.tiles{padding-top:14px}.strip.tiles .wrap > div{padding:12px 12px;grid-template-columns:24px 1fr;column-gap:9px;font-size:13.5px;line-height:1.35}.strip.tiles .si{width:22px;height:22px}.strip.tiles b{font-size:15px}.strip.tiles + .band{padding-top:28px}}
 .sellbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;margin-top:18px;padding:22px 28px;border-radius:20px;border:1px solid var(--accent);background:linear-gradient(120deg,rgba(34,211,238,.10),rgba(14,25,43,.6))}
 .sellbar h3{font:700 24px/1.2 var(--display);letter-spacing:-.02em;margin:0}
 .sellbar p{margin:4px 0 0;color:var(--muted)}
@@ -939,6 +945,15 @@ html.locked{overflow:hidden}
     </div>
   </div>
 
+  <div class="strip tiles">
+    <div class="wrap">
+      <div><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="8" cy="8" r="1.5"/></svg><b>Price first.</b>Know the cost upfront.</div>
+      <div><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></svg><b>No fix, no fee.</b>Can't fix it? You don't pay.</div>
+      <div><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><b>30-day guarantee.</b>Breaks again? It's on me.</div>
+      <div><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><b>Free pickup.</b>Within 5 miles of Peabody.</div>
+    </div>
+  </div>
+
   <section class="band alt" id="fix">
     <div class="wrap">
       <p class="eyebrow">Get a quote</p>
@@ -968,14 +983,6 @@ html.locked{overflow:hidden}
     </div>
   </section>
 
-  <div class="strip tiles">
-    <div class="wrap">
-      <div><b>$0 if I can't fix it</b>No fix, no fee. You pay only after it works.</div>
-      <div><b>30-day guarantee</b>Same problem comes back? I fix it free.</div>
-      <div><b>Free pickup</b>Within 5 miles of Peabody, then $0.75 a mile.</div>
-      <div><a href="#reviews"><b>4.9 on Google</b>From 13 real reviews.</a></div>
-    </div>
-  </div>
 
   <section class="band" id="prices">
     <div class="wrap">
