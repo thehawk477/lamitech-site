@@ -246,7 +246,7 @@ details.rules-d[open] summary::after{transform:rotate(-135deg) translate(-2px,-2
 @media (prefers-reduced-motion:reduce){details.rules-d summary::after{transition:none}}
 .lock{margin:2px 0 8px;color:var(--muted);font-size:14px}
 .lock.ok{display:none}
-.agree input:disabled{cursor:not-allowed;opacity:.5}
+
 details.rules-d[open] summary{border-bottom:1px solid var(--line);margin-bottom:12px}
 .agree{display:flex;align-items:flex-start;gap:12px;min-height:44px;padding:8px 0;cursor:pointer;color:var(--fg)}
 .agree input{width:24px;height:24px;flex:none;margin:2px 0 0;accent-color:var(--accent)}
@@ -365,8 +365,8 @@ details.rules-d[open] summary{border-bottom:1px solid var(--line);margin-bottom:
             <li><b>I can say no to any deal.</b> I won't buy anything I think is stolen, and I may report it to the police.</li>
           </ol></div>
     </details>
-    <label class="agree" for="sellAgree"><input type="checkbox" id="sellAgree" disabled aria-describedby="sellLock"> <span>I've read and agree to the rules for selling.</span></label>
-    <p class="lock" id="sellLock">Open the rules above first, then you can agree.</p>
+    <label class="agree" for="sellAgree"><input type="checkbox" id="sellAgree" aria-describedby="sellLock"> <span>I've read and agree to the rules for selling.</span></label>
+    <p class="lock" id="sellLock">Tapping the box opens the rules. Read them, then tap it again to agree.</p>
     <p class="err" id="sellAgreeErr" role="alert"></p>
     <form class="sform" id="sellForm" novalidate>
       <label for="sWhat">What are you selling?</label>
@@ -379,7 +379,7 @@ details.rules-d[open] summary{border-bottom:1px solid var(--line);margin-bottom:
         <option>Nintendo Switch</option><option>Phone (iPhone or Android)</option><option>Tablet or laptop</option>
         <option>Something else</option>
       </select>
-      <label for="sInfo">What's wrong with it? Tell me every problem.</label>
+      <label for="sInfo">What's wrong with it?</label>
       <textarea id="sInfo" maxlength="500"></textarea>
       <label for="sPrice">Price you have in mind (optional)</label>
       <input id="sPrice" type="text" inputmode="decimal" maxlength="12" autocomplete="off">
@@ -451,8 +451,8 @@ details.rules-d[open] summary{border-bottom:1px solid var(--line);margin-bottom:
             <li><b>Not covered:</b> drops, cracks, liquid, or problems caused by someone else opening or repairing it after the sale.</li>
             <li><b>Reset and clean.</b> Every device is factory reset, with no one else's account or data on it.</li>
           </ol></div></details>
-      <label class="agree" for="buyAgree"><input type="checkbox" id="buyAgree" disabled aria-describedby="buyLock"> <span>I've read and agree to the rules for buying.</span></label>
-      <p class="lock" id="buyLock">Open the rules above first, then you can agree.</p>
+      <label class="agree" for="buyAgree"><input type="checkbox" id="buyAgree" aria-describedby="buyLock"> <span>I've read and agree to the rules for buying.</span></label>
+      <p class="lock" id="buyLock">Tapping the box opens the rules. Read them, then tap it again to agree.</p>
       <p class="err" id="buyErr1" role="alert"></p>
       <div class="acts"><button class="btn primary" type="button" id="buyNext">Continue</button></div>
       <p class="hint">Full rules: <a href="/legal#terms">Terms of Service</a>.</p>
@@ -520,12 +520,20 @@ var ITEMS=[
 
   /* Buy dialog */
   var d=$('buyDlg'), cur=null, opener=null;
-  function lockUntilOpen(det,box,note){ det.addEventListener('toggle',function(){ if(det.open){ box.disabled=false; note.classList.add('ok'); } }); }
+  function lockUntilOpen(det,box,note){
+    det.addEventListener('toggle',function(){ if(det.open){ det.dataset.read='1'; } });
+    box.addEventListener('click',function(e){
+      if(det.dataset.read==='1') return;
+      e.preventDefault(); det.open=true; det.dataset.read='1';
+      note.textContent='Here are the rules. Read them, then tap the box again to agree.';
+      det.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+    });
+  }
   lockUntilOpen($('buyRules'),$('buyAgree'),$('buyLock'));
   function step(n){ $('buyStep1').hidden=n!==1; $('buyStep2').hidden=n!==2; (n===1?$('buyAgree'):$('buySms')).focus(); }
   function openBuy(i,btn){
     var items=window.ITEMS||ITEMS; cur=items[i]; opener=btn;
-    $('buyAgree').checked=false; $('buyAgree').disabled=true; $('buyLock').classList.remove('ok'); $('buyRules').open=false; $('buyErr1').textContent='';
+    $('buyAgree').checked=false; $('buyRules').open=false; delete $('buyRules').dataset.read; $('buyLock').textContent='Tapping the box opens the rules. Read them, then tap it again to agree.'; $('buyErr1').textContent='';
     if(d.showModal) d.showModal(); else d.setAttribute('open','');
     step(1);
   }

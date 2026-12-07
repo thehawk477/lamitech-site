@@ -184,7 +184,7 @@ header .wrap{gap:12px}
 .dev-card:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .dev-pic{height:96px;display:grid;place-items:center;border-radius:10px;background:radial-gradient(circle at 50% 60%,rgba(34,211,238,.16),transparent 70%)}
 .dev-pic svg{height:78px;width:auto;max-width:100%}
-.dev-pic.photo{background:#fff}
+.dev-pic.photo{background:radial-gradient(circle at 50% 62%,rgba(148,180,214,.20),rgba(148,180,214,.04) 72%)}
 .dev-pic.photo img{height:88px;width:auto;max-width:100%;object-fit:contain}
 @media (forced-colors:active){.dev-pic.photo{border:1px solid CanvasText}}
 .dev-card b{font:700 16px var(--body);color:var(--fg)}
@@ -871,7 +871,7 @@ html.locked{overflow:hidden}
 <header>
   <div class="wrap">
     <a class="brand" href="#top" aria-label="Lami Tech Repair, back to top"><svg aria-hidden="true"><use href="#logo"/></svg><span>Lami Tech <b>Repair</b></span></a>
-    <nav class="hnav" aria-label="Main"><a href="#fix">Repairs</a><a href="#prices">Prices</a><a href="/shop">Buy &amp; sell</a><a href="#reviews">Reviews</a></nav>
+    <nav class="hnav" aria-label="Main"><a href="#fix">Repairs</a><a href="/drift-test">Drift test</a><a href="#prices">Prices</a><a href="/shop">Buy &amp; sell</a><a href="#reviews">Reviews</a></nav>
     <a class="nav-quote" href="#fix">Get a quote</a>
     <a class="nav-call" href="tel:+18572441258">(857)&nbsp;244&#8209;1258</a>
     <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menuPanel"><span class="bars" aria-hidden="true"><i></i></span><span class="lbl">Menu</span></button>
@@ -939,15 +939,6 @@ html.locked{overflow:hidden}
     </div>
   </div>
 
-  <div class="strip tiles">
-    <div class="wrap">
-      <div><b>$0 if I can't fix it</b>No fix, no fee. You pay only after it works.</div>
-      <div><b>30-day guarantee</b>Same problem comes back? I fix it free.</div>
-      <div><b>Free pickup</b>Within 5 miles of Peabody, then $0.75 a mile.</div>
-      <div><a href="#reviews"><b>4.9 on Google</b>From 13 real reviews.</a></div>
-    </div>
-  </div>
-
   <section class="band alt" id="fix">
     <div class="wrap">
       <p class="eyebrow">Get a quote</p>
@@ -976,6 +967,15 @@ html.locked{overflow:hidden}
       </div>
     </div>
   </section>
+
+  <div class="strip tiles">
+    <div class="wrap">
+      <div><b>$0 if I can't fix it</b>No fix, no fee. You pay only after it works.</div>
+      <div><b>30-day guarantee</b>Same problem comes back? I fix it free.</div>
+      <div><b>Free pickup</b>Within 5 miles of Peabody, then $0.75 a mile.</div>
+      <div><a href="#reviews"><b>4.9 on Google</b>From 13 real reviews.</a></div>
+    </div>
+  </div>
 
   <section class="band" id="prices">
     <div class="wrap">
@@ -1234,23 +1234,19 @@ html.locked{overflow:hidden}
       <p class="eyebrow">FAQ</p>
       <h2>Questions.</h2>
       <div class="faq" style="margin-top:28px">
-        <details><summary>How much is stick drift repair?</summary><p>$30+ per controller, for one or both sticks. It's a cleaning fix, so if a stick is worn out and needs replacing, I can't do that yet and you pay nothing. See the <a href="#prices">prices</a>.</p></details>
+        <details><summary>How much is stick drift repair?</summary><p>$30+ per controller, for one or both sticks. It's a cleaning fix, so if a stick is worn out and needs replacing, you pay nothing. See the <a href="#prices">prices</a>.</p></details>
         <details><summary>How do I get started?</summary><p>Text or call <a href="tel:+18572441258">(857) 244-1258</a> with the model, the problem and a photo. I send your exact price first, then we set a time.</p></details>
-        <details><summary>How long does a repair take?</summary><p>Controllers are often done the same day, sometimes in under an hour. Consoles usually take 1 to 2 days, and I confirm your time when I quote.</p></details>
+        <details><summary>What do you fix?</summary><p>PS5 and Xbox Series X|S consoles and their controllers, including DualSense Edge and Xbox Elite (priced after I see them). Not yet: Nintendo Switch, phones or water damage. Phone repair is coming soon.</p></details>
+        <details><summary>How long does a repair take?</summary><p>Controllers are often done the same day. Consoles usually take 1 to 2 days, and I confirm your time when I quote.</p></details>
         <details><summary>What if you can't fix it?</summary><p>You pay nothing, not even a travel fee. I put it back together the way it came and return it.</p></details>
-        <details><summary>Do you pick up or meet me?</summary><p>Yes. Pickup, drop-off and meetups are free within 5 miles of Peabody, and drop-off in Peabody is always free. Farther out it's $0.75 a mile past 5 miles, for each trip, and I confirm the fee first.</p></details>
-        <details><summary>How do I pay?</summary><p>Cash or Zelle, after you've seen it working. Nothing up front, and I never ask for bank logins or card numbers.</p></details>
-        <details><summary>What if it breaks again?</summary><p>If the same problem comes back within 30 days, I fix it free. New damage like drops or spills isn't covered. See the <a href="/legal#terms-30-day-guarantee">guarantee terms</a>.</p></details>
-        <details><summary>Is fixing it better than buying new?</summary><p>Repairs start at $25 for a bumper and $70 for a console deep clean, and you pay nothing if I can't fix it. Text me the problem, get a price, and compare it with a new one.</p></details>
-        <details><summary>Do you fix Nintendo Switch or phones?</summary><p>Not yet. Right now I repair PS5 and Xbox Series X|S consoles and their controllers. Phone repair is coming soon, so text me if you want to know when it starts.</p></details>
-        <details><summary>Do you fix DualSense Edge or Elite?</summary><p>Yes, I'll take a look. I price DualSense Edge and Xbox Elite controllers after I see them.</p></details>
+        <details><summary>Do you pick up or meet me?</summary><p>Yes. Free within 5 miles of Peabody, and drop-off in Peabody is always free. Farther out it's $0.75 a mile past 5 miles, each trip, and I confirm the fee first.</p></details>
+        <details><summary>How do I pay?</summary><p>Cash or Zelle, after you've seen it working. Nothing up front.</p></details>
+        <details><summary>What if it breaks again?</summary><p>If the same problem comes back within 30 days, I fix it free. Drops and spills aren't covered. See the <a href="/legal#terms-30-day-guarantee">guarantee terms</a>.</p></details>
         <details><summary>Can I test for drift myself?</summary><p>Yes, use the free <a href="/drift-test">drift tester</a>. It runs in your browser and nothing is sent to me.</p></details>
-        <details><summary>Do you buy broken consoles?</summary><p>Yes, broken PS5 and Xbox Series X|S consoles and controllers. You must be 18 or older with a photo ID, and I pay cash or Zelle after checking it in person.</p></details>
-        <details><summary>Is my data private?</summary><p>I don't look through your files and never need your passwords. Your games and saves aren't part of the repair, so back up anything important first.</p></details>
-        <details><summary>When can I reach you?</summary><p>Every day, 7 AM to 10 PM. Text works best at <a href="tel:+18572441258">(857) 244-1258</a>, and I reply once I'm open.</p></details>
-        <details><summary>Do you fix water damage?</summary><p>Not right now. Corrosion keeps spreading after a device dries, so I can't promise a lasting repair.</p></details>
-        <details><summary>What parts do you use?</summary><p>New replacement parts that work like the originals, like a new controller battery. They may not be made by Sony or Microsoft.</p></details>
-        <details><summary>What should I bring?</summary><p>Just the device. Take out any disc and remove cases or accessories, and tell me about any earlier repairs, drops or spills.</p></details>
+        <details><summary>Do you buy or sell devices?</summary><p>Yes. I buy electronics in any condition and sell ones I've repaired and tested. See the <a href="/shop">Buy &amp; sell page</a>.</p></details>
+        <details><summary>Is my data private?</summary><p>I don't look through your files and never need your passwords. Back up anything important first.</p></details>
+        <details><summary>What parts do you use?</summary><p>New replacement parts that work like the originals. They may not be made by Sony or Microsoft.</p></details>
+        <details><summary>When can I reach you?</summary><p>Every day, 7 AM to 10 PM. Text works best at <a href="tel:+18572441258">(857) 244-1258</a>.</p></details>
       </div>
     </div>
   </section>
