@@ -1,11 +1,11 @@
 # Lami Tech Repair website
 
-One-page site for Lami Tech Repair, game controller and console repair in Peabody and the North Shore, MA.
+Website for Lami Tech Repair, game console and controller repair in Peabody and the North Shore, MA.
 
-Live: https://lamitechrepair.pages.dev
+Live: https://www.lamitechrepair.com (test site: https://staging.lamitechrepair.pages.dev)
 
 ## How it's hosted
-Cloudflare Pages, connected to this repo. Every push to `main` deploys automatically.
+Cloudflare Pages, connected to this repo. Every push to `main` deploys the live site. Changes go to `staging` first.
 
 Cloudflare Pages settings:
 - Production branch: `main`
@@ -14,7 +14,8 @@ Cloudflare Pages settings:
 - Build output directory: `/`
 
 ## Files
-- `index.html` - the whole site (styles and script inline)
+- `index.html` - home page; other pages: shop, legal, drift-test, consoles, controllers, which-model and the 4 repair pages (styles and script inline)
+- `_redirects` - old page addresses forwarded to current ones
 - `favicon.ico`, `favicon.png`, `apple-touch-icon.png` - browser and phone icons
 - `og-image.png` - preview image when the link is shared on Facebook or in texts
 - `robots.txt`, `sitemap.xml` - help search engines find the site

@@ -19,3 +19,7 @@
   X-Frame-Options: SAMEORIGIN
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
   Strict-Transport-Security: max-age=31536000
+
+# Repo notes are not pages: keep them out of search results
+/*.md
+  X-Robots-Tag: noindex
