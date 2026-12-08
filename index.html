@@ -176,6 +176,35 @@ header .wrap{gap:12px}
 .search-msg{margin:8px 0 0;color:var(--muted);font-size:14px;min-height:1px}
 /* device picker */
 .groups{display:grid;gap:36px}
+.group h3{font:700 22px var(--display);margin:0 0 4px}
+.group > p{margin:0 0 16px;color:var(--muted)}
+.dev-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
+.dev-card{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:6px;background:rgba(20,35,59,.8);border:1px solid var(--line);border-radius:14px;padding:16px;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;min-height:24px}
+.dev-card:hover{border-color:rgba(34,211,238,.6)}
+.dev-card:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.dev-pic{height:96px;display:grid;place-items:center;border-radius:10px;background:radial-gradient(circle at 50% 60%,rgba(34,211,238,.16),transparent 70%)}
+.dev-pic svg{height:78px;width:auto;max-width:100%}
+.dev-pic.photo{background:radial-gradient(circle at 50% 62%,rgba(148,180,214,.20),rgba(148,180,214,.04) 72%)}
+.dev-pic.photo img{height:88px;width:auto;max-width:100%;object-fit:contain}
+@media (forced-colors:active){.dev-pic.photo{border:1px solid CanvasText}}
+.dev-card b{font:700 16px var(--body);color:var(--fg)}
+.dev-main{grid-template-columns:repeat(2,minmax(0,1fr));max-width:620px}
+.dev-main .dev-pic{height:130px}.dev-main .dev-pic.photo img{height:120px}
+.sub-label{margin:22px 0 10px;font-weight:600;color:var(--muted);font-size:15px}
+.dev-small{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.dev-small .dev-card{flex-direction:row;align-items:center;gap:12px;padding:10px 12px}
+.dev-small .dev-pic{height:56px;width:64px;flex:none}.dev-small .dev-pic.photo img{height:50px}
+.dev-small .dev-pic svg{height:30px;width:30px;fill:none;stroke:var(--accent);stroke-width:1.7;stroke-linejoin:round}
+.dev-txt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.dev-other{border-style:dashed}
+@media (min-width:861px){
+  .dev-layout{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .dev-layout>.dev-grid{display:contents}
+  .dev-layout .dev-other{grid-column:3;grid-row:1;flex-direction:column;justify-content:center;text-align:center;align-items:center}
+  .dev-layout .dev-other .dev-txt{align-items:center}
+  .dev-layout .dev-other .dev-pic{width:auto;height:90px}.dev-layout .dev-other .dev-pic svg{height:44px;width:44px}
+  .dev-layout .dev-small .dev-card:not(.dev-other){align-self:start}
+}
 .models{display:flex;flex-wrap:wrap;gap:8px}
 .handoff fieldset{margin:12px 0 0;min-width:0}.handoff legend{font:600 14px var(--body);margin-bottom:6px;padding:0}
 .ho-town{margin-top:12px}.ho-town label{display:block;font:600 14px var(--body);margin-bottom:6px}
@@ -197,6 +226,8 @@ header .wrap{gap:12px}
 .mdl{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:rgba(11,20,34,.6);cursor:pointer;min-height:24px}
 .mdl input{width:18px;height:18px;accent-color:var(--accent);margin:0}
 .mdl:has(input:checked){border-color:var(--accent)}
+@media (max-width:760px){.dev-small{grid-template-columns:1fr}}
+.dev-card span{color:var(--muted);font-size:14px}
 .phones{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:16px;padding:22px;background:rgba(20,35,59,.6)}
 .phones .bgphones{position:absolute;inset:0;display:flex;justify-content:space-around;align-items:center;opacity:.13;pointer-events:none}
 .phones .bgphones svg{height:85%;width:auto}
@@ -204,63 +235,6 @@ header .wrap{gap:12px}
 .soon-badge{display:inline-block;font:600 14px var(--body);color:var(--accent-ink);background:var(--accent);padding:6px 12px;border-radius:999px;margin-bottom:10px}
 .phone-chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
 .phone-chips span{font:600 14px var(--body);padding:8px 14px;border-radius:999px;border:1px dashed var(--line);color:var(--muted);background:rgba(11,20,34,.7)}
-/* quote planner */
-.qp{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:28px;align-items:start}
-.qp-form{display:grid;gap:28px;min-width:0}
-.qp-step h3{font:700 19px var(--display);margin:0 0 12px}
-.qp-step h3 small{font:500 15px var(--body);color:var(--muted)}
-.qp-tabs,.qp-models{display:flex;flex-wrap:wrap;gap:8px}
-.qp-tab,.qp-pill{font:600 15px var(--body);color:var(--fg);background:rgba(11,20,34,.6);border:1px solid var(--line);border-radius:999px;padding:0 18px;min-height:44px;cursor:pointer;touch-action:manipulation}
-.qp-tab:hover,.qp-pill:hover{border-color:var(--accent)}
-.qp-tab:focus-visible,.qp-pill:focus-visible,.qp-main:focus-visible,.qp-card a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-.qp-tab[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-.qp-pill{font-size:14px;padding:0 14px}
-.qp-pill[aria-pressed="true"]{border-color:var(--accent);background:rgba(34,211,238,.12)}
-.qp-step .diag-cta .linkbtn{min-height:44px;display:inline-flex;align-items:center;padding-block:0}
-.qp-models-wrap{margin-top:14px}
-.qp-models-wrap p{margin:0 0 8px;font:600 14px var(--body);color:var(--muted)}
-.qp-list{display:grid;gap:10px}
-.qp-card{background:rgba(20,35,59,.8);border:1.5px solid var(--line);border-radius:14px;transition:border-color .2s ease,background-color .2s ease}
-.qp-card:hover{border-color:rgba(34,211,238,.6)}
-.qp-card.on{border-color:var(--accent);background:rgba(34,211,238,.10)}
-.qp-main{all:unset;box-sizing:border-box;width:100%;min-height:44px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 16px;border-radius:14px;touch-action:manipulation}
-.qp-t{display:flex;flex-direction:column;gap:2px;min-width:0}
-.qp-t b{font:700 16px var(--body);color:var(--fg)}
-.qp-t span{font-size:14px;color:var(--muted);line-height:1.45}
-.qp-p{font:700 17px var(--display);color:var(--accent);white-space:nowrap;flex:none}
-.qp-card a.qp-more{display:inline-flex;align-items:center;min-height:44px;padding:0 16px 4px;font:600 14px var(--body)}
-.qp-card.static{padding:16px;display:grid;gap:12px;cursor:default}
-.qp-card.static .qp-t span{font-size:15px}
-.qp-card.static .btn{justify-self:start}
-.qp-ways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.qp-ways .qp-main{align-items:flex-start}
-.qp-opt{display:grid;gap:14px}
-.qp-opt label{display:block;font:600 14px var(--body);margin-bottom:6px}
-.qp-opt input,.qp-opt textarea{width:100%;box-sizing:border-box;font:500 16px var(--body);color:var(--fg);background:var(--bg);border:1px solid #6b84a3;border-radius:10px;padding:10px 12px;min-height:44px}
-.qp-opt textarea{min-height:88px;resize:vertical}
-.qp-opt input:focus-visible,.qp-opt textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.qp-est{position:sticky;top:100px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;min-width:0}
-.qp-lbl{margin:0 0 4px;font:600 14px var(--body);color:var(--accent)}
-.qp-price{margin:0;font:800 56px/1.05 var(--display);letter-spacing:-2px;color:var(--fg)}
-.qp-price.sm{font-size:34px;letter-spacing:-1px}
-.qp-sub{margin:6px 0 0;color:var(--muted);font-size:15px}
-.qp-note{margin:10px 0 0;color:var(--muted);font-size:14px;line-height:1.5}
-.qp-rows{margin:16px 0 0;padding:0}
-.qp-rows div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
-.qp-rows dt{color:var(--muted);flex:none}
-.qp-rows dd{margin:0;text-align:right;font-weight:600;min-width:0;overflow-wrap:anywhere}
-.qp-inc{margin:14px 0 0;padding:14px 0 0;border-top:1px solid var(--line);list-style:none;display:grid;gap:6px;font-size:15px}
-.qp-inc li{display:flex;gap:10px;align-items:baseline}
-.qp-inc li::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--accent);transform:translateY(-1px)}
-.qp-inc-h{margin:14px 0 0;font:600 14px var(--body);color:var(--muted)}
-.qp-acts{display:grid;gap:10px;margin-top:18px}
-.qp-acts .btn{justify-content:center;width:100%;box-sizing:border-box;min-height:48px;cursor:pointer}
-.qp-acts .btn:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-.qp-acts .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.qp-copied{margin:8px 0 0;min-height:22px;font:600 14px var(--body);color:var(--ok)}
-@media (max-width:860px){.qp{grid-template-columns:minmax(0,1fr)}.qp-est{position:static}}
-@media (max-width:520px){.qp-ways{grid-template-columns:minmax(0,1fr)}.qp-price{font-size:48px}.qp-main{padding:12px 14px}}
-@media (forced-colors:active){.qp-tab,.qp-pill,.qp-card,.qp-est{border:1px solid ButtonText}.qp-tab[aria-pressed="true"],.qp-pill[aria-pressed="true"],.qp-card.on{border:3px solid Highlight}}
 /* dialogs */
 dialog{border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--fg);padding:0;width:min(560px,calc(100vw - 32px));max-height:calc(100dvh - 32px)}
 dialog::backdrop{background:rgba(3,8,16,.72);backdrop-filter:blur(3px)}
@@ -523,6 +497,7 @@ table.prices{width:100%;border-collapse:collapse;min-width:560px;font-variant-nu
 /* buying */
 .group-head{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:14px}
 .group-pic{width:220px;height:auto;border-radius:14px;background:#fff;flex:none}
+@media (max-width:560px){.dev-main{gap:10px}}
 .rules-dd{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:12px;background:rgba(11,20,34,.5);padding:4px 14px;margin:4px 0 6px}
 .rules-dd summary{cursor:pointer;font-weight:700;padding:10px 0;color:var(--fg)}
 .rules-dd ol{margin:0 0 12px;padding-left:20px;display:grid;gap:8px}
@@ -985,69 +960,19 @@ html.locked{overflow:hidden}
       <h2>What needs fixing?</h2>
       <p class="lede">Tap your device. Pick the problem. Get a price.</p>
       <div class="groups">
-        <div class="qp" id="planner">
-          <div class="qp-form">
-            <div class="qp-step" role="group" aria-labelledby="qpH1">
-              <h3 id="qpH1">1. Pick your device</h3>
-              <div class="qp-tabs" id="qpTabs">
-                <button class="qp-tab" type="button" data-device="ps5" aria-pressed="true">PlayStation</button>
-                <button class="qp-tab" type="button" data-device="xbox" aria-pressed="false">Xbox</button>
-                <button class="qp-tab" type="button" data-device="dualsense" aria-pressed="false">PlayStation controller</button>
-                <button class="qp-tab" type="button" data-device="xbox-pad" aria-pressed="false">Xbox controller</button>
-                <button class="qp-tab" type="button" data-device="other" aria-pressed="false">Something else</button>
-                <button class="qp-tab" type="button" data-device="sell" aria-pressed="false">Sell a device</button>
-              </div>
-              <div class="qp-models-wrap" id="qpModelsWrap" role="group" aria-labelledby="qpModelsLbl">
-                <p id="qpModelsLbl">Which model? (optional)</p>
-                <div class="qp-models" id="qpModels"></div>
-              </div>
-            </div>
-            <div class="qp-step" role="group" aria-labelledby="qpH2">
-              <h3 id="qpH2">2. Pick the problem</h3>
-              <div class="qp-list" id="qpIssues"></div>
-              <div class="diag-cta drift-cta" id="driftCta" hidden style="margin:14px 0 0"><span>Sticks moving on their own?</span><a class="linkbtn" href="/drift-test">Test your controller for drift</a></div>
-              <div class="diag-cta" id="qpDiag" hidden style="margin:14px 0 0"><span>Not sure what the problem is?</span><button class="linkbtn" type="button" id="planDiag">Take a 1-minute check</button></div>
-            </div>
-            <div class="qp-step" id="qpWayStep" role="group" aria-labelledby="qpH3">
-              <h3 id="qpH3">3. How do I get it to you?</h3>
-              <div class="qp-ways" id="qpWays">
-                <div class="qp-card" data-way="meetup"><button class="qp-main" type="button" aria-pressed="false"><span class="qp-t"><b>Meetup</b><span>Free, within 5 miles of Peabody.</span></span></button></div>
-                <div class="qp-card" data-way="pickup"><button class="qp-main" type="button" aria-pressed="false"><span class="qp-t"><b>Pickup farther out</b><span>$0.75 a mile past 5 miles.</span></span></button><a class="qp-more" href="#area">See your cost below</a></div>
-              </div>
-            </div>
-            <div class="qp-opt">
-              <div><label for="qpName">Your name (optional)</label><input id="qpName" type="text" maxlength="60" autocomplete="name"></div>
-              <div><label for="qpNotes">What's going on? (optional)</label><textarea id="qpNotes" maxlength="500"></textarea></div>
-            </div>
+        <div class="group" id="consoles">
+          <h3>Consoles + controllers</h3>
+          <div class="dev-layout">
+          <div class="dev-grid dev-main">
+          <button class="dev-card" type="button" data-device="ps5" aria-haspopup="dialog"><span class="dev-pic photo"><img src="/img/ps5.webp?v=2" alt="" width="180" height="180" loading="lazy" decoding="async"></span><b>PlayStation</b><span>PS5, Slim, Pro or other</span></button>
+          <button class="dev-card" type="button" data-device="xbox" aria-haspopup="dialog"><span class="dev-pic photo"><img src="/img/xbox-x.webp?v=2" alt="" width="180" height="180" loading="lazy" decoding="async"></span><b>Xbox</b><span>Series X, Series S or other</span></button>
           </div>
-          <aside class="qp-est" id="qpEst" aria-labelledby="qpLbl">
-            <p class="qp-lbl" id="qpLbl">Your estimate</p>
-            <p class="qp-price" id="qpPrice">&mdash;</p>
-            <p class="qp-sub" id="qpSub">Pay only after it works.</p>
-            <p class="qp-note" id="qpNote" role="status"></p>
-            <dl class="qp-rows">
-              <div><dt>Device</dt><dd id="qpRDev"></dd></div>
-              <div><dt>Problem</dt><dd id="qpRIss"></dd></div>
-              <div><dt>Getting it to me</dt><dd id="qpRWay"></dd></div>
-            </dl>
-            <div id="qpInc">
-              <p class="qp-inc-h">Included</p>
-              <ul class="qp-inc" style="margin-top:6px;padding-top:0;border-top:0">
-                <li>No fix, no fee</li>
-                <li>30-day guarantee</li>
-                <li>Exact price before any work</li>
-              </ul>
-            </div>
-            <div class="qp-acts">
-              <a class="btn primary" id="qpSms" href="sms:+18572441258">Text me this quote</a>
-              <div class="row">
-                <a class="btn ghost" id="qpMail" href="mailto:lamitechrepair@gmail.com">Email it</a>
-                <button class="btn ghost" type="button" id="qpCopy">Copy summary</button>
-              </div>
-            </div>
-            <p class="qp-copied" id="qpCopied" role="status" aria-live="polite"></p>
-            <noscript><p class="qp-note">Turn on JavaScript for the quote planner, or text me at (857) 244-1258.</p></noscript>
-          </aside>
+          <div class="dev-grid dev-small">
+          <button class="dev-card" id="controllers" type="button" data-device="dualsense" aria-haspopup="dialog"><span class="dev-pic photo"><img src="/img/dualsense.webp?v=2" alt="" width="180" height="180" loading="lazy" decoding="async"></span><span class="dev-txt"><b>PlayStation controller</b><span>DualSense, Edge or other</span></span></button>
+          <button class="dev-card" type="button" data-device="xbox-pad" aria-haspopup="dialog"><span class="dev-pic photo"><img src="/img/xbox-pad.webp?v=2" alt="" width="180" height="180" loading="lazy" decoding="async"></span><span class="dev-txt"><b>Xbox controller</b><span>Series X|S, One, Elite or other</span></span></button>
+          <button class="dev-card dev-other" type="button" data-device="other" aria-haspopup="dialog"><span class="dev-pic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></span><span class="dev-txt"><b>Something else</b><span>Not listed? Ask me.</span></span></button>
+          </div>
+          </div>
         </div>
         <div class="soon-row" id="phones">
           <span class="soon-badge">Coming soon</span>
@@ -1423,6 +1348,7 @@ html.locked{overflow:hidden}
     <form id="issueForm" novalidate>
       <div class="dlg-err" id="dlgErr" role="alert" tabindex="-1" hidden></div>
       <div class="diag-cta"><span>Not sure what the problem is?</span><button class="linkbtn" type="button" id="diagBtn">Take a 1-minute check</button></div>
+      <div class="diag-cta drift-cta" id="driftCta" hidden><span>Sticks moving on their own?</span><a class="linkbtn" href="/drift-test">Test your controller for drift</a></div>
       <fieldset id="modelBox">
         <legend>Which model?</legend>
         <div class="models" id="modelOpts"></div>
@@ -1682,6 +1608,22 @@ document.addEventListener('click',function(e){
     'other':{name:'device',other:true,issues:[]}
   };
   var dlg=document.getElementById('issueDlg'), water=document.getElementById('waterDlg');
+  if(!dlg||typeof dlg.showModal!=='function') return;
+  var form=document.getElementById('issueForm'), opts=document.getElementById('issueOpts'), title=document.getElementById('issueTitle'),
+      legend=document.getElementById('issueLegend'), otherBox=document.getElementById('otherBox'), otherText=document.getElementById('otherText'),
+      err=document.getElementById('dlgErr'), result=document.getElementById('issueResult'), msgText=document.getElementById('msgText'),
+      sms=document.getElementById('smsLink'), mail=document.getElementById('mailLink'), current=null, currentKey=null, opener=null,
+      diagList=document.getElementById('diagList'), diagRes=document.getElementById('diagResult'), symptomsEl=document.getElementById('symptoms'), diagPick=null;
+  function track(ev,p){ if(typeof gtag==='function') gtag('event',ev,p||{}); }
+  var modelOtherBox=document.getElementById('modelOtherBox'), modelOther=document.getElementById('modelOther'), modelHelp=document.getElementById('modelHelp'), estEl=document.getElementById('estimate');
+  var modelBox=document.getElementById('modelBox'), modelOpts=document.getElementById('modelOpts'), issueSet=document.getElementById('issueSet'),
+      otherLabel=document.getElementById('otherLabel'), diagCta=form.querySelector('.diag-cta');
+  function devName(){
+    if(!current||current.other) return 'device';
+    var m=modelOpts.querySelector('input:checked');
+    if(m&&m.value==='other'){ var t=modelOther.value.trim(); return current.name+(t?' ('+t+')':''); }
+    return m&&m.value?m.value:current.name;
+  }
   /* Rough price for the picked problem. Only for the models on the price list. */
   var EST={
     'Needs a cleaning (dusty or overheating)':{c:'about $70'},
@@ -1692,186 +1634,10 @@ document.addEventListener('click',function(e){
     'Bumper or trigger not working':{p:'about $25 for a bumper'},
     'Battery dies fast':{ps:'about $40, battery included'}
   };
-  /* Price text for a problem on a device (same rules the quote dialog always used) */
-  function estValue(issue,key,kind){
-    var e=EST[issue], v=null; if(!e) return null;
-    if(e.c&&(key==='ps5'||key==='xbox')) v=e.c; else if(e.p&&(key==='dualsense'||key==='xbox-pad')&&kind!=='edge'&&kind!=='elite') v=e.p; else if(e.x&&key==='xbox-pad'&&kind!=='elite') v=e.x; else if(e.ps&&key==='dualsense'&&kind!=='edge') v=e.ps;
-    return v;
-  }
-
-  /* ---------- Quote planner (inline, in #fix). Driven by DEVICES and EST above. ---------- */
-  var P={dev:'ps5',model:'',issue:'',way:''};
-  var PDESC={
-    'Needs a cleaning (dusty or overheating)':'Dusty or overheating.',
-    'Fan is really loud':'Cleaning, plus a new fan if it needs one.',
-    'Fan stopped working':'Cleaning, plus a new fan if it needs one.',
-    'Shuts off by itself':'Usually dust.',
-    'Won\'t turn on':'Priced after I see it.',
-    'No picture on the TV (HDMI)':'HDMI port repair is coming soon. Text me anyway, and I\'ll tell you if it\'s something simpler I can fix.',
-    'Disc drive problem':'Priced after I see it.',
-    'Water damage':'Not offered right now.',
-    'Stick drift':'Cleaning, one stick or both.',
-    'Bumper or trigger not working':'Bumper or trigger not clicking or not working.',
-    'Button sticking or not working':'Priced after I see it.',
-    'Battery dies fast':'Priced after I see it.',
-    'Won\'t charge':'Priced after I see it.',
-    'Won\'t connect or pair':'Priced after I see it.',
-    'Other':'Tell me what happened below.'
-  };
-  var $p=function(id){ return document.getElementById(id); };
-  var qpTabs=$p('qpTabs'), qpModels=$p('qpModels'), qpModelsWrap=$p('qpModelsWrap'), qpIssues=$p('qpIssues'), qpWays=$p('qpWays');
-  function pModelKind(){ var d=DEVICES[P.dev]; if(!d||!d.models||!P.model) return ''; for(var i=0;i<d.models.length;i++) if(d.models[i][1]===P.model) return d.models[i][2]||''; return ''; }
-  function pPrice(issue){
-    if(P.dev==='other'||P.dev==='sell') return P.dev==='sell'?'Offer':'Free quote';
-    if(issue==='Water damage') return 'Not offered';
-    if(issue==='No picture on the TV (HDMI)') return 'Free quote';
-    var v=P.model==='other'?null:estValue(issue,P.dev,pModelKind()), m=v&&v.match(/\$(\d+)/);
-    return m?'$'+m[1]+'+':'Free quote';
-  }
-  function pIssueList(){ var d=DEVICES[P.dev]; return d&&d.issues||[]; }
-  function pLabel(){ var l=pIssueList().filter(function(x){return x[0]===P.issue;})[0]; return l?l[1]:''; }
-  function pDevName(){
-    var d=DEVICES[P.dev]; if(P.dev==='sell') return 'Sell a device'; if(!d) return '';
-    if(d.other) return 'Something else';
-    if(P.model==='other') return d.name+' (other model)';
-    var mm=d.models&&d.models.filter(function(m){return m[1]===P.model;})[0];
-    return mm?mm[1]:d.name;
-  }
-  function pWayText(){ return P.way==='meetup'?'Meetup, free':P.way==='pickup'?'Pickup farther out':''; }
-  function pSummary(){
-    var name=$p('qpName').value.trim(), notes=$p('qpNotes').value.trim(), out, price=pPrice(P.issue);
-    if(P.dev==='sell') out='Hi Lami Tech Repair, I\'d like to sell a device.';
-    else if(P.dev==='other') out='Hi Lami Tech Repair, I have something that isn\'t on your list. Can you fix it? Estimate: free quote.';
-    else {
-      out='Hi Lami Tech Repair, I need help with my '+pDevName()+'. Problem: '+(pLabel()||'not picked yet')+'.';
-      if(P.issue) out+=' Estimate: '+(price==='Free quote'?'free quote':price)+'.';
-    }
-    if(P.dev!=='sell'){
-      out+=' Getting it to you: '+(P.way==='meetup'?'let\'s meet up (free within 5 miles of Peabody)':P.way==='pickup'?'pickup farther out ($0.75 a mile past 5 miles, please confirm my cost)':'not picked yet, let\'s set it by text')+'.';
-    }
-    if(name) out+=' My name is '+name+'.';
-    if(notes) out+=' Details: '+notes;
-    if(P.dev!=='sell'&&!/[.!?]$/.test(out)) out+='.';
-    if(P.dev!=='sell') out+=' I\'ll send a photo or video.';
-    return out;
-  }
-  function pLinks(){
-    var b=pSummary(), subj=P.dev==='sell'?'Sell a device':'Repair quote: '+pDevName();
-    $p('qpSms').href='sms:'+PHONE+'?&body='+encodeURIComponent(b);
-    $p('qpMail').href='mailto:'+EMAIL+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(b);
-  }
-  function pCard(t,desc,price,on,extra){
-    var c=document.createElement('div'); c.className='qp-card'+(on?' on':'');
-    var b=document.createElement('button'); b.type='button'; b.className='qp-main'; b.setAttribute('aria-pressed',on?'true':'false');
-    var tx=document.createElement('span'); tx.className='qp-t'; var bb=document.createElement('b'); bb.textContent=t; var sp=document.createElement('span'); sp.textContent=desc; tx.appendChild(bb); tx.appendChild(sp); b.appendChild(tx);
-    if(price){ var pp=document.createElement('span'); pp.className='qp-p'; pp.textContent=price; b.appendChild(pp); }
-    c.appendChild(b); return c;
-  }
-  function pRenderModels(){
-    var d=DEVICES[P.dev]; qpModels.innerHTML='';
-    qpModelsWrap.hidden=!(d&&d.models);
-    if(!(d&&d.models)) return;
-    d.models.concat([['Other','other']]).forEach(function(m){
-      var b=document.createElement('button'); b.type='button'; b.className='qp-pill'; b.textContent=m[0]; b.dataset.model=m[1];
-      b.setAttribute('aria-pressed',P.model===m[1]?'true':'false'); qpModels.appendChild(b);
-    });
-  }
-  function pRenderIssues(){
-    var d=DEVICES[P.dev]; qpIssues.innerHTML='';
-    $p('qpH2').textContent=P.dev==='sell'?'2. Sell a device':P.dev==='other'?'2. Tell me what it is':'2. Pick the problem';
-    if(P.dev==='sell'){
-      var c=document.createElement('div'); c.className='qp-card static';
-      c.innerHTML='<span class="qp-t"><b>I buy electronics in any condition</b><span>Consoles, controllers, phones and more. Skip the marketplace back-and-forth and the selling fees.</span></span><a class="btn primary" href="/shop#sell">Sell me your device</a>';
-      qpIssues.appendChild(c); return;
-    }
-    if(P.dev==='other'){
-      var o=pCard('Tell me what it is','Not on the list? Tell me what it is below.','Free quote',true); o.dataset.issue='Other'; qpIssues.appendChild(o); return;
-    }
-    d.issues.forEach(function(t){
-      var price=pPrice(t[0]), c=pCard(t[1],PDESC[t[0]]||'',price,P.issue===t[0]); c.dataset.issue=t[0]; qpIssues.appendChild(c);
-    });
-  }
-  function pRender(){
-    var sell=P.dev==='sell', other=P.dev==='other', price=sell?'Offer':other?'Free quote':(P.issue?pPrice(P.issue):'');
-    $p('qpPrice').textContent=price||'—'; $p('qpPrice').className='qp-price'+(price&&price.charAt(0)!=='$'?' sm':'');
-    $p('qpSub').textContent=sell?'I buy electronics in any condition.':'Pay only after it works.';
-    var note='';
-    if(sell) note='Tell me what you have.';
-    else if(other) note='I\'ll let you know if I can fix it, and give you a price once I see it. Quotes are free.';
-    else if(!P.issue) note='Pick a problem to see your price.';
-    else if(P.issue==='No picture on the TV (HDMI)') note=PDESC[P.issue];
-    else if(P.issue==='Water damage') note='Water damage repairs aren\'t offered right now.';
-    else {
-      var edge=pModelKind()==='edge'||pModelKind()==='elite';
-      note=edge?'DualSense Edge and Xbox Elite are priced after I see them.':(price==='Free quote'?'I\'ll give you a price once I see it. Quotes are free.':'It can change once I see it, and you approve the exact price before any work.');
-      if(P.model==='other'&&price==='Free quote') note='I\'ll give you a price once I see it. Quotes are free.';
-    }
-    $p('qpNote').textContent=note;
-    $p('qpRDev').textContent=pDevName();
-    $p('qpRIss').textContent=sell?'I buy electronics in any condition':other?'Tell me what it is':(pLabel()||'Not picked yet');
-    $p('qpRWay').textContent=sell?'Set by text':(pWayText()||'Not picked yet');
-    $p('qpInc').hidden=sell; $p('qpWayStep').hidden=sell;
-    $p('driftCta').hidden=!(P.dev==='dualsense'||P.dev==='xbox-pad');
-    $p('qpDiag').hidden=!DIAG_OF[P.dev];
-    $p('qpSms').textContent=sell?'Text me about it':'Text me this quote';
-    qpWays.querySelectorAll('.qp-card').forEach(function(c){ var on=c.dataset.way===P.way; c.classList.toggle('on',on); c.querySelector('button').setAttribute('aria-pressed',on?'true':'false'); });
-    qpTabs.querySelectorAll('.qp-tab').forEach(function(t){ t.setAttribute('aria-pressed',t.dataset.device===P.dev?'true':'false'); });
-    pLinks();
-  }
-  function planSelect(key,model){
-    if(key!=='sell'&&!DEVICES[key]) return;
-    var keep=key!=='sell'&&key!=='other'&&P.issue&&DEVICES[key].issues.some(function(x){return x[0]===P.issue;});
-    P.dev=key; P.model=model||''; if(!keep) P.issue='';
-    if(key==='other') P.issue='Other';
-    pRenderModels(); pRenderIssues(); pRender();
-  }
-  qpTabs.addEventListener('click',function(e){ var b=e.target.closest('.qp-tab'); if(!b) return; planSelect(b.dataset.device); track('planner_device',{device:b.textContent}); });
-  qpModels.addEventListener('click',function(e){ var b=e.target.closest('.qp-pill'); if(!b) return; P.model=P.model===b.dataset.model?'':b.dataset.model; pRenderModels(); pRenderIssues(); pRender(); var again=qpModels.querySelector('[data-model="'+(P.model||b.dataset.model)+'"]'); if(again) again.focus({preventScroll:true}); });
-  qpIssues.addEventListener('click',function(e){
-    var b=e.target.closest('.qp-main'); if(!b) return; var c=b.closest('.qp-card'), issue=c.dataset.issue; if(P.dev==='other') return;
-    if(issue==='Water damage'){ if(water&&typeof water.showModal==='function'){ water.showModal(); var wb=$p('waterBack'); if(wb) wb.focus(); } track('quote_water',{device:DEVICES[P.dev].name}); return; }
-    P.issue=issue; pRenderIssues(); pRender();
-    var again=qpIssues.querySelector('.qp-card[data-issue="'+issue.replace(/"/g,'\\"')+'"] button'); if(again) again.focus({preventScroll:true});
-    track('planner_problem',{device:DEVICES[P.dev].name,issue:issue});
-  });
-  qpWays.addEventListener('click',function(e){ var b=e.target.closest('.qp-main'); if(!b) return; P.way=b.closest('.qp-card').dataset.way; pRender(); });
-  ['qpName','qpNotes'].forEach(function(id){ $p(id).addEventListener('input',pLinks); });
-  $p('qpCopy').addEventListener('click',function(){
-    var el=$p('qpCopied'), txt=pSummary();
-    function say(ok){ el.textContent=ok?'Copied':'Copy didn\'t work. Use Text or Email instead.'; clearTimeout(say.t); say.t=setTimeout(function(){ el.textContent=''; },2200); }
-    function legacy(){ try{ var ta=document.createElement('textarea'); ta.value=txt; ta.setAttribute('readonly',''); ta.style.cssText='position:fixed;left:-9999px;top:0'; document.body.appendChild(ta); ta.select(); var ok=document.execCommand('copy'); document.body.removeChild(ta); say(ok); }catch(x){ say(false); } }
-    try{ if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function(){ say(true); },legacy); else legacy(); }catch(x){ legacy(); }
-    track('planner_copy',{device:pDevName()});
-  });
-  $p('qpSms').addEventListener('click',function(){ track('planner_text',{device:pDevName(),issue:P.issue}); });
-  $p('qpMail').addEventListener('click',function(){ track('planner_email',{device:pDevName(),issue:P.issue}); });
-  function track(ev,p){ if(typeof gtag==='function') gtag('event',ev,p||{}); }
-  /* Deep links, search and #quote-... hashes call this: pick the tab, then bring the planner into view */
-  function openDevice(key,from,model){
-    planSelect(key,model);
-    var t=qpTabs.querySelector('[data-device="'+key+'"]'); if(t) t.focus({preventScroll:true});
-    var fx=$p('fix'); if(fx) fx.scrollIntoView({block:'start'});
-  }
-  if(water) water.addEventListener('close',function(){ var f=qpIssues.querySelector('.qp-card[data-issue="Water damage"] button'); if(f&&!dlg.open) f.focus({preventScroll:true}); });
-  planSelect('ps5');
-
-  if(!dlg||typeof dlg.showModal!=='function') return;
-  var form=document.getElementById('issueForm'), opts=document.getElementById('issueOpts'), title=document.getElementById('issueTitle'),
-      legend=document.getElementById('issueLegend'), otherBox=document.getElementById('otherBox'), otherText=document.getElementById('otherText'),
-      err=document.getElementById('dlgErr'), result=document.getElementById('issueResult'), msgText=document.getElementById('msgText'),
-      sms=document.getElementById('smsLink'), mail=document.getElementById('mailLink'), current=null, currentKey=null, opener=null,
-      diagList=document.getElementById('diagList'), diagRes=document.getElementById('diagResult'), symptomsEl=document.getElementById('symptoms'), diagPick=null;
-  var modelOtherBox=document.getElementById('modelOtherBox'), modelOther=document.getElementById('modelOther'), modelHelp=document.getElementById('modelHelp'), estEl=document.getElementById('estimate');
-  var modelBox=document.getElementById('modelBox'), modelOpts=document.getElementById('modelOpts'), issueSet=document.getElementById('issueSet'),
-      otherLabel=document.getElementById('otherLabel'), diagCta=form.querySelector('.diag-cta');
-  function devName(){
-    if(!current||current.other) return 'device';
-    var m=modelOpts.querySelector('input:checked');
-    if(m&&m.value==='other'){ var t=modelOther.value.trim(); return current.name+(t?' ('+t+')':''); }
-    return m&&m.value?m.value:current.name;
-  }
   function estText(issue){
-    var m=modelOpts.querySelector('input:checked'), kind=m?m.dataset.kind:'', v=(m&&m.value==='other')?null:estValue(issue,currentKey,kind);
+    var m=modelOpts.querySelector('input:checked'), kind=m?m.dataset.kind:'', e=EST[issue], v=null;
+    if(m&&m.value==='other') v=null;
+    else if(e){ if(e.c&&(currentKey==='ps5'||currentKey==='xbox')) v=e.c; else if(e.p&&(currentKey==='dualsense'||currentKey==='xbox-pad')&&kind!=='edge'&&kind!=='elite') v=e.p; else if(e.x&&currentKey==='xbox-pad'&&kind!=='elite') v=e.x; else if(e.ps&&currentKey==='dualsense'&&kind!=='edge') v=e.ps; }
     if(issue==='No picture on the TV (HDMI)') return '<b>About the price:</b> HDMI port repair is coming soon. Text me anyway, and I\'ll tell you if it\'s something simpler I can fix.';
     return v?'<b>Estimated price: '+v+'.</b> It can change once I see it, and you approve the exact price before any work.':'<b>About the price:</b> I\'ll give you a price once I see it. Quotes are free.';
   }
@@ -1883,7 +1649,7 @@ document.addEventListener('click',function(e){
     var m=modelOpts.querySelector('input:checked');
     el.innerHTML=m?estText(pick.value):'<b>Pick your model</b> above to see the price.';
   }
-  function openDialog(key,from,model){
+  function openDevice(key,from,model){
     var d=DEVICES[key]; if(!d) return; current=d; currentKey=key; opener=from||document.activeElement;
     modelOpts.innerHTML='';
     if(d.models){
@@ -1893,7 +1659,7 @@ document.addEventListener('click',function(e){
         lab.appendChild(r); lab.appendChild(document.createTextNode(m[0])); modelOpts.appendChild(lab);
       });
     }
-    modelBox.hidden=!d.models; modelOtherBox.hidden=true; modelOther.value=''; if(d.help) modelHelp.href='/which-model#'+d.help; issueSet.querySelector('legend').hidden=!!d.other; if(diagCta) diagCta.hidden=!!d.other; 
+    modelBox.hidden=!d.models; modelOtherBox.hidden=true; modelOther.value=''; if(d.help) modelHelp.href='/which-model#'+d.help; issueSet.querySelector('legend').hidden=!!d.other; if(diagCta) diagCta.hidden=!!d.other; var dc=document.getElementById('driftCta'); if(dc) dc.hidden=!(key==='dualsense'||key==='xbox-pad');
     otherLabel.textContent=d.other?'What device is it, and what\'s wrong?':'What happened?';
     otherText.placeholder=d.other?'Example: Nintendo Switch with joycon drift, an Oculus Quest 2 that won\'t charge, or a gaming laptop that overheats':'Example: makes a clicking noise, or the X button doesn\'t work';
     modelOther.placeholder=d.ph||'Example: an older model';
@@ -1911,7 +1677,7 @@ document.addEventListener('click',function(e){
   }
   /* Repair pages link to /#quote-ps5 etc. to open that device's quote form */
   (function(){ var m=location.hash.match(/^#quote-(ps5|xbox|dualsense|xbox-pad)$/); if(!m) return;
-    window.addEventListener('load',function(){ var fx=document.getElementById('fix'); if(fx) fx.scrollIntoView(); openDevice(m[1]); }); })();
+    window.addEventListener('load',function(){ var fx=document.getElementById('fix'); if(fx) fx.scrollIntoView(); openDevice(m[1],document.querySelector('[data-device="'+m[1]+'"]')); }); })();
   function allowUnselect(box,onChange){
     var was=null;
     box.addEventListener('pointerdown',function(e){ var l=e.target.closest('label'); var r=l?box.querySelector('#'+l.htmlFor):null; was=(r&&r.checked)?r:null; });
@@ -2078,8 +1844,7 @@ document.addEventListener('click',function(e){
     d.addEventListener('click',function(e){ if(e.target===d) d.close(); });
   });
   dlg.addEventListener('close',function(){ if(opener&&opener.focus) opener.focus(); });
-  /* "Take a 1-minute check" in the planner opens the self-check inside the quote dialog */
-  document.getElementById('planDiag').addEventListener('click',function(){ if(!DIAG_OF[P.dev]) return; openDialog(P.dev,this,P.model&&P.model!=='other'?P.model:''); showDiagList(); track('diag_open',{device:current&&current.name}); });
+  document.querySelectorAll('.dev-card').forEach(function(b){ b.addEventListener('click',function(){ openDevice(b.dataset.device,b); }); });
 
   /* ---------- search ---------- */
   var TOWNS=['peabody','salem','danvers','beverly','lynn','lynnfield','saugus','marblehead','swampscott','nahant','middleton','topsfield','wenham','hamilton','ipswich','essex','manchester','gloucester','rockport','newburyport','wakefield','reading','north reading','rowley','newbury','salisbury','amesbury','merrimac','west newbury','georgetown','groveland','boxford','haverhill','revere'];
@@ -2134,8 +1899,7 @@ document.addEventListener('click',function(e){
     list.hidden=true;
     track('site_search',{search_term:input.value.replace(/\S+@\S+/g,'[email]').replace(/\d[\d\s().-]{3,}\d/g,'[number]'),result:e.label});
     if(e.water){ water.showModal(); document.getElementById('waterBack').textContent='OK'; document.getElementById('waterBack').focus(); return; }
-    if(e.dev){ openDevice(e.dev,null,e.model); return; }
-    if(e.go==='#controllers'||e.go==='#consoles'){ openDevice(e.go==='#controllers'?'dualsense':'ps5'); msg.textContent='Showing: '+e.label+'.'; return; }
+    if(e.dev){ var card=document.querySelector('.dev-card[data-device="'+e.dev+'"]'); if(card){ card.scrollIntoView({block:'center'}); openDevice(e.dev,card,e.model); } return; }
     if(e.go.charAt(0)==='/'){ location.href=e.go; return; }
     var t=document.querySelector(e.go); if(!t) return;
     t.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
