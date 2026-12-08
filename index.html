@@ -581,6 +581,15 @@ ol.steps p{margin:0;color:var(--muted);font-size:15px}
 .pcalc > p{color:var(--muted);margin:0 0 16px}
 .pcalc label{display:block;font-weight:700;margin-bottom:6px}
 .pc-row{display:flex;gap:10px}
+.pc-combo{position:relative;flex:1;min-width:0;display:flex}
+.pc-combo input{width:100%}
+.pc-sug{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:1000;margin:0;padding:6px;list-style:none;background:var(--panel);border:1px solid #6b84a3;border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.45);max-height:280px;overflow:auto}
+.pc-sug li{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px;padding:8px 12px;border-radius:8px;font:600 16px var(--body);color:var(--fg);cursor:pointer}
+.pc-sug li small{font:500 13px var(--body);color:var(--muted);white-space:nowrap}
+.pc-sug li[aria-selected="true"],.pc-sug li:hover{background:rgba(34,211,238,.14);color:#fff}
+.sell-note{margin:14px 0 0;padding:14px 18px;border:1px solid var(--line);border-radius:12px;background:var(--panel);font:500 15px var(--body);color:var(--fg)}
+.sell-note a{font-weight:700;white-space:nowrap}
+.sell-note a::after{content:" \203A"}
 .pc-row input{flex:1;min-width:0;font:500 16px var(--body);color:var(--fg);background:var(--bg);border:1px solid #6b84a3;border-radius:10px;padding:12px 14px}
 .pc-row input:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
 .pc-row .btn{cursor:pointer}
@@ -1002,8 +1011,8 @@ html.locked{overflow:hidden}
             <tr><td class="svc"><b>Soldering and board repair</b><span>HDMI ports, charging ports.</span></td><td class="shop" data-l="Typical">Varies</td><td class="soon" data-l="My price">Coming soon</td><td class="save" data-l="You save">Soon</td></tr>
           </tbody>
         </table>
-        <p class="fine">Selling a phone or laptop? I buy them working or broken. <a href="/shop#sell">Get an offer</a>.</p>
       </div>
+      <p class="sell-note">Selling a phone or laptop? I buy them working or broken. <a href="/shop#sell">Get an offer</a></p>
       <p class="fine">"+" is the starting price. It only goes up if you need a part, and I text you first. Drift is a cleaning or a new stick, depending on the model. Edge and Elite cost more, priced after I see them. Pay cash or Zelle when it's done.</p>
       <p class="fine">Full details: <a href="/consoles">Consoles</a> &middot; <a href="/controllers">Controllers</a></p>
       <details class="method"><summary>Where the "typical" prices come from</summary>
@@ -1060,7 +1069,7 @@ html.locked{overflow:hidden}
           <form id="pcForm" novalidate>
             <label for="pcIn">Your ZIP code or town</label>
             <div class="pc-row">
-              <input id="pcIn" type="text" inputmode="text" autocomplete="postal-code" list="pcTowns" maxlength="40" aria-describedby="pcHint">
+              <div class="pc-combo"><input id="pcIn" type="text" inputmode="text" autocomplete="off" autocapitalize="words" spellcheck="false" maxlength="40" aria-describedby="pcHint" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="pcSug"><ul id="pcSug" class="pc-sug" role="listbox" aria-label="Matching towns" hidden></ul></div>
               <button class="btn primary" type="submit">Check</button>
             </div>
             <p class="hint" id="pcHint">Example: 01960, or Wakefield. Works for any Massachusetts town.</p>
@@ -2053,6 +2062,47 @@ document.addEventListener('click',function(e){
     if(mi){ mi.value=Math.min(45,Math.max(1,road||1)); slide(); estPlace=city==='Peabody'?'Peabody':city; estIsland=false; est(); }
     if(typeof gtag==='function') gtag('event','pickup_check',{result:road<=FREE?'free':'fee'});
   }
+  /* Town suggestions: type a few letters, tap a town */
+  (function(){
+    var ul=document.getElementById('pcSug'), dl=document.getElementById('pcTowns'); if(!ul||!dl) return;
+    var names=Array.prototype.map.call(dl.options,function(o){return o.value;}), cur=-1, items=[];
+    function dist(n){ var k=n.toLowerCase().replace(/,\s*/g,' '); var m=D.t[k]; if(m==null) m=D.t[k+' nh']; return (m==null||m<0)?999:m; }
+    function close(){ ul.hidden=true; ul.innerHTML=''; inp.setAttribute('aria-expanded','false'); inp.removeAttribute('aria-activedescendant'); cur=-1; items=[]; }
+    function pick(n){ inp.value=n; close(); run(n); }
+    function hi(i){ items.forEach(function(li,j){ li.setAttribute('aria-selected',j===i?'true':'false'); }); cur=i; if(i>=0){ inp.setAttribute('aria-activedescendant',items[i].id); items[i].scrollIntoView({block:'nearest'}); } else inp.removeAttribute('aria-activedescendant'); }
+    function open(){
+      var q=inp.value.trim().toLowerCase();
+      if(q.length<2||/^\d/.test(q)){ close(); return; }
+      var pre=[], word=[];
+      names.forEach(function(n){ var l=n.toLowerCase(); if(l.indexOf(q)===0) pre.push(n); else if(l.indexOf(' '+q)>0||l.indexOf('-'+q)>0) word.push(n); });
+      var mi=function(n){ var d=dist(n); return d>=999?999:Math.max(1,Math.round(d*ROAD)); };
+      var by=function(a,b){ return mi(a)-mi(b)||a.length-b.length||a.localeCompare(b); };
+      var list=pre.sort(by).concat(word.sort(by)).slice(0,6);
+      if(!list.length||(list.length===1&&list[0].toLowerCase()===q)){ close(); return; }
+      ul.innerHTML=''; items=list.map(function(n,i){
+        var li=document.createElement('li'); li.id='pcSug'+i; li.setAttribute('role','option'); li.setAttribute('aria-selected','false');
+        var t=document.createElement('span'); t.textContent=n; li.appendChild(t);
+        var d=dist(n); if(d<999){ var sm=document.createElement('small'); sm.textContent=n==='Peabody'?'free':'about '+Math.max(1,Math.round(d*ROAD))+' mi'; li.appendChild(sm); }
+        li.addEventListener('mousedown',function(e){ e.preventDefault(); });
+        li.addEventListener('click',function(){ pick(n); });
+        ul.appendChild(li); return li;
+      });
+      ul.hidden=false; inp.setAttribute('aria-expanded','true'); cur=-1;
+      var r=ul.getBoundingClientRect(), vh=(window.visualViewport?window.visualViewport.height:window.innerHeight)-12, room=inp.getBoundingClientRect().top-90;
+      if(r.bottom>vh&&room>0) window.scrollBy(0,Math.min(r.bottom-vh,room));
+    }
+    inp.addEventListener('input',open);
+    inp.addEventListener('focus',function(){ if(inp.value.trim().length>=2) open(); });
+    inp.addEventListener('blur',function(){ setTimeout(close,120); });
+    inp.addEventListener('keydown',function(e){
+      if(ul.hidden) return;
+      if(e.key==='ArrowDown'){ e.preventDefault(); hi(Math.min(items.length-1,cur+1)); }
+      else if(e.key==='ArrowUp'){ e.preventDefault(); hi(Math.max(-1,cur-1)); }
+      else if(e.key==='Enter'&&cur>=0){ e.preventDefault(); pick(items[cur].firstChild.textContent); }
+      else if(e.key==='Escape'){ e.preventDefault(); close(); }
+    });
+    f.addEventListener('submit',close);
+  })();
   f.addEventListener('submit',function(e){ e.preventDefault(); run(inp.value); });
   function pick(t){
     inp.value=t; run(t);
