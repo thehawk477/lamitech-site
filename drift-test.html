@@ -388,7 +388,7 @@ html.locked{overflow:hidden}
     <div class="dt-opt">
       <h3>Text me</h3>
       <p>Send me your numbers and I'll tell you what I'd check first. Stick drift repair is $30+ per controller: a cleaning, or a new stick if it's worn out. The price depends on the model. If I can't fix it, you pay nothing.</p>
-      <a class="btn primary" id="dtText" href="sms:+18572441258?&amp;body=Hi%2C%20I%20tested%20my%20controller%20on%20your%20site%20for%20drift.">Text me your results</a>
+      <div style="display:flex;flex-wrap:wrap;gap:8px"><a class="btn primary" id="dtText" href="sms:+18572441258?&amp;body=Hi%2C%20I%20tested%20my%20controller%20on%20your%20site%20for%20drift.">Text me your results</a><a class="btn ghost" id="dtMail" href="mailto:lamitechrepair@gmail.com?subject=Drift%20test%20results&amp;body=Hi%2C%20I%20tested%20my%20controller%20on%20your%20site%20for%20drift." data-desk="Email me your results">Email instead</a></div>
     </div>
     <div class="dt-opt">
       <h3>Clean it yourself</h3>
@@ -537,7 +537,7 @@ html.locked{overflow:hidden}
   var banner=$('dtBanner'), status=$('dtStatus'), bar=$('dtBar'), which=$('dtWhich'), again=$('dtAgain'), demoBtn=$('dtDemo'), demoNote=$('dtDemoNote'), txt=$('dtText');
   var ul=$('dtBtns'), lis=[], tested={}, padBtns=document.querySelectorAll('#dtPad .pb[data-b]');
   var warned=false, idx=null, demo=false, running=false, fam='', state='wait', tStill=0, tMeasure=0, hist=[], samples=[], last='', t0=0;
-  var TXT0=txt.getAttribute('href');
+  var TXT0=txt.getAttribute('href'), mailA=$('dtMail'), MAIL0=mailA.getAttribute('href');
 
   function say(m,cls){ if(m!==last){status.textContent=m;last=m;} banner.className='dt-banner '+cls; }
   function family(id){ id=(id||'').toLowerCase();
@@ -572,7 +572,7 @@ html.locked{overflow:hidden}
     var c=v<=0.05?'ok':v<=0.15?'slight':'bad'; box.classList.add(c);
     $('dtVer'+side).textContent=c==='ok'?'No drift':c==='slight'?'Slight drift':v>0.6?'Severe drift (unless something is pushing the stick)':'Drift';
   }
-  function reset(){ warned=false; state='settle'; tStill=0; tMeasure=0; hist=[]; samples=[]; verdict('L',null); verdict('R',null); again.hidden=true; $('dtNextBtn').hidden=true; bar.style.width='0'; txt.setAttribute('href',TXT0); }
+  function reset(){ warned=false; state='settle'; tStill=0; tMeasure=0; hist=[]; samples=[]; verdict('L',null); verdict('R',null); again.hidden=true; $('dtNextBtn').hidden=true; bar.style.width='0'; txt.setAttribute('href',TXT0); mailA.setAttribute('href',MAIL0); }
   function demoAxes(t){
     if(t<1.4){ var a=t*6; return [0.7*Math.cos(a),0.7*Math.sin(a),0.02,0.01]; } // pretend someone is still holding the stick
     return [0.17+0.004*Math.sin(t*9),-0.08+0.004*Math.cos(t*7),0.012+0.003*Math.sin(t*5),0.018+0.003*Math.cos(t*6)];
@@ -623,7 +623,7 @@ html.locked{overflow:hidden}
     verdict('L',L); verdict('R',R); state='done'; again.hidden=false; $('dtNextBtn').hidden=false; bar.style.width='100%';
     var worst=Math.max(L,R);
     say((demo?'Example result: ':'Done. ')+(worst<=0.05?'No drift found. Left '+L.toFixed(2)+', right '+R.toFixed(2)+'.':worst<=0.15?'Slight drift. Left '+L.toFixed(2)+', right '+R.toFixed(2)+'. See what’s next below.':'Drift found. Left '+L.toFixed(2)+', right '+R.toFixed(2)+'. See what’s next below.'),'done');
-    if(!demo) txt.setAttribute('href','sms:+18572441258?&body='+encodeURIComponent('Hi, I tested my '+(fam&&fam!=='gen'?LABEL[fam]:'controller')+' on your site. Left stick drift '+L.toFixed(2)+', right stick drift '+R.toFixed(2)+'. Can you fix it?'));
+    if(!demo){ var dtMsg='Hi, I tested my '+(fam&&fam!=='gen'?LABEL[fam]:'controller')+' on your site. Left stick drift '+L.toFixed(2)+', right stick drift '+R.toFixed(2)+'. Can you fix it?'; txt.setAttribute('href','sms:+18572441258?&body='+encodeURIComponent(dtMsg)); mailA.setAttribute('href','mailto:lamitechrepair@gmail.com?subject='+encodeURIComponent('Drift test results')+'&body='+encodeURIComponent(dtMsg)); }
   }
   function start(){ if(!running){ running=true; t0=performance.now(); requestAnimationFrame(frame); } }
   window.addEventListener('gamepadconnected',function(e){ if(demo) return; idx=e.gamepad.index; start(); });
@@ -637,6 +637,19 @@ html.locked{overflow:hidden}
   });
   if(!('getGamepads' in navigator)) say("This browser can't read controllers. Try an up-to-date Chrome, Edge, Firefox or Safari.",'stop');
   else { layout('xbox'); which.textContent='No controller yet'; if(getPad()) start(); }
+})();
+</script>
+<script>
+/* On a computer, "text" links usually do nothing, so Email becomes the main button there */
+(function(){
+  if(!window.matchMedia||!matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+  document.querySelectorAll('[data-desk]').forEach(function(b){
+    var g=b.parentNode, p=g.querySelector('.btn.primary');
+    if(p&&p!==b){ p.classList.remove('primary'); p.classList.add('ghost'); }
+    b.classList.remove('ghost'); b.classList.add('primary'); g.insertBefore(b,g.firstChild);
+    if(b.getAttribute('data-desk')) b.textContent=b.getAttribute('data-desk');
+  });
+  document.querySelectorAll('[data-desk-hint]').forEach(function(h){ h.textContent=h.getAttribute('data-desk-hint'); });
 })();
 </script>
 </body>

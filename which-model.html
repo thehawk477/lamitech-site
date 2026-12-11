@@ -340,7 +340,7 @@ html.locked{overflow:hidden}
 
   <h2>Still not sure?</h2>
   <p>Send me a photo and I'll tell you.</p>
-  <div class="cta"><a class="btn primary" href="sms:+18572441258">Text me a photo</a><a class="btn ghost" href="/#fix">Back to get a quote</a></div>
+  <div class="cta"><a class="btn primary" href="sms:+18572441258">Text me a photo</a><a class="btn ghost" href="mailto:lamitechrepair@gmail.com?subject=Which%20model%20is%20this%3F&amp;body=Hi%2C%20here%27s%20a%20photo%20of%20my%20device.%20Which%20model%20is%20it%3F" data-desk="Email me a photo">Email instead</a><a class="btn ghost" href="/#fix">Back to get a quote</a></div>
 </main>
 <footer class="foot">
   <div class="in">
@@ -442,6 +442,19 @@ html.locked{overflow:hidden}
   function watch(el,isOpen){ var st=isOpen(el); if(st) lock(); new MutationObserver(function(){ var o=isOpen(el); if(o!==st){ st=o; if(o) lock(); else unlock(); } }).observe(el,{attributes:true,attributeFilter:['open','hidden']}); }
   document.querySelectorAll('dialog').forEach(function(d){ watch(d,function(e){ return e.open; }); });
   var mp=document.getElementById('menuPanel'); if(mp) watch(mp,function(e){ return !e.hidden; });
+})();
+</script>
+<script>
+/* On a computer, "text" links usually do nothing, so Email becomes the main button there */
+(function(){
+  if(!window.matchMedia||!matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+  document.querySelectorAll('[data-desk]').forEach(function(b){
+    var g=b.parentNode, p=g.querySelector('.btn.primary');
+    if(p&&p!==b){ p.classList.remove('primary'); p.classList.add('ghost'); }
+    b.classList.remove('ghost'); b.classList.add('primary'); g.insertBefore(b,g.firstChild);
+    if(b.getAttribute('data-desk')) b.textContent=b.getAttribute('data-desk');
+  });
+  document.querySelectorAll('[data-desk-hint]').forEach(function(h){ h.textContent=h.getAttribute('data-desk-hint'); });
 })();
 </script>
 </body>
