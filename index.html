@@ -267,7 +267,7 @@ legend{font:700 16px var(--body);margin-bottom:10px;padding:0}
 .dlg-err{border:1.5px solid #f87171;background:rgba(248,113,113,.1);color:#fecaca;border-radius:12px;padding:12px 14px;margin:0 0 14px;font-size:15px}
 .dlg-err b{color:#fff}.dlg-err ul{margin:6px 0 0;padding-left:20px}.dlg-err li{margin:2px 0}
 .dlg-err:focus{outline:3px solid #f87171;outline-offset:2px}
-fieldset.invalid{border:1.5px solid #f87171;border-radius:12px;padding:10px;background:rgba(248,113,113,.06)}
+fieldset.invalid{border-radius:12px;outline:1.5px solid #f87171;outline-offset:4px;background:rgba(248,113,113,.06)}
 input.invalid,textarea.invalid{border-color:#f87171!important;box-shadow:0 0 0 2px rgba(248,113,113,.35)}
 .err:empty{margin:0}
 .dlg-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
@@ -299,6 +299,7 @@ input.invalid,textarea.invalid{border-color:#f87171!important;box-shadow:0 0 0 2
 .qprice{background:rgba(52,211,153,.08);border:1px solid var(--ok);border-radius:14px;padding:16px;margin:0 0 12px}
 .qprice-big{margin:0;font:800 34px/1.1 var(--display);letter-spacing:-.02em;color:var(--fg)}
 .qprice-for{margin:6px 0 0;color:var(--muted);font-size:15px}
+#issueDlg{margin-top:16px;margin-bottom:auto}
 #issueDlg .live-est{background:none;border:0;padding:0;margin:0 0 12px;color:var(--muted)}
 .qperks{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .qperks li{font:600 14px/1.3 var(--body);padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:rgba(11,20,34,.6)}
@@ -1536,7 +1537,7 @@ document.addEventListener('click',function(e){
     'Fan stopped working':{c:'about $70 for a cleaning, plus a new fan if it needs one'},
     'Shuts off by itself':{c:'about $70, since it\'s usually dust'},
     'Stick drift':{p:'about $30, a cleaning or a new stick'},
-    'Bumper or trigger not working':{x:'about $25',ps:'about $25 for a bumper. A trigger is priced after I see it'},
+    'Bumper or trigger not working':{x:'about $25 for a bumper. A trigger is priced after I see it',ps:'about $25 for a bumper. A trigger is priced after I see it'},
     'Battery dies fast':{ps:'about $40, battery included'}
   };
   function estText(issue){
@@ -1590,7 +1591,7 @@ document.addEventListener('click',function(e){
   var tapped=false;
   [modelOpts,opts].forEach(function(b){ b.addEventListener('pointerdown',function(){ tapped=true; }); b.addEventListener('keydown',function(){ tapped=false; }); });
   function autoNext(name){ var t=tapped; tapped=false; if(t) setTimeout(function(){ if(STEPS[si]===name&&dlg.open) goNext(); },220); }
-  modelOpts.addEventListener('change',function(){ liveEst(); var m=modelOpts.querySelector('input:checked'); if(m) fixed(modelBox); modelOtherBox.hidden=!(m&&m.value==='other'); if(modelOtherBox.hidden){ fixed(modelOther); autoNext('model'); } else { tapped=false; modelOther.focus(); } });
+  modelOpts.addEventListener('change',function(){ liveEst(); var m=modelOpts.querySelector('input:checked'); if(m) fixed(modelBox); modelOtherBox.hidden=!(m&&m.value==='other'); if(modelOtherBox.hidden){ fixed(modelOther); autoNext('model'); } else { tapped=false; } });
   opts.addEventListener('change',function(e){
     if(e.target.name!=='issue') return; liveEst(); fixed(issueSet);
     if(e.target.value!=='Other') fixed(otherText);
@@ -1620,19 +1621,20 @@ document.addEventListener('click',function(e){
   /* Starting price shown on each problem card */
   function cardPrice(issue){
     var m=pickedModel(), kind=m?m.dataset.kind:'', pad=currentKey==='dualsense'||currentKey==='xbox-pad', time=pad?'often same day':'usually 1 to 2 days', v='';
-    if(issue==='Other') return 'Free quote';
+    if(issue==='Other') return 'Price after I see it &middot; quotes are free';
     if(m&&m.value==='other') return 'Price after I see it';
     if(issue==='Needs a cleaning (dusty or overheating)'&&!pad) v='$70';
     else if(issue==='Stick drift'&&pad&&kind!=='edge'&&kind!=='elite') v='$30';
     else if(issue==='Bumper or trigger not working'&&((currentKey==='xbox-pad'&&kind!=='elite')||(currentKey==='dualsense'&&kind!=='edge'))) v='$25';
     else if(issue==='Battery dies fast'&&currentKey==='dualsense'&&kind!=='edge') v='$40';
+    if(v&&issue==='Bumper or trigger not working') return 'Bumper <b>from '+v+'</b> &middot; trigger priced after I see it';
     return v?'<b>From '+v+'</b> &middot; '+time:'Price after I see it';
   }
   function refreshCards(){ opts.querySelectorAll('label.opt').forEach(function(l){ var r=l.querySelector('input'), p=l.querySelector('.opt-p'); if(p) p.innerHTML=cardPrice(r.value); }); }
   function renderPrice(){
     var pick=opts.querySelector('input:checked'), big=document.getElementById('qPriceBig'), forEl=document.getElementById('qPriceFor');
     var c=pick?cardPrice(pick.value):'', mt=c.match(/\$\d+/);
-    big.textContent=mt?'About '+mt[0]:'Free quote';
+    big.textContent=mt?'From '+mt[0]:'Price after I see it';
     forEl.textContent=devName()+(pick?', '+(pick.value==='Other'?'something else':(pick.dataset.label||pick.value).toLowerCase()):'');
     liveEst();
   }
@@ -1676,19 +1678,21 @@ document.addEventListener('click',function(e){
     if(current.other){
       var ot=otherText.value.trim();
       estEl.innerHTML='<b>About the price:</b> I\'ll let you know if I can fix it, and give you a price once I see it. Quotes are free.';
-      showMsg('Hi Lami Tech Repair, I have something that isn\'t on your list: '+ot+'. Can you fix it?'+handoff()+' I\'ll send a photo or video.');
+      showMsg('Hi Lami Tech Repair, I have something that isn\'t on your list: '+trimEnd(ot)+'. Can you fix it?'+handoff()+' I\'ll send a photo or video.');
       track('quote_ready',{device:'Other',issue:'Other'}); return;
     }
     var pick=opts.querySelector('input:checked');
-    var detail=pick.dataset.label||pick.value; if(pick.value==='Other') detail='Other: '+otherText.value.trim();
+    if(!pick){ showStep(STEPS.indexOf('issue')); showErrs([['Pick the problem that matches best, or choose "Something else."',issueSet]]); return; }
+    var detail=pick.dataset.label||pick.value; if(pick.value==='Other') detail=trimEnd(otherText.value);
     estimate(pick.value); showMsg('Hi Lami Tech Repair, I need help with my '+devName()+'. Problem: '+detail+'.'+handoff()+' I\'ll send a photo or video.');
     track('quote_ready',{device:current.name,issue:pick.value});
   }
   var hoTown=document.getElementById('hoTown'), hoWhenSet=document.getElementById('hoWhenSet');
   var WHEN={today:'today',tomorrow:'tomorrow',weekend:'this weekend',any:'any day and time works'};
+  function trimEnd(v){ return v.trim().replace(/[\s.!?,;:]+$/,''); }
   function handoff(){
     var w=form.querySelector('input[name="hoWhen"]:checked'), t=hoTown.value.trim(), out=' Handoff: let\'s meet at a public spot.';
-    if(t) out+=' I\'m in '+t+'.';
+    if(t) out+=' I\'m in '+trimEnd(t)+'.';
     out+=' Timing: '+(w?WHEN[w.value]:'flexible, let\'s set it by text')+'.';
     return out;
   }
@@ -1724,11 +1728,12 @@ document.addEventListener('click',function(e){
   document.getElementById('diagAgain').addEventListener('click',showDiagList);
   document.getElementById('diagText').addEventListener('click',function(){
     if(!diagPick) return;
+    opts.querySelectorAll('input[name="issue"]').forEach(function(r){ r.checked=r.value===diagPick.i; }); otherBox.hidden=true;
     if(!modelOpts.querySelector('input:checked')&&current.models){ diagRes.hidden=true; form.hidden=false; showStep(0); showErrs([['Pick your model, or choose "Other or not sure."',modelBox]]); return; }
     estimate(diagPick.i); showMsg('Hi Lami Tech Repair, I need help with my '+devName()+'. Problem: '+((current.issues||[]).filter(function(x){return x[0]===diagPick.i;}).map(function(x){return x[1];})[0]||diagPick.i)+'. I already tried the basic steps from your self-check.'+handoff()+' I\'ll send a photo or video.');
     track('diag_text',{device:current.name,issue:diagPick.i});
   });
-  document.getElementById('backBtn').addEventListener('click',function(){ result.hidden=true; form.hidden=false; showStep(STEPS.length-1); });
+  document.getElementById('backBtn').addEventListener('click',function(){ result.hidden=true; form.hidden=false; showStep(current.other||opts.querySelector('input:checked')?STEPS.length-1:STEPS.indexOf('issue')); });
   document.getElementById('copyMsg').addEventListener('click',function(){
     var b=this, old=b.textContent;
     function done(ok){ b.textContent=ok?'Copied':'Select the message above'; if(!ok){msgText.select();} setTimeout(function(){b.textContent=old},1800); }
