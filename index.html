@@ -58,7 +58,7 @@ footer{border-top:1px solid #000;margin-top:14pt;padding-top:8pt}}
   "telephone": "+1-857-244-1258",
   "email": "lamitechrepair@gmail.com",
   "address": {"@type": "PostalAddress", "addressLocality": "Peabody", "addressRegion": "MA", "addressCountry": "US"},
-  "areaServed": ["Peabody", "Danvers", "Salem", "Lynn", "Lynnfield", "Beverly", "Middleton", "Swampscott", "Marblehead", "Saugus", "Wakefield", "Wenham", "Melrose", "Reading", "Hamilton", "Nahant", "North Reading", "Stoneham", "Topsfield", "Malden", "Revere", "Everett", "Boxford", "Chelsea", "Manchester-by-the-Sea", "Woburn", "Essex", "Medford", "Wilmington", "Winchester", "Winthrop", "Burlington", "Ipswich", "Somerville", "Andover", "Arlington", "North Andover", "Rowley", "Boston", "Cambridge", "Georgetown", "Belmont", "Lexington", "Tewksbury", "Billerica", "Brookline", "Gloucester", "Groveland", "Lawrence", "Watertown", "Massachusetts"],
+  "areaServed": ["Peabody, MA", "North Shore, MA"],
   "priceRange": "$25+",
   "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"], "opens": "07:00", "closes": "22:00"}],
   "sameAs": ["https://www.facebook.com/profile.php?id=61596750237914", "https://www.instagram.com/lamitechrepair/", "https://www.yelp.com/biz/lami-tech-repair-peabody", "https://nextdoor.com/page/lami-tech-repair-peabody-ma", "https://g.page/r/Ce7PV6UOvdixEBM"]
@@ -1742,7 +1742,6 @@ document.addEventListener('click',function(e){
   document.querySelectorAll('.dev-card').forEach(function(b){ b.addEventListener('click',function(){ openDevice(b.dataset.device,b); }); });
 
   /* ---------- search ---------- */
-  var TOWNS=['peabody','salem','danvers','beverly','lynn','lynnfield','saugus','marblehead','swampscott','nahant','middleton','topsfield','wenham','hamilton','ipswich','essex','manchester','gloucester','rockport','newburyport','wakefield','reading','north reading','rowley','newbury','salisbury','amesbury','merrimac','west newbury','georgetown','groveland','boxford','haverhill','revere'];
   var IDX=[
     {label:'PS5 repair and cleaning',note:'Console',dev:'ps5',k:['ps5','playstation','playstation 5','play station','ps 5','sony','ps5 repair','ps5 disc','ps5 digital']},
     {label:'PS5 Slim',note:'Console',dev:'ps5',model:'PS5 Slim',k:['ps5 slim','slim','playstation slim']},
@@ -1765,7 +1764,7 @@ document.addEventListener('click',function(e){
     {label:'Devices for sale',note:'Tested, 30-day guarantee',go:'/shop#for-sale',k:['for sale','buy a ps5','buy ps5','buy xbox','used ps5','used xbox','refurbished','shop','store','buy a controller']},
     {label:'Rules for buying and selling',note:'ID, age, guarantee',go:'/shop#sell',k:['rules','policy','id','photo id','age','18','minor','stolen','serial','guardian']},
     {label:'Sell me your device',note:'Cash or Zelle',go:'/shop#sell',k:['sell','selling','buy','buying','cash','trade','trade in','broken console','sell controller','sell ps5','sell xbox','for parts','laptop','sell laptop','sell phone','sell iphone']},
-    {label:'Where we meet',note:'Public meetups only',go:'#area',k:['area','service area','towns','where','location','near me','north shore','meet','meetup','pickup','pick up','drop off','dropoff','travel','delivery'].concat(TOWNS)},
+    {label:'Where we meet',note:'Public meetups only',go:'#area',k:['area','service area','where','location','near me','north shore','meet','meetup','meet up','pickup','pick up']},
     {label:'Questions and guarantee',note:'FAQ',go:'#faq',k:['faq','question','questions','guarantee','warranty','how long','time','payment','pay','zelle','venmo','refund']},
     {label:'Contact me',note:'Call, text or email',go:'#contact',k:['message','form','contact form','send message','email me','write','contact']},
     {label:'Contact',note:'Call, text or email',go:'#contact',k:['contact','call','text','email','phone number','number','reach','message','hours','open']},
