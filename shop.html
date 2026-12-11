@@ -289,6 +289,7 @@ details.rules-d[open] summary{border-bottom:1px solid var(--line);margin-bottom:
 .sform .tap{display:flex;margin:0}
 .sform .agree{display:flex;margin:12px 0 0;font-weight:500}
 .tapset.invalid .tap,.rulebox.invalid{border-color:#f87171}
+.tapset.invalid legend::after{content:" Pick one.";color:#fca5a5;font-weight:600}
 .opt{color:var(--muted);font-weight:500}
 .rulebox{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:18px 0 0}
 .rulebox h3{margin:0 0 8px;font-size:17px}
@@ -419,7 +420,7 @@ details.rules-d[open] summary{border-bottom:1px solid var(--line);margin-bottom:
       <p class="err" id="sellErr" role="alert"></p>
       <div class="acts"><button class="btn primary" type="submit" data-via="text">Text it to me</button><button class="btn ghost" type="submit" data-via="email" data-desk="">Email it to me</button></div>
       <div class="fb" id="sellFb" hidden>
-        <p><b>Your text or email app should open.</b> Didn't? Copy this and text it to (857) 244-1258, or email it.</p>
+        <p data-desk-hint="Your email should open. Didn't? Copy this and email it to lamitechrepair@gmail.com, or text it to (857) 244-1258 from your phone."><b>Your text or email app should open.</b> Didn't? Copy this and text it to (857) 244-1258, or email it.</p>
         <label for="sMsg" class="vh">Your message</label>
         <textarea class="msgbox" id="sMsg" readonly rows="4"></textarea>
         <div class="acts"><button class="btn ghost" type="button" id="sCopy">Copy</button><a class="btn ghost" id="sMail" href="mailto:lamitechrepair@gmail.com">Email it</a></div>
@@ -435,14 +436,14 @@ details.rules-d[open] summary{border-bottom:1px solid var(--line);margin-bottom:
     <div class="empty" id="empty" hidden>
       <h3>Looking for something?</h3>
       <p>Nothing is listed right now. Text me what you want, like a PS5 Slim or a DualSense, and I'll tell you when I have one. Every device I sell is tested and comes with a 30-day guarantee.</p>
-      <div class="cta"><a class="btn primary" id="specific" href="sms:+18572441258">Text me what you want</a><a class="btn ghost" id="notify" href="sms:+18572441258">Text me when something's in</a></div>
+      <div class="cta"><a class="btn primary" id="specific" href="sms:+18572441258">Text me what you want</a><a class="btn ghost" id="notify" href="sms:+18572441258">Text me when something's in</a><a class="btn ghost" href="mailto:lamitechrepair@gmail.com?subject=Looking%20for%20a%20device&amp;body=Hi%20Lami%20Tech%20Repair%2C%20I%27m%20looking%20for%3A%20" data-desk="">Email me what you want</a></div>
     </div>
   </section>
 
 
   <h2>Still have a question?</h2>
-  <p>Text me. I answer fast.</p>
-  <div class="cta"><a class="btn primary" href="sms:+18572441258">Text me</a><a class="btn ghost" href="/#fix">Get a repair quote</a></div>
+  <p>Text or email me. I answer fast.</p>
+  <div class="cta"><a class="btn primary" href="sms:+18572441258">Text me</a><a class="btn ghost" href="mailto:lamitechrepair@gmail.com" data-desk="Email me">Email me</a><a class="btn ghost" href="/#fix">Get a repair quote</a></div>
 </main>
 <footer class="foot">
   <div class="in">
@@ -494,7 +495,7 @@ details.rules-d[open] summary{border-bottom:1px solid var(--line);margin-bottom:
       </div>
       <p class="err" id="buyErr1" role="alert"></p>
       <div class="acts"><button class="btn primary" type="button" id="buyNext">Continue</button></div>
-      <p class="hint">Full rules: <a href="/legal#terms">Terms of Service</a>.</p>
+      <p class="hint">Full rules: <a href="/legal#terms-buying-a-device-from-me">Terms of Service</a>.</p>
     </div>
     <div id="buyStep2" hidden>
       <div class="sum"><p id="buyName"></p><p class="price" id="buyPrice"></p></div>
@@ -559,7 +560,7 @@ var ITEMS=[
 
   /* Buy dialog */
   var d=$('buyDlg'), cur=null, opener=null;
-  function step(n){ $('buyStep1').hidden=n!==1; $('buyStep2').hidden=n!==2; (n===1?$('buyAgree'):$('buySms')).focus(); }
+  function step(n){ $('buyStep1').hidden=n!==1; $('buyStep2').hidden=n!==2; (n===1?$('buyAgree'):$('buyStep2').querySelector('.btn.primary')).focus(); }
   function openBuy(i,btn){
     var items=window.ITEMS||ITEMS; cur=items[i]; opener=btn;
     $('buyAgree').checked=false; $('buyErr1').textContent='';
@@ -589,6 +590,11 @@ var ITEMS=[
   $('sWhat').addEventListener('change',function(){ mark('sWhatSet',false); $('sAcctSet').hidden=isPad(); });
   ['sOn','sCrack','sAcct'].forEach(function(n){ $(n).addEventListener('change',function(){ mark(n+'Set',false); }); });
   ag.addEventListener('change',function(){ if(this.checked){ $('sellRulebox').classList.remove('invalid'); } });
+  function andList(a){ return a.length>1?a.slice(0,-1).join(', ')+' and '+a[a.length-1]:a[0]; }
+  function recheck(){ if(!$('sellErr').textContent) return;
+    var m=[]; if(!picked('sWhat')) m.push('what it is'); if(!picked('sOn')) m.push('if it turns on'); if(!picked('sCrack')) m.push('if it has cracks'); if(!isPad()&&!picked('sAcct')) m.push('if your accounts are signed out');
+    $('sellErr').textContent=m.length?'Tap an answer for '+andList(m)+'.':(ag.checked?'':'Tick the box to agree to the rules for selling.'); }
+  sf.addEventListener('change',recheck);
   sf.addEventListener('submit',function(e){
     e.preventDefault();
     var what=picked('sWhat'), on=picked('sOn'), crack=picked('sCrack'), acct=picked('sAcct'), errs=[], first=null;
@@ -597,7 +603,7 @@ var ITEMS=[
     need(!!on,'sOnSet','if it turns on');
     need(!!crack,'sCrackSet','if it has cracks');
     if(!isPad()) need(!!acct,'sAcctSet','if your accounts are signed out');
-    if(errs.length){ $('sellErr').textContent='Tap an answer for '+errs.join(', ')+'.'; first.focus(); return; }
+    if(errs.length){ $('sellErr').textContent='Tap an answer for '+andList(errs)+'.'; first.focus(); return; }
     if(!ag.checked){ $('sellRulebox').classList.add('invalid'); $('sellErr').textContent='Tick the box to agree to the rules for selling.'; ag.focus(); return; }
     $('sellErr').textContent='';
     var model=$('sModel').value.trim(), name=$('sName').value.trim(), price=$('sPrice').value.trim(), info=$('sInfo').value.trim();
@@ -609,7 +615,7 @@ var ITEMS=[
     $('sMsg').value=msg; $('sMail').href='mailto:'+EMAIL+'?subject='+encodeURIComponent('Selling a device')+'&body='+encodeURIComponent(msg);
     $('sellFb').hidden=false;
     var via=(e.submitter&&e.submitter.getAttribute('data-via'))||'text';
-    window.location.href=via==='email'?$('sMail').href:sms(msg);
+    if(via==='email') $('sMail').click(); else window.location.href=sms(msg);
   });
   $('sCopy').addEventListener('click',function(){ copyFrom(this,$('sMsg')); });
 
