@@ -283,6 +283,9 @@ details.rules-d[open] summary{border-bottom:1px solid var(--line);margin-bottom:
 .tap:has(input:checked){border-color:var(--accent);background:rgba(34,211,238,.10)}
 .tap:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:2px}
 .tap.wide{grid-column:1/-1}
+.more-d{margin:14px 0 0;border:1px solid var(--line);border-radius:12px;padding:4px 14px 10px;background:var(--panel)}
+.more-d summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;gap:6px}
+.more-d[open] summary{margin-bottom:4px}
 .sform .tap{display:flex;margin:0}
 .sform .agree{display:flex;margin:12px 0 0;font-weight:500}
 .tapset.invalid .tap,.rulebox.invalid{border-color:#f87171}
@@ -347,7 +350,7 @@ details.rules-d[open] summary{border-bottom:1px solid var(--line);margin-bottom:
         <div class="mcol"><h2 class="mh" id="mh4">More</h2><ul aria-labelledby="mh4">
           <li><a href="/shop" aria-current="page">Buy &amp; sell</a></li>
           
-          <li><a href="/legal#terms-pickup">Repair &amp; pickup rules</a></li>
+          <li><a href="/legal#terms-pickup">Repair &amp; meetup rules</a></li>
           <li><a href="/legal#terms">Terms of Service</a></li>
           <li><a href="/legal#privacy">Privacy Policy</a></li>
           <li><a href="/legal#accessibility">Accessibility</a></li>
@@ -369,8 +372,6 @@ details.rules-d[open] summary{border-bottom:1px solid var(--line);margin-bottom:
       <fieldset class="tapset" id="sWhatSet"><legend>What is it?</legend>
         <div class="taps" id="sWhat"><label class="tap"><input type="radio" name="sWhat" value="PS5"> PS5</label><label class="tap"><input type="radio" name="sWhat" value="Xbox Series X|S"> Xbox</label><label class="tap"><input type="radio" name="sWhat" value="PS5 controller"> PS5 controller</label><label class="tap"><input type="radio" name="sWhat" value="Xbox controller"> Xbox controller</label><label class="tap"><input type="radio" name="sWhat" value="Nintendo Switch"> Switch</label><label class="tap"><input type="radio" name="sWhat" value="Phone"> Phone</label><label class="tap"><input type="radio" name="sWhat" value="Laptop"> Laptop</label><label class="tap"><input type="radio" name="sWhat" value="Something else"> Something else</label></div>
       </fieldset>
-      <label for="sModel">Which model? <span class="opt">(optional)</span></label>
-      <input id="sModel" type="text" maxlength="60" autocomplete="off" placeholder="Example: PS5 Slim disc, iPhone 13">
       <fieldset class="tapset" id="sOnSet"><legend>Does it turn on?</legend>
         <div class="taps t3" id="sOn"><label class="tap"><input type="radio" name="sOn" value="yes"> Yes</label><label class="tap"><input type="radio" name="sOn" value="no"> No</label><label class="tap"><input type="radio" name="sOn" value="not sure"> Not sure</label></div>
       </fieldset>
@@ -381,14 +382,17 @@ details.rules-d[open] summary{border-bottom:1px solid var(--line);margin-bottom:
         <p class="sub" id="sAcctHint">PlayStation, Xbox, Apple ID or Google, with Find My turned off.</p>
         <div class="taps" id="sAcct"><label class="tap"><input type="radio" name="sAcct" value="yes"> Yes</label><label class="tap"><input type="radio" name="sAcct" value="not yet"> Not yet</label></div>
       </fieldset>
-      <label for="sInfo">Anything else wrong? <span class="opt">(optional)</span></label>
-      <textarea id="sInfo" maxlength="500" placeholder="Example: loud fan, missing disc tray cover, storage size, carrier lock"></textarea>
-      <label for="sPrice">Price you have in mind <span class="opt">(optional)</span></label>
-      <input id="sPrice" type="text" inputmode="decimal" maxlength="12" autocomplete="off">
-      <div class="fgrid">
-        <div><label for="sName">Your first name</label><input id="sName" type="text" autocomplete="given-name" maxlength="40"></div>
-        <div><label for="sTown">Your town <span class="opt">(optional)</span></label><input id="sTown" type="text" autocomplete="address-level2" maxlength="40"></div>
-      </div>
+      <label for="sName">Your first name</label>
+      <input id="sName" type="text" autocomplete="given-name" maxlength="40">
+      <details class="more-d">
+        <summary>Add more details <span class="opt">(optional)</span></summary>
+        <label for="sModel">Which model?</label>
+        <input id="sModel" type="text" maxlength="60" autocomplete="off" placeholder="Example: PS5 Slim disc, iPhone 13">
+        <label for="sInfo">Anything else wrong?</label>
+        <textarea id="sInfo" maxlength="500" placeholder="Example: loud fan, missing disc tray cover, storage size"></textarea>
+        <label for="sPrice">Price you have in mind</label>
+        <input id="sPrice" type="text" inputmode="decimal" maxlength="12" autocomplete="off">
+      </details>
       <div class="rulebox" id="sellRulebox">
         <h3>Before you sell to me</h3>
         <ul class="rule-list">
@@ -413,7 +417,7 @@ details.rules-d[open] summary{border-bottom:1px solid var(--line);margin-bottom:
         <p class="hint" style="margin-top:4px">Full rules: <a href="/legal#terms-selling-a-device-to-me">Terms of Service</a>.</p>
       </div>
       <p class="err" id="sellErr" role="alert"></p>
-      <div class="acts"><button class="btn primary" type="submit" data-via="text">Text it to me</button><button class="btn ghost" type="submit" data-via="email">Email it to me</button></div>
+      <div class="acts"><button class="btn primary" type="submit" data-via="text">Text it to me</button><button class="btn ghost" type="submit" data-via="email" data-desk="">Email it to me</button></div>
       <div class="fb" id="sellFb" hidden>
         <p><b>Your text or email app should open.</b> Didn't? Copy this and text it to (857) 244-1258, or email it.</p>
         <label for="sMsg" class="vh">Your message</label>
@@ -495,7 +499,7 @@ details.rules-d[open] summary{border-bottom:1px solid var(--line);margin-bottom:
     <div id="buyStep2" hidden>
       <div class="sum"><p id="buyName"></p><p class="price" id="buyPrice"></p></div>
       <p>Text or email me. Your app opens with the message ready. We meet at a public spot we agree on by text.</p>
-      <div class="acts"><a class="btn primary" id="buySms" href="sms:+18572441258">Text me to buy</a><a class="btn ghost" id="buyMail2" href="mailto:lamitechrepair@gmail.com">Email me to buy</a></div>
+      <div class="acts"><a class="btn primary" id="buySms" href="sms:+18572441258">Text me to buy</a><a class="btn ghost" id="buyMail2" href="mailto:lamitechrepair@gmail.com" data-desk="">Email me to buy</a></div>
       <div class="fb">
         <p>Neither app opened? Copy this and send it to (857) 244-1258.</p>
         <label for="buyMsg" class="vh">Your message</label>
@@ -596,11 +600,11 @@ var ITEMS=[
     if(errs.length){ $('sellErr').textContent='Tap an answer for '+errs.join(', ')+'.'; first.focus(); return; }
     if(!ag.checked){ $('sellRulebox').classList.add('invalid'); $('sellErr').textContent='Tick the box to agree to the rules for selling.'; ag.focus(); return; }
     $('sellErr').textContent='';
-    var model=$('sModel').value.trim(), name=$('sName').value.trim(), price=$('sPrice').value.trim(), info=$('sInfo').value.trim(), town=$('sTown').value.trim();
+    var model=$('sModel').value.trim(), name=$('sName').value.trim(), price=$('sPrice').value.trim(), info=$('sInfo').value.trim();
     var msg='Hi Lami Tech Repair'+(name?', this is '+name:'')+'. I want to sell: '+what+(model?' ('+model+')':'')+'.'+
       ' Turns on: '+on+'. Cracks or broken parts: '+crack+'.'+(isPad()?'':' Accounts signed out: '+acct+'.')+
       (info?' Other problems: '+info+(/[.!?]$/.test(info)?'':'.'):'')+
-      (price?' Price in mind: '+price+'.':'')+(town?" I'm in "+town+'.':'')+
+      (price?' Price in mind: '+price+'.':'')+
       ' I read and agree to your selling rules.';
     $('sMsg').value=msg; $('sMail').href='mailto:'+EMAIL+'?subject='+encodeURIComponent('Selling a device')+'&body='+encodeURIComponent(msg);
     $('sellFb').hidden=false;
@@ -679,6 +683,19 @@ var ITEMS=[
   function watch(el,isOpen){ var st=isOpen(el); if(st) lock(); new MutationObserver(function(){ var o=isOpen(el); if(o!==st){ st=o; if(o) lock(); else unlock(); } }).observe(el,{attributes:true,attributeFilter:['open','hidden']}); }
   document.querySelectorAll('dialog').forEach(function(d){ watch(d,function(e){ return e.open; }); });
   var mp=document.getElementById('menuPanel'); if(mp) watch(mp,function(e){ return !e.hidden; });
+})();
+</script>
+<script>
+/* On a computer, "text" links usually do nothing, so Email becomes the main button there */
+(function(){
+  if(!window.matchMedia||!matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+  document.querySelectorAll('[data-desk]').forEach(function(b){
+    var g=b.parentNode, p=g.querySelector('.btn.primary');
+    if(p&&p!==b){ p.classList.remove('primary'); p.classList.add('ghost'); }
+    b.classList.remove('ghost'); b.classList.add('primary'); g.insertBefore(b,g.firstChild);
+    if(b.getAttribute('data-desk')) b.textContent=b.getAttribute('data-desk');
+  });
+  document.querySelectorAll('[data-desk-hint]').forEach(function(h){ h.textContent=h.getAttribute('data-desk-hint'); });
 })();
 </script>
 </body>
