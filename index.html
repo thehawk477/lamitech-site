@@ -209,15 +209,6 @@ header .wrap{gap:12px}
 .handoff fieldset{margin:12px 0 0;min-width:0}.handoff legend{font:600 14px var(--body);margin-bottom:6px;padding:0}
 .ho-town{margin-top:12px}.ho-town label{display:block;font:600 14px var(--body);margin-bottom:6px}
 .ho-town input{width:100%;box-sizing:border-box;font:500 16px var(--body);color:var(--fg);background:var(--bg);border:1px solid #6b84a3;border-radius:10px;padding:10px 12px;min-height:44px}
-.ho-flex{display:flex!important;align-items:center;gap:10px;margin-top:4px;min-height:44px;font:500 15px var(--body)!important;cursor:pointer}
-.ho-flex input{width:22px!important;height:22px;min-height:0!important;margin:0;accent-color:var(--accent)}
-.ho-grid input:disabled{opacity:.45}
-#hoTo,#hoBack{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#hoTo .mdl,#hoBack .mdl{justify-content:center;text-align:center;line-height:1.25}
-@media (max-width:560px){#hoTo .mdl,#hoBack .mdl{flex-direction:column;gap:6px;padding:10px 6px;border-radius:14px;font-size:14px}}
-.ho-fee{margin:10px 0 0;font-size:14px;border-radius:10px;padding:0}
-.ho-fee:empty{display:none}
-.ho-fee{font-size:13px;line-height:1.45}.ho-fee.warn{color:#fecaca;background:rgba(248,113,113,.1);border:1.5px solid #f87171;padding:8px 10px}
-.ho-fee.ok{color:#bbf7d0;background:rgba(52,211,153,.08);border:1px solid var(--ok);padding:8px 10px}
 .model-other{margin-top:10px}.model-other label{display:block;font:600 14px var(--body);margin-bottom:6px}
 .model-other input{width:100%;box-sizing:border-box;font:500 16px var(--body);color:var(--fg);background:var(--bg);border:1px solid #6b84a3;border-radius:10px;padding:10px 12px;min-height:44px}
 #modelBox .hint a{display:inline-block;padding-block:3px}
@@ -283,21 +274,45 @@ input.invalid,textarea.invalid{border-color:#f87171!important;box-shadow:0 0 0 2
 .handoff{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
 .live-est{margin:12px 0 0;background:rgba(52,211,153,.08);border:1px solid var(--ok);border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.45}
 .live-est:empty{display:none}
-.ho-way{grid-template-columns:repeat(2,minmax(0,1fr))}
-#hoMix{border-left:3px solid var(--line);padding-left:12px;margin-top:4px}
-.ho-more{margin-top:12px}.ho-more summary{cursor:pointer;font:600 14px var(--body);min-height:44px;display:flex;align-items:center;gap:6px}
-.ho-more summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
-.ho-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.ho-grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
-.ho-when{margin:12px 0 0;min-width:0;border:0;padding:0}.ho-grid>div{min-width:0}.ho-when legend{font:600 14px var(--body);margin-bottom:6px;padding:0}
-.ho-grid input[type=date],.ho-grid input[type=time]{color-scheme:dark;min-width:0}
-.ho-grid label{display:block;font:600 14px var(--body);margin-bottom:6px}
-.ho-grid select,.ho-grid input{width:100%;box-sizing:border-box;font:500 16px var(--body);color:var(--fg);background:var(--bg);border:1px solid #6b84a3;border-radius:10px;padding:10px 12px;min-height:44px}
-.ho-grid select:focus-visible,.ho-grid input:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
-@media (max-width:560px){.ho-grid{grid-template-columns:1fr}.ho-grid3{grid-template-columns:1fr 1fr}.ho-grid3>div:last-child{grid-column:1/-1}}
 .dlg-actions .btn{font-size:15px;padding:11px 16px}
 .hint{color:var(--muted);font-size:14px;margin:12px 0 0}
 .result[hidden]{display:none!important}
+/* quote steps */
+.qprog{margin:4px 0 14px}
+.qstep-txt{margin:0 0 6px;font:600 13px var(--body);color:var(--muted);letter-spacing:.02em}
+.qbar{display:flex;gap:6px}.qbar span{flex:1;height:4px;border-radius:4px;background:var(--line)}.qbar span.on{background:var(--accent)}
+.qstep[hidden]{display:none!important}
+.qstep fieldset{margin-top:0}
+.qstep legend,.qh{font:700 19px/1.3 var(--display);letter-spacing:-.01em;margin:0 0 12px;padding:0}
+.qstep legend:focus,.qh:focus{outline:none}
+#modelOpts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#modelOpts .mdl{display:flex;align-items:center;gap:10px;min-height:60px;padding:12px 14px;border-radius:12px;font:600 16px/1.25 var(--body)}
+#modelOpts .mdl-wide{grid-column:1/-1;min-height:52px;justify-content:center}
+#modelOpts .mdl input{width:20px;height:20px}
+.mdl:has(input:checked){background:rgba(34,211,238,.10)}
+.mdl:hover{border-color:rgba(34,211,238,.5)}
+.mdl:has(input:focus-visible),.opt:has(input:focus-visible),.qchip:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:2px}
+.opt .opt-t{display:block;font:600 16px/1.3 var(--body);color:var(--fg)}
+.opt .opt-p{display:block;font-size:14px;color:var(--muted);margin-top:2px}
+.opt .opt-p b{color:var(--ok);font-weight:700}
+.opt{min-height:60px}
+.qprice{background:rgba(52,211,153,.08);border:1px solid var(--ok);border-radius:14px;padding:16px;margin:0 0 12px}
+.qprice-big{margin:0;font:800 34px/1.1 var(--display);letter-spacing:-.02em;color:var(--fg)}
+.qprice-for{margin:6px 0 0;color:var(--muted);font-size:15px}
+#issueDlg .live-est{background:none;border:0;padding:0;margin:0 0 12px;color:var(--muted)}
+.qperks{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.qperks li{font:600 14px/1.3 var(--body);padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:rgba(11,20,34,.6)}
+.qperks li::before{content:"\2713";color:var(--accent);margin-right:6px}
+.qchips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.qchip{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:10px;border:1px solid var(--line);border-radius:12px;background:rgba(11,20,34,.6);cursor:pointer;font:600 16px var(--body);text-align:center}
+.qchip input{width:18px;height:18px;margin:0;accent-color:var(--accent)}
+.qchip:hover{border-color:rgba(34,211,238,.5)}
+.qchip:has(input:checked){border-color:var(--accent);background:rgba(34,211,238,.10)}
+.qnav{display:flex;gap:10px;margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.qnav .btn{flex:1;justify-content:center;font-size:16px;padding:12px 16px;cursor:pointer}
+.qnav #qBack{flex:0 0 auto}
+.qnav #qBack[hidden]{display:none}
+@media (forced-colors:active){.qbar span.on{background:Highlight}.qbar span{border:1px solid CanvasText}}
 .alert-ico{font:800 28px/1 var(--display);color:var(--fee);margin-bottom:6px}
 
 /* skip link and motion toggle */
@@ -1363,67 +1378,51 @@ html.locked{overflow:hidden}
       <button class="x" type="button" data-close aria-label="Close">&times;</button>
     </div>
     <form id="issueForm" novalidate>
+      <div class="qprog" id="qProg"><p class="qstep-txt" id="qStepTxt">Step 1 of 4</p><div class="qbar" id="qBar" aria-hidden="true"></div></div>
       <div class="dlg-err" id="dlgErr" role="alert" tabindex="-1" hidden></div>
-      <div class="diag-cta"><span>Not sure what the problem is?</span><button class="linkbtn" type="button" id="diagBtn">Take a 1-minute check</button></div>
-      <div class="diag-cta drift-cta" id="driftCta" hidden><span>Sticks moving on their own?</span><a class="linkbtn" href="/drift-test">Test your controller for drift</a></div>
-      <fieldset id="modelBox">
-        <legend>Which model?</legend>
-        <div class="models" id="modelOpts"></div>
-        <div class="model-other" id="modelOtherBox" hidden><label for="modelOther">Which one?</label><input id="modelOther" type="text" maxlength="60" placeholder="Example: PS4 Pro"></div>
-        <p class="hint"><a id="modelHelp" href="/which-model" target="_blank" rel="noopener">Not sure which one? See how to tell <span class="sr">(opens in a new tab)</span></a></p>
-      </fieldset>
-      <fieldset id="issueSet">
-        <legend id="issueLegend">Pick the closest match.</legend>
-        <div class="opts" id="issueOpts"></div>
-        <div class="other-box" id="otherBox" hidden>
-          <label for="otherText" id="otherLabel">What happened?</label>
-          <textarea id="otherText" maxlength="500"></textarea>
-        </div>
-        <p class="live-est" id="liveEst" role="status"></p>
-      </fieldset>
-      <div class="handoff">
-        <fieldset id="hoWaySet">
-          <legend>How should your device get to Sajjad and back?</legend>
-          <div class="models ho-way" id="hoWay">
-            <label class="mdl"><input type="radio" name="hoWay" id="way1" value="door">Sajjad picks it up and brings it back</label>
-            <label class="mdl"><input type="radio" name="hoWay" id="way2" value="meet">We meet up both times</label>
-            <label class="mdl"><input type="radio" name="hoWay" id="way4" value="mix">Different each way</label>
-          </div>
+      <div class="qstep" data-step="model">
+        <fieldset id="modelBox">
+          <legend tabindex="-1">Which model?</legend>
+          <div class="models" id="modelOpts"></div>
+          <div class="model-other" id="modelOtherBox" hidden><label for="modelOther">Which one? <span class="ct-opt">(optional)</span></label><input id="modelOther" type="text" maxlength="60" placeholder="Example: PS4 Pro"></div>
+          <p class="hint"><a id="modelHelp" href="/which-model" target="_blank" rel="noopener">Not sure which one? See how to tell <span class="sr">(opens in a new tab)</span></a></p>
         </fieldset>
-        <div id="hoMix" hidden>
-        <fieldset id="hoToSet">
-          <legend>Getting it to Sajjad</legend>
-          <div class="models" id="hoTo">
-            <label class="mdl"><input type="radio" name="hoTo" id="to1" value="pickup">Sajjad picks it up</label>
-            <label class="mdl"><input type="radio" name="hoTo" id="to2" value="meetup">We meet up</label>
-          </div>
-        </fieldset>
-        <fieldset id="hoBackSet">
-          <legend>Getting it back to me</legend>
-          <div class="models" id="hoBack">
-            <label class="mdl"><input type="radio" name="hoBack" id="bk1" value="dropoff">Sajjad brings it back</label>
-            <label class="mdl"><input type="radio" name="hoBack" id="bk2" value="meetup">We meet up</label>
-          </div>
-        </fieldset>
-        </div>
-        <div class="ho-town" id="hoTownBox" hidden>
-          <label for="hoTown">Your town or ZIP <span class="ct-opt" id="hoTownReq">(for pickup or return)</span></label>
-          <input id="hoTown" type="text" maxlength="40" autocomplete="address-level2">
-        </div>
-        <p class="ho-fee" id="hoFee" role="status"></p>
-        <details class="ho-more" id="hoMore">
-        <summary>Pick a day and time <span class="ct-opt">(optional)</span></summary>
-        <fieldset class="ho-when" id="hoWhenSet">
-          <legend class="sr">When works for you?</legend>
-          <div class="ho-grid">
-            <div><label for="hoDate">Day</label><input id="hoDate" type="date"><label class="ho-flex"><input type="checkbox" id="hoAnyDay"> Any day</label></div>
-            <div><label for="hoTime">Time</label><input id="hoTime" type="time" step="900"><label class="ho-flex"><input type="checkbox" id="hoAnyTime"> Any time</label></div>
-          </div>
-        </fieldset>
-        </details>
-        <p class="hint">Pickup and meetups are free within 5 miles of Peabody. Skip the day and time if you want, and we'll set it by text.</p>
       </div>
-      <div class="dlg-actions"><button class="btn primary" type="submit">Get my quote</button></div>
+      <div class="qstep" data-step="issue" hidden>
+        <div class="diag-cta"><span>Not sure what the problem is?</span><button class="linkbtn" type="button" id="diagBtn">Take a 1-minute check</button></div>
+        <div class="diag-cta drift-cta" id="driftCta" hidden><span>Sticks moving on their own?</span><a class="linkbtn" href="/drift-test">Test your controller for drift</a></div>
+        <fieldset id="issueSet">
+          <legend id="issueLegend" tabindex="-1">What's the problem?</legend>
+          <div class="opts" id="issueOpts"></div>
+          <div class="other-box" id="otherBox" hidden>
+            <label for="otherText" id="otherLabel">What happened?</label>
+            <textarea id="otherText" maxlength="500"></textarea>
+          </div>
+        </fieldset>
+      </div>
+      <div class="qstep" data-step="price" hidden>
+        <h3 class="qh" id="qPriceH" tabindex="-1">Your price</h3>
+        <div class="qprice"><p class="qprice-big" id="qPriceBig"></p><p class="qprice-for" id="qPriceFor"></p></div>
+        <p class="live-est" id="liveEst" role="status"></p>
+        <ul class="qperks"><li>Parts included</li><li>You approve the exact price first</li><li>No fix, no fee</li><li>30-day guarantee</li></ul>
+      </div>
+      <div class="qstep" data-step="meet" hidden>
+        <fieldset id="hoWhenSet">
+          <legend tabindex="-1">When can we meet? <span class="ct-opt">(optional)</span></legend>
+          <div class="qchips" id="hoWhen">
+            <label class="qchip"><input type="radio" name="hoWhen" value="today">Today</label>
+            <label class="qchip"><input type="radio" name="hoWhen" value="tomorrow">Tomorrow</label>
+            <label class="qchip"><input type="radio" name="hoWhen" value="weekend">This weekend</label>
+            <label class="qchip"><input type="radio" name="hoWhen" value="any">Any time</label>
+          </div>
+        </fieldset>
+        <div class="ho-town" id="hoTownBox">
+          <label for="hoTown">Your town <span class="ct-opt">(optional)</span></label>
+          <input id="hoTown" type="text" maxlength="40" autocomplete="address-level2" placeholder="Example: Salem">
+        </div>
+        <p class="hint">We meet at a public spot we agree on by text. I confirm the exact time when I reply.</p>
+      </div>
+      <div class="qnav"><button class="btn ghost" type="button" id="qBack" hidden>Back</button><button class="btn primary" type="submit" id="qNext">Next</button></div>
     </form>
     <div class="diag" id="diagList" hidden>
       <h3 id="diagListTitle" tabindex="-1">What do you notice?</h3>
@@ -1454,7 +1453,7 @@ html.locked{overflow:hidden}
         <a class="btn ghost" id="mailLink" href="#">Email instead</a>
       </div>
       <p class="hint">Goes to (857) 244-1258. Button not working? Copy and send it yourself.</p>
-      <div class="dlg-actions"><button class="btn ghost" type="button" id="backBtn">Change the problem</button></div>
+      <div class="dlg-actions"><button class="btn ghost" type="button" id="backBtn">Change something</button></div>
     </div>
   </div>
 </dialog>
@@ -1635,7 +1634,7 @@ document.addEventListener('click',function(e){
   function devName(){
     if(!current||current.other) return 'device';
     var m=modelOpts.querySelector('input:checked');
-    if(m&&m.value==='other'){ var t=modelOther.value.trim(); return current.name+(t?' ('+t+')':''); }
+    if(m&&m.value==='other'){ var t=modelOther.value.trim(); return current.name+(t?' ('+t+')':' (not sure which model)'); }
     return m&&m.value?m.value:current.name;
   }
   /* Rough price for the picked problem. Only for the models on the price list. */
@@ -1667,8 +1666,8 @@ document.addEventListener('click',function(e){
     var d=DEVICES[key]; if(!d) return; current=d; currentKey=key; opener=from||document.activeElement;
     modelOpts.innerHTML='';
     if(d.models){
-      d.models.concat([['Other','other']]).forEach(function(m,i){
-        var id='mdl'+i, lab=document.createElement('label'); lab.className='mdl'; lab.setAttribute('for',id);
+      d.models.concat([['Other or not sure','other']]).forEach(function(m,i){
+        var id='mdl'+i, lab=document.createElement('label'); lab.className='mdl'+(m[1]==='other'?' mdl-wide':''); lab.setAttribute('for',id);
         var r=document.createElement('input'); r.type='radio'; r.name='model'; r.id=id; r.value=m[1]; r.dataset.kind=m[2]||''; if(model&&m[1]===model) r.checked=true;
         lab.appendChild(r); lab.appendChild(document.createTextNode(m[0])); modelOpts.appendChild(lab);
       });
@@ -1678,32 +1677,33 @@ document.addEventListener('click',function(e){
     otherText.placeholder=d.other?'Example: a PS4 that won\'t turn on, or something not on my list':'Example: makes a clicking noise, or the X button doesn\'t work';
     modelOther.placeholder=d.ph||'Example: an older model';
     title.textContent=d.other?'What do you need fixed?':'What\'s wrong with your '+d.name+'?';
-    legend.textContent='Pick the closest match.';
+    legend.textContent='What\'s the problem?';
     opts.innerHTML='';
     d.issues.forEach(function(t,i){
       var id='iss'+i, lab=document.createElement('label'); lab.className='opt'; lab.setAttribute('for',id);
       var r=document.createElement('input'); r.type='radio'; r.name='issue'; r.id=id; r.value=t[0]; r.dataset.label=t[1];
-      lab.appendChild(r); lab.appendChild(document.createTextNode(t[1])); opts.appendChild(lab);
+      var tx=document.createElement('span'); tx.className='opt-txt'; var tt=document.createElement('span'); tt.className='opt-t'; tt.textContent=t[1]; var tp=document.createElement('span'); tp.className='opt-p';
+      tx.appendChild(tt); tx.appendChild(tp); lab.appendChild(r); lab.appendChild(tx); opts.appendChild(lab);
     });
     otherBox.hidden=!d.other; otherText.value=''; liveEst(); clearErrs(); result.hidden=true; diagList.hidden=true; diagRes.hidden=true; form.hidden=false;
-    dlg.showModal(); var first=d.other?otherText:(modelOpts.querySelector('input:checked')||modelOpts.querySelector('input')||opts.querySelector('input')); if(first) first.focus({preventScroll:true});
+    hoTown.value=''; form.querySelectorAll('input[name="hoWhen"]').forEach(function(r){ r.checked=false; });
+    STEPS=d.other?['issue','meet']:['model','issue','price','meet'];
+    dlg.showModal(); showStep(d.other?0:(modelOpts.querySelector('input:checked')?1:0));
     track('quote_open',{device:d.name});
   }
   /* Repair pages link to /#quote-ps5 etc. to open that device's quote form */
   (function(){ var m=location.hash.match(/^#quote-(ps5|xbox|dualsense|xbox-pad)$/); if(!m) return;
     window.addEventListener('load',function(){ var fx=document.getElementById('fix'); if(fx) fx.scrollIntoView(); openDevice(m[1],document.querySelector('[data-device="'+m[1]+'"]')); }); })();
-  function allowUnselect(box,onChange){
-    var was=null;
-    box.addEventListener('pointerdown',function(e){ var l=e.target.closest('label'); var r=l?box.querySelector('#'+l.htmlFor):null; was=(r&&r.checked)?r:null; });
-    box.addEventListener('click',function(e){ var l=e.target.closest('label'); if(!l||!was) return; var r=box.querySelector('#'+l.htmlFor); if(r===was){ e.preventDefault(); r.checked=false; was=null; onChange(); } });
-  }
-  allowUnselect(modelOpts,function(){ modelOtherBox.hidden=true; fixed(modelOther); liveEst(); });
-  allowUnselect(opts,function(){ otherBox.hidden=true; fixed(otherText); liveEst(); });
-  modelOpts.addEventListener('change',function(){ liveEst(); var m=modelOpts.querySelector('input:checked'); if(m) fixed(modelBox); modelOtherBox.hidden=!(m&&m.value==='other'); if(modelOtherBox.hidden) fixed(modelOther); else modelOther.focus(); });
+  /* Tapping a card moves on by itself. Keyboard users press Next. */
+  var tapped=false;
+  [modelOpts,opts].forEach(function(b){ b.addEventListener('pointerdown',function(){ tapped=true; }); b.addEventListener('keydown',function(){ tapped=false; }); });
+  function autoNext(name){ var t=tapped; tapped=false; if(t) setTimeout(function(){ if(STEPS[si]===name&&dlg.open) goNext(); },220); }
+  modelOpts.addEventListener('change',function(){ liveEst(); var m=modelOpts.querySelector('input:checked'); if(m) fixed(modelBox); modelOtherBox.hidden=!(m&&m.value==='other'); if(modelOtherBox.hidden){ fixed(modelOther); autoNext('model'); } else { tapped=false; modelOther.focus(); } });
   opts.addEventListener('change',function(e){
     if(e.target.name!=='issue') return; liveEst(); fixed(issueSet);
-    var le=document.getElementById('liveEst'); if(le.innerHTML&&le.scrollIntoView) le.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}); if(e.target.value!=='Other') fixed(otherText);
+    if(e.target.value!=='Other') fixed(otherText);
     otherBox.hidden=e.target.value!=='Other';
+    if(e.target.value==='Other'){ tapped=false; otherText.focus(); } else if(e.target.value!=='Water damage') autoNext('issue');
     if(e.target.value==='Water damage'){ water.showModal(); document.getElementById('waterBack').focus(); track('quote_water',{device:current&&current.name}); }
   });
   function waterClosed(){
@@ -1713,7 +1713,7 @@ document.addEventListener('click',function(e){
   document.getElementById('waterBack').addEventListener('click',function(){ water.close(); });
   water.addEventListener('close',waterClosed);
   var dlgBox=dlg.querySelector('.dlg');
-  function clearErrs(){ err.hidden=true; err.innerHTML=''; [issueSet,otherText,modelOther,modelBox,hoWaySet,hoToSet,hoBackSet,hoTown,hoWhenSet].forEach(function(el){ el.classList.remove('invalid'); el.removeAttribute('aria-invalid'); }); }
+  function clearErrs(){ err.hidden=true; err.innerHTML=''; [issueSet,otherText,modelOther,modelBox].forEach(function(el){ el.classList.remove('invalid'); el.removeAttribute('aria-invalid'); }); }
   function fixed(el){ el.classList.remove('invalid'); el.removeAttribute('aria-invalid'); if(!dlg.querySelector('.invalid')){ err.hidden=true; err.innerHTML=''; } }
   function showErrs(list){
     err.innerHTML='<b>Fix '+(list.length>1?'these':'this')+' to get your quote:</b><ul>'+list.map(function(x){ return '<li>'+x[0]+'</li>'; }).join('')+'</ul>';
@@ -1722,93 +1722,83 @@ document.addEventListener('click',function(e){
   }
   otherText.addEventListener('input',function(){ if(otherText.value.trim().length>=3) fixed(otherText); });
   modelOther.addEventListener('input',function(){ if(modelOther.value.trim()) fixed(modelOther); });
-  form.addEventListener('submit',function(e){
-    e.preventDefault();
+  /* ---------- steps ---------- */
+  var STEPS=['model','issue','price','meet'], si=0, qBack=document.getElementById('qBack'), qNext=document.getElementById('qNext'), qBar=document.getElementById('qBar'), qStepTxt=document.getElementById('qStepTxt');
+  function pickedModel(){ return modelOpts.querySelector('input:checked'); }
+  /* Starting price shown on each problem card */
+  function cardPrice(issue){
+    var m=pickedModel(), kind=m?m.dataset.kind:'', pad=currentKey==='dualsense'||currentKey==='xbox-pad', time=pad?'often same day':'usually 1 to 2 days', v='';
+    if(issue==='Other') return 'Free quote';
+    if(m&&m.value==='other') return 'Price after I see it';
+    if(issue==='Needs a cleaning (dusty or overheating)'&&!pad) v='$70';
+    else if(issue==='Stick drift'&&pad&&kind!=='edge'&&kind!=='elite') v='$30';
+    else if(issue==='Bumper or trigger not working'&&((currentKey==='xbox-pad'&&kind!=='elite')||(currentKey==='dualsense'&&kind!=='edge'))) v='$25';
+    else if(issue==='Battery dies fast'&&currentKey==='dualsense'&&kind!=='edge') v='$40';
+    return v?'<b>From '+v+'</b> &middot; '+time:'Price after I see it';
+  }
+  function refreshCards(){ opts.querySelectorAll('label.opt').forEach(function(l){ var r=l.querySelector('input'), p=l.querySelector('.opt-p'); if(p) p.innerHTML=cardPrice(r.value); }); }
+  function renderPrice(){
+    var pick=opts.querySelector('input:checked'), big=document.getElementById('qPriceBig'), forEl=document.getElementById('qPriceFor');
+    var c=pick?cardPrice(pick.value):'', mt=c.match(/\$\d+/);
+    big.textContent=mt?'About '+mt[0]:'Free quote';
+    forEl.textContent=devName()+(pick?', '+(pick.value==='Other'?'something else':(pick.dataset.label||pick.value).toLowerCase()):'');
+    liveEst();
+  }
+  function showStep(i){
+    si=i; var name=STEPS[i], n=STEPS.length;
+    form.querySelectorAll('.qstep').forEach(function(el){ el.hidden=el.dataset.step!==name; });
+    qStepTxt.textContent='Step '+(i+1)+' of '+n;
+    qBar.innerHTML=''; for(var k=0;k<n;k++){ var sp=document.createElement('span'); if(k<=i) sp.className='on'; qBar.appendChild(sp); }
+    qBack.hidden=i===0; qNext.textContent=i===n-1?'Get my quote':'Next';
+    if(name==='issue') refreshCards();
+    if(name==='price') renderPrice();
+    clearErrs(); dlgBox.scrollTop=0;
+    var f=null;
+    if(name==='issue'&&current.other) f=otherText;
+    else { var st=form.querySelector('.qstep[data-step="'+name+'"]'); f=st.querySelector('legend:not([hidden]),.qh'); }
+    if(f) f.focus({preventScroll:true});
+    track('quote_step',{device:current.name,step:name});
+  }
+  function stepErrors(name){
     var errs=[];
+    if(name==='model'){
+      if(!pickedModel()) errs.push(['Pick your model, or choose "Other or not sure."',modelBox]);
+    } else if(name==='issue'){
+      if(current.other){ if(otherText.value.trim().length<3) errs.push(['Tell me what the device is and what\'s wrong with it.',otherText]); }
+      else { var pick=opts.querySelector('input:checked');
+        if(!pick) errs.push(['Pick the problem that matches best, or choose "Something else."',issueSet]);
+        else if(pick.value==='Other'&&otherText.value.trim().length<3) errs.push(['You picked "Something else." Add a few words about what happened.',otherText]); }
+    }
+    return errs;
+  }
+  function goNext(){
+    var errs=stepErrors(STEPS[si]);
+    if(errs.length){ showErrs(errs); return; }
+    if(si<STEPS.length-1){ showStep(si+1); return; }
+    finish();
+  }
+  qBack.addEventListener('click',function(){ if(si>0) showStep(si-1); });
+  form.addEventListener('submit',function(e){ e.preventDefault(); goNext(); });
+  function finish(){
+    clearErrs();
     if(current.other){
       var ot=otherText.value.trim();
-      var oe=[]; if(ot.length<3) oe.push(['Tell me what the device is and what\'s wrong with it.',otherText]); oe=oe.concat(handoffErrors());
-      if(oe.length){ showErrs(oe); return; }
-      clearErrs();
       estEl.innerHTML='<b>About the price:</b> I\'ll let you know if I can fix it, and give you a price once I see it. Quotes are free.';
       showMsg('Hi Lami Tech Repair, I have something that isn\'t on your list: '+ot+'. Can you fix it?'+handoff()+' I\'ll send a photo or video.');
       track('quote_ready',{device:'Other',issue:'Other'}); return;
     }
-    var m=modelOpts.querySelector('input:checked');
-    if(!m) errs.push(['Pick your model, or choose "Other."',modelBox]);
-    if(m&&m.value==='other'&&!modelOther.value.trim()) errs.push(['You picked "Other" for the model. Type which one you have, or tap "Other" again to unselect it.',modelOther]);
     var pick=opts.querySelector('input:checked');
-    if(!pick) errs.push(['Pick the problem that matches best, or choose "Other."',issueSet]);
-    else if(pick.value==='Other'&&otherText.value.trim().length<3) errs.push(['You picked "Other" for the problem. Add a few words about what happened.',otherText]);
-    errs=errs.concat(handoffErrors());
-    if(errs.length){ showErrs(errs); return; }
-    clearErrs();
     var detail=pick.dataset.label||pick.value; if(pick.value==='Other') detail='Other: '+otherText.value.trim();
     estimate(pick.value); showMsg('Hi Lami Tech Repair, I need help with my '+devName()+'. Problem: '+detail+'.'+handoff()+' I\'ll send a photo or video.');
     track('quote_ready',{device:current.name,issue:pick.value});
-  });
-  var hoDate=document.getElementById('hoDate'), hoTime=document.getElementById('hoTime'), hoAnyDay=document.getElementById('hoAnyDay'), hoAnyTime=document.getElementById('hoAnyTime'),
-      hoTown=document.getElementById('hoTown'), hoFee=document.getElementById('hoFee'), hoToSet=document.getElementById('hoToSet'), hoBackSet=document.getElementById('hoBackSet'), hoWhenSet=document.getElementById('hoWhenSet'), hoWaySet=document.getElementById('hoWaySet'), hoMix=document.getElementById('hoMix');
-  function val(name){ var r=form.querySelector('input[name="'+name+'"]:checked'); return r?r.value:''; }
-  function needsTown(){ return val('hoTo')==='pickup'||val('hoBack')==='dropoff'; }
-  function whenText(){
-    var d=hoDate.value, tm=hoTime.value, day='', time='';
-    if(hoAnyDay.checked) day='any day'; else if(d){ var p=d.split('-'), dt=new Date(+p[0],+p[1]-1,+p[2]); day=dt.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}); }
-    if(hoAnyTime.checked) time='any time'; else if(tm){ var h=+tm.split(':')[0], m=tm.split(':')[1]; time='around '+((h%12)||12)+':'+m+(h<12?' AM':' PM'); }
-    if(hoAnyDay.checked&&hoAnyTime.checked) return 'flexible, any day and time';
-    return [day,time].filter(Boolean).join(', ');
   }
-  (function(){ var n=new Date(), z=function(x){return (x<10?'0':'')+x;}; hoDate.min=n.getFullYear()+'-'+z(n.getMonth()+1)+'-'+z(n.getDate()); })();
-  hoAnyDay.addEventListener('change',function(){ hoDate.disabled=hoAnyDay.checked; if(hoAnyDay.checked) hoDate.value=''; checkWhen(); });
-  hoAnyTime.addEventListener('change',function(){ hoTime.disabled=hoAnyTime.checked; if(hoAnyTime.checked) hoTime.value=''; checkWhen(); });
-  [hoDate,hoTime].forEach(function(el){ el.addEventListener('input',checkWhen); el.addEventListener('change',checkWhen); });
-  function whenOk(){ return (hoAnyDay.checked||hoDate.value)&&(hoAnyTime.checked||hoTime.value); }
-  function checkWhen(){ if(whenOk()) fixed(hoWhenSet); }
-  /* Red note when the town is outside the free 5 miles */
-  function feeNote(){
-    hoFee.className='ho-fee'; hoFee.textContent='';
-    var t=hoTown.value.trim(); if(!t||!window.lamiPlace||!needsTown()) return;
-    var r=window.lamiPlace(t); if(!r) return;
-    var trips=(val('hoTo')==='pickup'?1:0)+(val('hoBack')==='dropoff'?1:0), meet=val('hoTo')==='meetup'||val('hoBack')==='meetup';
-    if(r.island){ hoFee.className='ho-fee warn'; hoFee.textContent=r.place+' is on an island, so pickup needs a ferry. I\'ll text you a quote.'; return; }
-    if(r.road<=5){ if(trips||meet){ hoFee.className='ho-fee ok'; hoFee.textContent=r.place+' is about '+r.road+' miles away, inside the free 5-mile range.'; } return; }
-    var msg='You\'re outside the free 5-mile range. '+r.place+' is about '+r.road+' miles from Peabody.';
-    if(trips){ var one=(r.road-5)*0.75;
-      if(trips===2) msg+=' The travel fee is about $'+(one*2).toFixed(2)+' total: $'+one.toFixed(2)+' to pick it up and $'+one.toFixed(2)+' to bring it back. I confirm the exact fee by text.';
-      else msg+=' The travel fee is about $'+one.toFixed(2)+' for '+(val('hoTo')==='pickup'?'the pickup':'the return trip')+' (one trip). I confirm the exact fee by text.'; }
-    if(meet) msg+=' Meetups are free when we meet within 5 miles of Peabody.';
-    if(!trips&&!meet) return;
-    hoFee.className='ho-fee warn'; hoFee.textContent=msg;
-  }
-  hoTown.addEventListener('input',function(){ if(hoTown.value.trim()) fixed(hoTown); feeNote(); });
-  ['hoTo','hoBack'].forEach(function(id){ document.getElementById(id).addEventListener('change',function(){ fixed(id==='hoTo'?hoToSet:hoBackSet); document.getElementById('hoTownReq').hidden=!needsTown(); document.getElementById('hoTownBox').hidden=!needsTown(); if(!needsTown()) fixed(hoTown); feeNote(); }); });
-  var WAY={door:['to1','bk1'],meet:['to2','bk2'],self:['to3','bk3']};
-  document.getElementById('hoWay').addEventListener('change',function(){
-    var w=val('hoWay'); fixed(hoWaySet);
-    form.querySelectorAll('input[name="hoTo"],input[name="hoBack"]').forEach(function(r){ r.checked=false; });
-    if(WAY[w]){ document.getElementById(WAY[w][0]).checked=true; document.getElementById(WAY[w][1]).checked=true; }
-    hoMix.hidden=w!=='mix'; if(w!=='mix'){ fixed(hoToSet); fixed(hoBackSet); }
-    document.getElementById('hoTownReq').hidden=!needsTown(); document.getElementById('hoTownBox').hidden=!needsTown(); if(!needsTown()) fixed(hoTown); feeNote();
-  });
+  var hoTown=document.getElementById('hoTown'), hoWhenSet=document.getElementById('hoWhenSet');
+  var WHEN={today:'today',tomorrow:'tomorrow',weekend:'this weekend',any:'any day and time works'};
   function handoff(){
-    var to=val('hoTo'), back=val('hoBack'), t=needsTown()?hoTown.value.trim():'', out='';
-    var TO={pickup:'please pick it up from me',meetup:'let\'s meet up',self:'I\'ll drop it off'}, BACK={dropoff:'please bring it back to me',meetup:'let\'s meet up',self:'I\'ll pick it up'};
-    var w=val('hoWay'), BOTH={door:'please pick it up from me and bring it back to me',meet:'let\'s meet up both times',self:'I\'ll drop it off and pick it up'};
-    if(BOTH[w]) out+=' Getting it to you and back: '+BOTH[w]+'.';
-    else { if(to) out+=' Getting it to you: '+TO[to]+'.'; if(back) out+=' Getting it back: '+BACK[back]+'.'; }
-    if(t){ var pl=window.lamiPlace?window.lamiPlace(t):null; out+=' I\'m in '+(pl&&/^\d{5}$/.test(t)?pl.place+' ('+t+')':t)+'.'; }
-    var n=whenText(); out+=' Timing: '+(n||'flexible, let\'s set it by text')+'.';
+    var w=form.querySelector('input[name="hoWhen"]:checked'), t=hoTown.value.trim(), out=' Handoff: let\'s meet at a public spot.';
+    if(t) out+=' I\'m in '+t+'.';
+    out+=' Timing: '+(w?WHEN[w.value]:'flexible, let\'s set it by text')+'.';
     return out;
-  }
-  function handoffErrors(){
-    var e=[];
-    if(!val('hoWay')) e.push(['Choose how your device gets to Sajjad and back.',hoWaySet]);
-    else if(val('hoWay')==='mix'){
-      if(!val('hoTo')) e.push(['Choose how your device gets to Sajjad.',hoToSet]);
-      if(!val('hoBack')) e.push(['Choose how you get it back.',hoBackSet]);
-    }
-    if(needsTown()&&!hoTown.value.trim()) e.push(['Add your town or ZIP so I can work out pickup or return.',hoTown]);
-    return e;
   }
   function showMsg(msg){
     msgText.value=msg;
@@ -1838,16 +1828,15 @@ document.addEventListener('click',function(e){
     track('diag_result',{device:current.name,symptom:d.q});
   }
   document.getElementById('diagBtn').addEventListener('click',function(){ showDiagList(); track('diag_open',{device:current&&current.name}); });
-  document.getElementById('diagBack').addEventListener('click',function(){ diagList.hidden=true; form.hidden=false; document.getElementById('diagBtn').focus(); });
+  document.getElementById('diagBack').addEventListener('click',function(){ diagList.hidden=true; form.hidden=false; showStep(STEPS.indexOf('issue')); });
   document.getElementById('diagAgain').addEventListener('click',showDiagList);
   document.getElementById('diagText').addEventListener('click',function(){
     if(!diagPick) return;
-    var de=[]; if(!modelOpts.querySelector('input:checked')&&current.models) de.push(['Pick your model, or choose "Other."',modelBox]); de=de.concat(handoffErrors());
-    if(de.length){ diagRes.hidden=true; form.hidden=false; showErrs(de); return; }
+    if(!modelOpts.querySelector('input:checked')&&current.models){ diagRes.hidden=true; form.hidden=false; showStep(0); showErrs([['Pick your model, or choose "Other or not sure."',modelBox]]); return; }
     estimate(diagPick.i); showMsg('Hi Lami Tech Repair, I need help with my '+devName()+'. Problem: '+((current.issues||[]).filter(function(x){return x[0]===diagPick.i;}).map(function(x){return x[1];})[0]||diagPick.i)+'. I already tried the basic steps from your self-check.'+handoff()+' I\'ll send a photo or video.');
     track('diag_text',{device:current.name,issue:diagPick.i});
   });
-  document.getElementById('backBtn').addEventListener('click',function(){ result.hidden=true; form.hidden=false; var c=opts.querySelector('input:checked')||opts.querySelector('input'); if(c) c.focus(); });
+  document.getElementById('backBtn').addEventListener('click',function(){ result.hidden=true; form.hidden=false; showStep(STEPS.length-1); });
   document.getElementById('copyMsg').addEventListener('click',function(){
     var b=this, old=b.textContent;
     function done(ok){ b.textContent=ok?'Copied':'Select the message above'; if(!ok){msgText.select();} setTimeout(function(){b.textContent=old},1800); }

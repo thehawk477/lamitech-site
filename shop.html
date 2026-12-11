@@ -272,6 +272,28 @@ details.rules-d[open] summary{border-bottom:1px solid var(--line);margin-bottom:
 .shop-dlg .sum .price{font:800 30px/1.1 "Geist",system-ui,sans-serif}
 .shop-dlg .btn{cursor:pointer}
 .hint{color:var(--muted);font-size:15px;margin:12px 0 0}
+.tapset{border:0;margin:16px 0 0;padding:0;min-width:0}
+.tapset legend{font-weight:600;padding:0;margin:0 0 8px}
+.tapset .sub{margin:-4px 0 8px;color:var(--muted);font-size:14px}
+.taps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.taps.t3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tap{display:flex;align-items:center;gap:10px;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel);cursor:pointer;font-weight:600;line-height:1.25;margin:0!important}
+.tap input{width:20px;height:20px;margin:0;accent-color:var(--accent);flex:none}
+.tap:hover{border-color:rgba(34,211,238,.5)}
+.tap:has(input:checked){border-color:var(--accent);background:rgba(34,211,238,.10)}
+.tap:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:2px}
+.tap.wide{grid-column:1/-1}
+.sform .tap{display:flex;margin:0}
+.sform .agree{display:flex;margin:12px 0 0;font-weight:500}
+.tapset.invalid .tap,.rulebox.invalid{border-color:#f87171}
+.opt{color:var(--muted);font-weight:500}
+.rulebox{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:18px 0 0}
+.rulebox h3{margin:0 0 8px;font-size:17px}
+.rule-list{margin:0 0 4px;padding-left:20px;display:grid;gap:6px}.rule-list li{color:var(--muted);font-size:15px}
+.rulebox details.rules-d{background:var(--panel2);margin:12px 0 4px}
+.empty h3{margin:0 0 8px;font-size:19px}
+.empty .cta{display:flex;flex-wrap:wrap;gap:10px}
+@media (max-width:420px){.empty .cta .btn{flex:1 1 100%;justify-content:center}}
 </style>
 </head>
 <body>
@@ -338,23 +360,45 @@ details.rules-d[open] summary{border-bottom:1px solid var(--line);margin-bottom:
 <main class="page townp" id="main">
   <h1>Buy &amp; sell.</h1>
   <p class="lede">I buy consoles, controllers, phones and laptops, working or broken, and I sell the ones I've repaired, cleaned and tested. No stolen or account-locked devices.</p>
-  <nav aria-label="Jump to a section"><ul class="near"><li><a href="#for-sale">For sale</a></li><li><a href="#sell">Sell me your device</a></li></ul></nav>
-
-  <section class="shop-sec" id="for-sale" aria-labelledby="sale-h">
-    <h2 id="sale-h">For sale</h2>
-    <div class="items" id="items"></div>
-    <div class="empty" id="empty" hidden>
-      <p>Nothing for sale right now. Every device I sell is tested and comes with a 30-day guarantee.</p>
-      <div class="cta"><a class="btn primary" id="notify" href="sms:+18572441258">Text me when something's in</a></div>
-      <p><a id="specific" href="sms:+18572441258">Looking for something specific? Text me what you want.</a></p>
-    </div>
-  </section>
+  <nav aria-label="Jump to a section"><ul class="near"><li><a href="#sell">Sell me your device</a></li><li><a href="#for-sale">Buy from me</a></li></ul></nav>
 
   <section class="shop-sec" id="sell" aria-labelledby="sell-h">
     <h2 id="sell-h">Sell me your device</h2>
-    <p>Tell me what you have and what's wrong with it. I'll text you back with an offer. I check it in person, then I pay.</p>
-    <details class="rules-d" id="sellRules">
-      <summary>Rules for selling to me</summary>
+    <p>Answer a few quick questions and I'll text you an offer. I check it in person, then I pay cash or Zelle.</p>
+    <form class="sform" id="sellForm" novalidate>
+      <fieldset class="tapset" id="sWhatSet"><legend>What is it?</legend>
+        <div class="taps" id="sWhat"><label class="tap"><input type="radio" name="sWhat" value="PS5"> PS5</label><label class="tap"><input type="radio" name="sWhat" value="Xbox Series X|S"> Xbox</label><label class="tap"><input type="radio" name="sWhat" value="PS5 controller"> PS5 controller</label><label class="tap"><input type="radio" name="sWhat" value="Xbox controller"> Xbox controller</label><label class="tap"><input type="radio" name="sWhat" value="Nintendo Switch"> Switch</label><label class="tap"><input type="radio" name="sWhat" value="Phone"> Phone</label><label class="tap"><input type="radio" name="sWhat" value="Laptop"> Laptop</label><label class="tap"><input type="radio" name="sWhat" value="Something else"> Something else</label></div>
+      </fieldset>
+      <label for="sModel">Which model? <span class="opt">(optional)</span></label>
+      <input id="sModel" type="text" maxlength="60" autocomplete="off" placeholder="Example: PS5 Slim disc, iPhone 13">
+      <fieldset class="tapset" id="sOnSet"><legend>Does it turn on?</legend>
+        <div class="taps t3" id="sOn"><label class="tap"><input type="radio" name="sOn" value="yes"> Yes</label><label class="tap"><input type="radio" name="sOn" value="no"> No</label><label class="tap"><input type="radio" name="sOn" value="not sure"> Not sure</label></div>
+      </fieldset>
+      <fieldset class="tapset" id="sCrackSet"><legend>Any cracks or broken parts?</legend>
+        <div class="taps" id="sCrack"><label class="tap"><input type="radio" name="sCrack" value="no"> No</label><label class="tap"><input type="radio" name="sCrack" value="yes"> Yes</label></div>
+      </fieldset>
+      <fieldset class="tapset" id="sAcctSet"><legend>Signed out of your accounts?</legend>
+        <p class="sub" id="sAcctHint">PlayStation, Xbox, Apple ID or Google, with Find My turned off.</p>
+        <div class="taps" id="sAcct"><label class="tap"><input type="radio" name="sAcct" value="yes"> Yes</label><label class="tap"><input type="radio" name="sAcct" value="not yet"> Not yet</label></div>
+      </fieldset>
+      <label for="sInfo">Anything else wrong? <span class="opt">(optional)</span></label>
+      <textarea id="sInfo" maxlength="500" placeholder="Example: loud fan, missing disc tray cover, storage size, carrier lock"></textarea>
+      <label for="sPrice">Price you have in mind <span class="opt">(optional)</span></label>
+      <input id="sPrice" type="text" inputmode="decimal" maxlength="12" autocomplete="off">
+      <div class="fgrid">
+        <div><label for="sName">Your first name</label><input id="sName" type="text" autocomplete="given-name" maxlength="40"></div>
+        <div><label for="sTown">Your town <span class="opt">(optional)</span></label><input id="sTown" type="text" autocomplete="address-level2" maxlength="40"></div>
+      </div>
+      <div class="rulebox" id="sellRulebox">
+        <h3>Before you sell to me</h3>
+        <ul class="rule-list">
+          <li>You're 18 or older, or a parent or guardian makes the sale.</li>
+          <li>You show a photo ID when we meet.</li>
+          <li>It's yours. Not stolen, borrowed or still being paid off.</li>
+          <li>Your accounts are signed out, and you tell me every problem.</li>
+        </ul>
+        <details class="rules-d" id="sellRules">
+      <summary>All 7 rules for selling</summary>
       <div class="rules"><ol>
             <li><b>You must be 18 or older.</b> Under 18? A parent or guardian has to be there and make the sale.</li>
             <li><b>Show a valid photo ID.</b> I write down your name, contact info, the device, its serial number, the price and the date. I don't keep a copy of your ID.</li>
@@ -365,27 +409,8 @@ details.rules-d[open] summary{border-bottom:1px solid var(--line);margin-bottom:
             <li><b>I can say no to any deal.</b> I won't buy anything I think is stolen, and I may report it to the police.</li>
           </ol></div>
     </details>
-    <label class="agree" for="sellAgree"><input type="checkbox" id="sellAgree" aria-describedby="sellLock"> <span>I've read and agree to the rules for selling.</span></label>
-    <p class="lock" id="sellLock">Tapping the box opens the rules. Read them, then tap it again to agree.</p>
-    <p class="err" id="sellAgreeErr" role="alert"></p>
-    <form class="sform" id="sellForm" novalidate>
-      <label for="sWhat">What are you selling?</label>
-      <select id="sWhat">
-        <option value="">Choose one</option>
-        <option>PS5 (disc or digital)</option><option>PS5 Slim</option><option>PS5 Pro</option>
-        <option>Xbox Series X</option><option>Xbox Series S</option>
-        <option>PS5 controller (DualSense)</option><option>DualSense Edge</option>
-        <option>Xbox controller</option><option>Xbox Elite controller</option>
-        <option>Nintendo Switch</option><option>Phone (iPhone or Android)</option><option>Laptop</option>
-        <option>Something else</option>
-      </select>
-      <label for="sInfo">What's wrong with it?</label>
-      <textarea id="sInfo" maxlength="500" placeholder="Model, storage, does it turn on, any locks (iCloud, Google, carrier)? Send photos after."></textarea>
-      <label for="sPrice">Price you have in mind (optional)</label>
-      <input id="sPrice" type="text" inputmode="decimal" maxlength="12" autocomplete="off">
-      <div class="fgrid">
-        <div><label for="sName">Your first name</label><input id="sName" type="text" autocomplete="given-name" maxlength="40"></div>
-        <div><label for="sTown">Your town (optional)</label><input id="sTown" type="text" autocomplete="address-level2" maxlength="40"></div>
+        <label class="agree" for="sellAgree"><input type="checkbox" id="sellAgree"> <span>I agree to the rules for selling.</span></label>
+        <p class="hint" style="margin-top:4px">Full rules: <a href="/legal#terms-selling-a-device-to-me">Terms of Service</a>.</p>
       </div>
       <p class="err" id="sellErr" role="alert"></p>
       <div class="acts"><button class="btn primary" type="submit" data-via="text">Text it to me</button><button class="btn ghost" type="submit" data-via="email">Email it to me</button></div>
@@ -397,9 +422,19 @@ details.rules-d[open] summary{border-bottom:1px solid var(--line);margin-bottom:
       </div>
     </form>
     <p class="hint">Nothing is sent from this page. Your text or email app sends it.</p>
-    <p class="hint">Meetups happen in a public place. Pickup and meetups are free within 5 miles of Peabody.</p>
-    <p class="hint">Full rules: <a href="/legal#terms-selling-a-device-to-me">Terms of Service</a>.</p>
+    <p class="hint">We meet at a public spot we agree on by text.</p>
   </section>
+
+  <section class="shop-sec" id="for-sale" aria-labelledby="sale-h">
+    <h2 id="sale-h">Buy from me</h2>
+    <div class="items" id="items"></div>
+    <div class="empty" id="empty" hidden>
+      <h3>Looking for something?</h3>
+      <p>Nothing is listed right now. Text me what you want, like a PS5 Slim or a DualSense, and I'll tell you when I have one. Every device I sell is tested and comes with a 30-day guarantee.</p>
+      <div class="cta"><a class="btn primary" id="specific" href="sms:+18572441258">Text me what you want</a><a class="btn ghost" id="notify" href="sms:+18572441258">Text me when something's in</a></div>
+    </div>
+  </section>
+
 
   <h2>Still have a question?</h2>
   <p>Text me. I answer fast.</p>
@@ -442,24 +477,24 @@ details.rules-d[open] summary{border-bottom:1px solid var(--line);margin-bottom:
   <div class="box">
     <div class="dh"><h2 id="buyTitle">Buy this</h2><button class="x" type="button" data-close aria-label="Close">&times;</button></div>
     <div id="buyStep1">
-      <p class="hint" style="margin-top:10px">Open and read the rules. You have to agree before you can message me.</p>
-      <details class="rules-d" id="buyRules"><summary>Rules for buying from me</summary><div class="rules"><ol>
+      <p class="hint" style="margin-top:10px">Read the rules, then tick the box to message me.</p>
+      <div class="rulebox"><h3>Rules for buying from me</h3><div class="rules"><ol>
             <li><b>Tested before sale.</b> Any flaws are listed with the price.</li>
             <li><b>The listed price is the price.</b> Cash or Zelle when we meet.</li>
             <li><b>Test it when we meet.</b> Try it in front of me before you pay.</li>
             <li><b>30-day guarantee.</b> If it stops working because of a defect within 30 days, I fix it free. If I can't fix it within 7 days of getting it back, I refund you.</li>
             <li><b>Not covered:</b> drops, cracks, liquid, or problems caused by someone else opening or repairing it after the sale.</li>
             <li><b>Reset and clean.</b> Every device is factory reset, with no one else's account or data on it.</li>
-          </ol></div></details>
-      <label class="agree" for="buyAgree"><input type="checkbox" id="buyAgree" aria-describedby="buyLock"> <span>I've read and agree to the rules for buying.</span></label>
-      <p class="lock" id="buyLock">Tapping the box opens the rules. Read them, then tap it again to agree.</p>
+          </ol></div>
+        <label class="agree" for="buyAgree"><input type="checkbox" id="buyAgree"> <span>I agree to the rules for buying.</span></label>
+      </div>
       <p class="err" id="buyErr1" role="alert"></p>
       <div class="acts"><button class="btn primary" type="button" id="buyNext">Continue</button></div>
       <p class="hint">Full rules: <a href="/legal#terms">Terms of Service</a>.</p>
     </div>
     <div id="buyStep2" hidden>
       <div class="sum"><p id="buyName"></p><p class="price" id="buyPrice"></p></div>
-      <p>Text or email me. Your app opens with the message ready. Meetups are free within 5 miles of Peabody.</p>
+      <p>Text or email me. Your app opens with the message ready. We meet at a public spot we agree on by text.</p>
       <div class="acts"><a class="btn primary" id="buySms" href="sms:+18572441258">Text me to buy</a><a class="btn ghost" id="buyMail2" href="mailto:lamitechrepair@gmail.com">Email me to buy</a></div>
       <div class="fb">
         <p>Neither app opened? Copy this and send it to (857) 244-1258.</p>
@@ -520,25 +555,15 @@ var ITEMS=[
 
   /* Buy dialog */
   var d=$('buyDlg'), cur=null, opener=null;
-  function lockUntilOpen(det,box,note){
-    det.addEventListener('toggle',function(){ if(det.open){ det.dataset.read='1'; } });
-    box.addEventListener('click',function(e){
-      if(det.dataset.read==='1') return;
-      e.preventDefault(); det.open=true; det.dataset.read='1';
-      note.textContent='Here are the rules. Read them, then tap the box again to agree.';
-      det.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
-    });
-  }
-  lockUntilOpen($('buyRules'),$('buyAgree'),$('buyLock'));
   function step(n){ $('buyStep1').hidden=n!==1; $('buyStep2').hidden=n!==2; (n===1?$('buyAgree'):$('buySms')).focus(); }
   function openBuy(i,btn){
     var items=window.ITEMS||ITEMS; cur=items[i]; opener=btn;
-    $('buyAgree').checked=false; $('buyRules').open=false; delete $('buyRules').dataset.read; $('buyLock').textContent='Tapping the box opens the rules. Read them, then tap it again to agree.'; $('buyErr1').textContent='';
+    $('buyAgree').checked=false; $('buyErr1').textContent='';
     if(d.showModal) d.showModal(); else d.setAttribute('open','');
     step(1);
   }
   $('buyNext').addEventListener('click',function(){
-    if(!$('buyAgree').checked){ if(!$('buyRules').open){ $('buyErr1').textContent='Please open and read the rules first.'; $('buyRules').querySelector('summary').focus(); return; } $('buyErr1').textContent='Please check the box to agree to the rules first.'; $('buyAgree').focus(); return; }
+    if(!$('buyAgree').checked){ $('buyErr1').textContent='Tick the box to agree to the rules first.'; $('buyAgree').focus(); return; }
     $('buyErr1').textContent='';
     var msg='Hi Lami Tech Repair, I want to buy the '+cur.name+' for '+money(cur.price)+'. I read and agree to your buying rules.';
     $('buyName').textContent=cur.name; $('buyPrice').textContent=money(cur.price);
@@ -552,19 +577,29 @@ var ITEMS=[
   d.addEventListener('click',function(e){ if(e.target===d) d.close(); });
   d.addEventListener('close',function(){ if(opener&&opener.focus) opener.focus(); });
 
-  /* Sell form */
-  var det=$('sellRules'), ag=$('sellAgree');
-  lockUntilOpen(det,ag,$('sellLock'));
-  ag.addEventListener('change',function(){ if(this.checked) $('sellAgreeErr').textContent=''; });
-  $('sellForm').addEventListener('submit',function(e){
+  /* Sell form: quick taps, then a ready-to-send message */
+  var ag=$('sellAgree'), sf=$('sellForm');
+  function picked(n){ var r=sf.querySelector('input[name="'+n+'"]:checked'); return r?r.value:''; }
+  function isPad(){ return /controller/i.test(picked('sWhat')); }
+  function mark(id,bad){ $(id).classList.toggle('invalid',bad); }
+  $('sWhat').addEventListener('change',function(){ mark('sWhatSet',false); $('sAcctSet').hidden=isPad(); });
+  ['sOn','sCrack','sAcct'].forEach(function(n){ $(n).addEventListener('change',function(){ mark(n+'Set',false); }); });
+  ag.addEventListener('change',function(){ if(this.checked){ $('sellRulebox').classList.remove('invalid'); } });
+  sf.addEventListener('submit',function(e){
     e.preventDefault();
-    if(!ag.checked){ if(!det.open){ det.open=true; $('sellAgreeErr').textContent='Please read the rules first, then check the box to agree.'; det.querySelector('summary').focus(); return; } $('sellAgreeErr').textContent='Please check the box to agree to the rules first.'; ag.focus(); return; }
-    var what=$('sWhat').value, name=$('sName').value.trim();
-    if(!what){ $('sellErr').textContent="Pick what you're selling."; $('sWhat').focus(); return; }
+    var what=picked('sWhat'), on=picked('sOn'), crack=picked('sCrack'), acct=picked('sAcct'), errs=[], first=null;
+    function need(ok,set,msg){ mark(set,!ok); if(!ok){ errs.push(msg); if(!first) first=$(set).querySelector('input'); } }
+    need(!!what,'sWhatSet','what it is');
+    need(!!on,'sOnSet','if it turns on');
+    need(!!crack,'sCrackSet','if it has cracks');
+    if(!isPad()) need(!!acct,'sAcctSet','if your accounts are signed out');
+    if(errs.length){ $('sellErr').textContent='Tap an answer for '+errs.join(', ')+'.'; first.focus(); return; }
+    if(!ag.checked){ $('sellRulebox').classList.add('invalid'); $('sellErr').textContent='Tick the box to agree to the rules for selling.'; ag.focus(); return; }
     $('sellErr').textContent='';
-    var price=$('sPrice').value.trim(), info=$('sInfo').value.trim(), town=$('sTown').value.trim();
-    var msg='Hi Lami Tech Repair'+(name?', this is '+name:'')+'. I want to sell: '+what+'.'+
-      (info?' Problems: '+info+(/[.!?]$/.test(info)?'':'.'):'')+
+    var model=$('sModel').value.trim(), name=$('sName').value.trim(), price=$('sPrice').value.trim(), info=$('sInfo').value.trim(), town=$('sTown').value.trim();
+    var msg='Hi Lami Tech Repair'+(name?', this is '+name:'')+'. I want to sell: '+what+(model?' ('+model+')':'')+'.'+
+      ' Turns on: '+on+'. Cracks or broken parts: '+crack+'.'+(isPad()?'':' Accounts signed out: '+acct+'.')+
+      (info?' Other problems: '+info+(/[.!?]$/.test(info)?'':'.'):'')+
       (price?' Price in mind: '+price+'.':'')+(town?" I'm in "+town+'.':'')+
       ' I read and agree to your selling rules.';
     $('sMsg').value=msg; $('sMail').href='mailto:'+EMAIL+'?subject='+encodeURIComponent('Selling a device')+'&body='+encodeURIComponent(msg);
