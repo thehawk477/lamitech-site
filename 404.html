@@ -288,6 +288,7 @@ html.locked{overflow:hidden}
   btn.addEventListener('click',function(){ setOpen(panel.hidden); });
   panel.addEventListener('click',function(e){ if(e.target.closest('a')) setOpen(false); });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!panel.hidden) setOpen(false,true); });
+  panel.addEventListener('focusout',function(e){ if(!panel.hidden&&e.relatedTarget&&!hdr.contains(e.relatedTarget)) setOpen(false); });
   document.addEventListener('click',function(e){ if(!panel.hidden&&!hdr.contains(e.target)) setOpen(false); });
   window.addEventListener('resize',function(){ if(window.innerWidth>980&&!panel.hidden) setOpen(false); });
   var lastY=window.scrollY, ticking=false;

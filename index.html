@@ -1431,7 +1431,7 @@ document.addEventListener('click',function(e){
   function devName(){
     if(!current||current.other) return 'device';
     var m=modelOpts.querySelector('input:checked');
-    if(m&&m.value==='other'){ var t=modelOther.value.trim(); return current.name+(t?' ('+t+')':' (not sure which model)'); }
+    if(m&&m.value==='other'){ var t=trimEnd(modelOther.value); return current.name+(t?' ('+t+')':' (not sure which model)'); }
     return m&&m.value?m.value:current.name;
   }
   /* Rough price for the picked problem. Only for the models on the price list. */
@@ -1460,7 +1460,7 @@ document.addEventListener('click',function(e){
     el.innerHTML=m?estText(pick.value):'<b>Pick your model</b> above to see the price.';
   }
   function openDevice(key,from,model){
-    var d=DEVICES[key]; if(!d) return; current=d; currentKey=key; opener=from||document.activeElement;
+    var d=DEVICES[key]; if(!d) return; current=d; currentKey=key; diagKeep=null; opener=from||document.activeElement;
     modelOpts.innerHTML='';
     if(d.models){
       d.models.concat([['Other or not sure','other']]).forEach(function(m,i){
@@ -1492,15 +1492,20 @@ document.addEventListener('click',function(e){
   (function(){ var m=location.hash.match(/^#quote-(ps5|xbox|dualsense|xbox-pad)$/); if(!m) return;
     window.addEventListener('load',function(){ var fx=document.getElementById('fix'); if(fx) fx.scrollIntoView(); openDevice(m[1],document.querySelector('[data-device="'+m[1]+'"]')); }); })();
   /* Tapping a card moves on by itself. Keyboard users press Next. */
-  var tapped=false;
-  [modelOpts,opts].forEach(function(b){ b.addEventListener('pointerdown',function(){ tapped=true; }); b.addEventListener('keydown',function(){ tapped=false; }); });
+  var tapped=false, preSel=null, diagKeep=null;
+  [modelOpts,opts].forEach(function(b){
+    b.addEventListener('pointerdown',function(e){ tapped=true; var l=e.target.closest&&e.target.closest('label'), r=l&&l.querySelector('input[type=radio]'); preSel=r&&r.checked?r:null; });
+    b.addEventListener('keydown',function(){ tapped=false; preSel=null; });
+    /* Tapping the card that is already picked (after Back) also moves on */
+    b.addEventListener('click',function(e){ if(!preSel||e.target!==preSel) return; preSel=null; var v=e.target.value; if(v==='other'||v==='Other'||v==='Water damage') return; tapped=true; autoNext(b===modelOpts?'model':'issue'); });
+  });
   function autoNext(name){ var t=tapped; tapped=false; if(t) setTimeout(function(){ if(STEPS[si]===name&&dlg.open) goNext(); },220); }
   modelOpts.addEventListener('change',function(){ liveEst(); var m=modelOpts.querySelector('input:checked'); if(m) fixed(modelBox); modelOtherBox.hidden=!(m&&m.value==='other'); if(modelOtherBox.hidden){ fixed(modelOther); autoNext('model'); } else { tapped=false; } });
   opts.addEventListener('change',function(e){
-    if(e.target.name!=='issue') return; liveEst(); fixed(issueSet);
+    if(e.target.name!=='issue') return; diagKeep=null; liveEst(); fixed(issueSet);
     if(e.target.value!=='Other') fixed(otherText);
     otherBox.hidden=e.target.value!=='Other';
-    if(e.target.value==='Other'){ tapped=false; otherText.focus(); } else if(e.target.value!=='Water damage') autoNext('issue');
+    if(e.target.value==='Other'){ var tp=tapped; tapped=false; if(tp) otherText.focus(); } else if(e.target.value!=='Water damage') autoNext('issue');
     if(e.target.value==='Water damage'){ water.showModal(); document.getElementById('waterBack').focus(); track('quote_water',{device:current&&current.name}); }
   });
   function waterClosed(){
@@ -1538,7 +1543,7 @@ document.addEventListener('click',function(e){
   function renderPrice(){
     var pick=opts.querySelector('input:checked'), big=document.getElementById('qPriceBig'), forEl=document.getElementById('qPriceFor');
     var c=pick?cardPrice(pick.value):'', mt=c.match(/\$\d+/);
-    big.textContent=mt?'From '+mt[0]:'Price after I see it';
+    big.textContent=mt?(pick.value==='Bumper or trigger not working'?'Bumper from ':'From ')+mt[0]:'Price after I see it';
     forEl.textContent=devName()+(pick?', '+(pick.value==='Other'?'something else':(pick.dataset.label||pick.value).toLowerCase()):'');
     liveEst();
   }
@@ -1582,10 +1587,11 @@ document.addEventListener('click',function(e){
     if(current.other){
       var ot=otherText.value.trim();
       estEl.innerHTML='<b>About the price:</b> I\'ll let you know if I can fix it, and give you a price once I see it. Quotes are free.';
-      showMsg('Hi Lami Tech Repair, I have something that isn\'t on your list: '+trimEnd(ot)+'. Can you fix it?'+handoff()+' I\'ll send a photo or video.');
+      showMsg('Hi Lami Tech Repair, I have something that isn\'t on your list: '+(trimEnd(ot)||ot)+'. Can you fix it?'+handoff()+' I\'ll send a photo or video.');
       track('quote_ready',{device:'Other',issue:'Other'}); return;
     }
     var pick=opts.querySelector('input:checked');
+    if(diagKeep&&(!pick||pick.value===diagKeep.i)){ estimate(diagKeep.i); showMsg('Hi Lami Tech Repair, I need help with my '+devName()+'. Problem: '+diagKeep.label+'. I already tried the basic steps from your self-check.'+handoff()+' I\'ll send a photo or video.'); track('quote_ready',{device:current.name,issue:diagKeep.i}); return; }
     if(!pick){ showStep(STEPS.indexOf('issue')); showErrs([['Pick the problem that matches best, or choose "Something else."',issueSet]]); return; }
     var detail=pick.dataset.label||pick.value; if(pick.value==='Other') detail=trimEnd(otherText.value);
     estimate(pick.value); showMsg('Hi Lami Tech Repair, I need help with my '+devName()+'. Problem: '+detail+'.'+handoff()+' I\'ll send a photo or video.');
@@ -1603,7 +1609,7 @@ document.addEventListener('click',function(e){
   function showMsg(msg){
     msgText.value=msg;
     sms.href='sms:'+PHONE+'?&body='+encodeURIComponent(msg);
-    mail.href='mailto:'+EMAIL+'?subject='+encodeURIComponent('Repair quote: '+current.name)+'&body='+encodeURIComponent(msg);
+    mail.href='mailto:'+EMAIL+'?subject='+encodeURIComponent(current.other?'Repair quote':'Repair quote: '+current.name)+'&body='+encodeURIComponent(msg);
     form.hidden=true; diagList.hidden=true; diagRes.hidden=true; result.hidden=false; msgText.focus(); try{msgText.setSelectionRange(0,0);}catch(e){} msgText.scrollTop=0;
   }
   function showDiagList(){
@@ -1634,10 +1640,11 @@ document.addEventListener('click',function(e){
     if(!diagPick) return;
     opts.querySelectorAll('input[name="issue"]').forEach(function(r){ r.checked=r.value===diagPick.i; }); otherBox.hidden=true;
     if(!modelOpts.querySelector('input:checked')&&current.models){ diagRes.hidden=true; form.hidden=false; showStep(0); showErrs([['Pick your model, or choose "Other or not sure."',modelBox]]); return; }
-    estimate(diagPick.i); showMsg('Hi Lami Tech Repair, I need help with my '+devName()+'. Problem: '+((current.issues||[]).filter(function(x){return x[0]===diagPick.i;}).map(function(x){return x[1];})[0]||diagPick.i)+'. I already tried the basic steps from your self-check.'+handoff()+' I\'ll send a photo or video.');
+    diagKeep={i:diagPick.i,label:((current.issues||[]).filter(function(x){return x[0]===diagPick.i;}).map(function(x){return x[1];})[0]||diagPick.i)};
+    estimate(diagPick.i); showMsg('Hi Lami Tech Repair, I need help with my '+devName()+'. Problem: '+diagKeep.label+'. I already tried the basic steps from your self-check.'+handoff()+' I\'ll send a photo or video.');
     track('diag_text',{device:current.name,issue:diagPick.i});
   });
-  document.getElementById('backBtn').addEventListener('click',function(){ result.hidden=true; form.hidden=false; showStep(current.other||opts.querySelector('input:checked')?STEPS.length-1:STEPS.indexOf('issue')); });
+  document.getElementById('backBtn').addEventListener('click',function(){ result.hidden=true; form.hidden=false; showStep(current.other||diagKeep||opts.querySelector('input:checked')?STEPS.length-1:STEPS.indexOf('issue')); });
   document.getElementById('copyMsg').addEventListener('click',function(){
     var b=this, old=b.textContent;
     function done(ok){ b.textContent=ok?'Copied':'Select the message above'; if(!ok){msgText.select();} setTimeout(function(){b.textContent=old},1800); }
@@ -1665,6 +1672,7 @@ document.addEventListener('click',function(e){
     {label:'Phone repair',note:'Coming soon',go:'#phones',k:['phone repair','phone','phones','iphone','i phone','android','samsung','galaxy','pixel','google pixel','cell','cellphone','cell phone','mobile','smartphone','screen repair','cracked screen','broken screen','tablet','ipad','motorola','oneplus']},
     {label:'Soldering and board repair',note:'Coming soon',go:'#soldering',k:['solder','soldering','saudring','micro soldering','microsoldering','board repair','motherboard','hdmi port','hdmi','charging port','usb c port','port replacement']},
     {label:'Controller drift tester',note:'Free test in your browser',go:'/drift-test',k:['drift test','drift tester','test drift','test my controller','controller test','gamepad test','joystick test','stick test','check drift']},
+    {label:'Battery replacement',note:'From $40, PS5 DualSense',go:'#prices',k:['battery','battery replacement','new battery','dies fast','battery dies']},
     {label:'Stick drift repair',note:'From $30, cleaning or a new stick',go:'#prices',k:['stick drift','drift','drifting','joystick','thumbstick','analog stick']},
     {label:'Water damage',note:'Not offered right now',water:true,k:['water','water damage','liquid','spill','spilled','wet','soda','juice','dropped in water','flood']},
     {label:'Check the problem yourself',note:'1-minute self-check',go:'#fix',k:['diagnose','diagnosis','not sure','whats wrong','what is wrong','troubleshoot','troubleshooting','check','self check','help me figure','problem','fix it myself','safe mode','reset controller']},
@@ -1745,6 +1753,7 @@ document.addEventListener('click',function(e){
   else { window.scrollTo(0,0); }
   document.addEventListener('click',function(e){
     var a=e.target.closest&&e.target.closest('a[href^="#"]'); if(!a||a.getAttribute('href').length<2) return;
+    if(a.getAttribute('href')==='#top'&&!a.classList.contains('skip')){ e.preventDefault(); window.scrollTo(0,0); }
     setTimeout(clean,0);
   });
 })();
@@ -1759,6 +1768,7 @@ document.addEventListener('click',function(e){
   btn.addEventListener('click',function(){ setOpen(panel.hidden); });
   panel.addEventListener('click',function(e){ if(e.target.closest('a')) setOpen(false); });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!panel.hidden) setOpen(false,true); });
+  panel.addEventListener('focusout',function(e){ if(!panel.hidden&&e.relatedTarget&&!hdr.contains(e.relatedTarget)) setOpen(false); });
   document.addEventListener('click',function(e){ if(!panel.hidden&&!hdr.contains(e.target)) setOpen(false); });
   window.addEventListener('resize',function(){ if(window.innerWidth>980&&!panel.hidden) setOpen(false); });
   var lastY=window.scrollY, ticking=false;

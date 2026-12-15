@@ -606,7 +606,9 @@ var ITEMS=[
     if(errs.length){ $('sellErr').textContent='Tap an answer for '+andList(errs)+'.'; first.focus(); return; }
     if(!ag.checked){ $('sellRulebox').classList.add('invalid'); $('sellErr').textContent='Tick the box to agree to the rules for selling.'; ag.focus(); return; }
     $('sellErr').textContent='';
-    var model=$('sModel').value.trim(), name=$('sName').value.trim(), price=$('sPrice').value.trim(), info=$('sInfo').value.trim();
+    var tidy=function(v){ return v.trim().replace(/[\s.!?,;:]+$/,''); };
+    var model=tidy($('sModel').value).replace(/^\((.*)\)$/,'$1'), name=tidy($('sName').value), price=tidy($('sPrice').value), info=$('sInfo').value.trim();
+    if(what==='Something else'&&!model) what='something that isn\'t on your list (I\'ll tell you what it is)';
     var msg='Hi Lami Tech Repair'+(name?', this is '+name:'')+'. I want to sell: '+what+(model?' ('+model+')':'')+'.'+
       ' Turns on: '+on+'. Cracks or broken parts: '+crack+'.'+(isPad()?'':' Accounts signed out: '+acct+'.')+
       (info?' Other problems: '+info+(/[.!?]$/.test(info)?'':'.'):'')+
@@ -615,6 +617,7 @@ var ITEMS=[
     $('sMsg').value=msg; $('sMail').href='mailto:'+EMAIL+'?subject='+encodeURIComponent('Selling a device')+'&body='+encodeURIComponent(msg);
     $('sellFb').hidden=false; try{$('sellFb').scrollIntoView({block:'center'});}catch(e){}
     var via=(e.submitter&&e.submitter.getAttribute('data-via'))||'text';
+    var hp=$('sellFb').querySelector('p'), DESK=!!(window.matchMedia&&matchMedia('(hover:hover) and (pointer:fine)').matches); if(hp){ hp.innerHTML=via==='email'?'<b>Your email should open.</b> Didn\'t? Copy this and email it to lamitechrepair@gmail.com, or text it to (857) 244-1258.':(DESK?'<b>Texting works from a phone.</b> Copy this and text it to (857) 244-1258 from your phone, or use the Email button.':'<b>Your text app should open.</b> Didn\'t? Copy this and text it to (857) 244-1258, or email it.'); }
     if(via==='email') $('sMail').click(); else window.location.href=sms(msg);
   });
   $('sCopy').addEventListener('click',function(){ copyFrom(this,$('sMsg')); });
@@ -634,6 +637,7 @@ var ITEMS=[
   btn.addEventListener('click',function(){ setOpen(panel.hidden); });
   panel.addEventListener('click',function(e){ if(e.target.closest('a')) setOpen(false); });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!panel.hidden) setOpen(false,true); });
+  panel.addEventListener('focusout',function(e){ if(!panel.hidden&&e.relatedTarget&&!hdr.contains(e.relatedTarget)) setOpen(false); });
   document.addEventListener('click',function(e){ if(!panel.hidden&&!hdr.contains(e.target)) setOpen(false); });
   window.addEventListener('resize',function(){ if(window.innerWidth>980&&!panel.hidden) setOpen(false); });
   var lastY=window.scrollY, ticking=false;
