@@ -613,7 +613,7 @@ var ITEMS=[
       (price?' Price in mind: '+price+'.':'')+
       ' I read and agree to your selling rules.';
     $('sMsg').value=msg; $('sMail').href='mailto:'+EMAIL+'?subject='+encodeURIComponent('Selling a device')+'&body='+encodeURIComponent(msg);
-    $('sellFb').hidden=false;
+    $('sellFb').hidden=false; try{$('sellFb').scrollIntoView({block:'center'});}catch(e){}
     var via=(e.submitter&&e.submitter.getAttribute('data-via'))||'text';
     if(via==='email') $('sMail').click(); else window.location.href=sms(msg);
   });

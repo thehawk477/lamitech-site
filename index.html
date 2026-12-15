@@ -206,6 +206,7 @@ header .wrap{gap:12px}
   .dev-layout .dev-small .dev-card:not(.dev-other){align-self:start}
 }
 .models{display:flex;flex-wrap:wrap;gap:8px}
+#issueDlg input[type=radio],#issueDlg input[type=checkbox]{flex:none}
 .handoff fieldset{margin:12px 0 0;min-width:0}.handoff legend{font:600 14px var(--body);margin-bottom:6px;padding:0}
 .ho-town{margin-top:12px}.ho-town label{display:block;font:600 14px var(--body);margin-bottom:6px}
 .ho-town input{width:100%;box-sizing:border-box;font:500 16px var(--body);color:var(--fg);background:var(--bg);border:1px solid #6b84a3;border-radius:10px;padding:10px 12px;min-height:44px}
@@ -604,7 +605,7 @@ ol.steps p{margin:0;color:var(--muted);font-size:15px}
 .about p:last-child{margin:0}
 
 /* faq */
-.faq{display:grid;gap:10px;max-width:760px}
+.faq{display:grid;gap:10px;max-width:760px;margin-inline:auto}
 .faq details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:0 20px}
 .faq summary{cursor:pointer;list-style:none;font:700 17px var(--body);padding:18px 0;display:flex;justify-content:space-between;gap:16px}
 .faq summary::-webkit-details-marker{display:none}
@@ -651,14 +652,14 @@ ol.steps p{margin:0;color:var(--muted);font-size:15px}
 @media (forced-colors:active){.rv-card,.rv-top{border:1px solid CanvasText}.rv-ring{border:2px solid CanvasText}}
 /* Coming soon, compact */
 .soon-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:14px 18px;border:1px dashed var(--line);border-radius:14px;color:var(--muted)}
-.soon-row .soon-badge{margin:0;font-size:11px;padding:4px 10px}
+.soon-row .soon-badge{margin:0;font-size:12px;padding:4px 10px}
 .soon-list{list-style:none;margin:0;padding:0;flex:1 1 260px;display:grid;gap:8px}
 .soon-list li{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
 .soon-list span{color:var(--muted);font-size:15px}
 .soon-row b{color:var(--fg)}
 .soon-btn{padding:9px 14px;font-size:14px}
 /* Contact: info card + form */
-.ct-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-items:start;max-width:720px}
+.ct-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-items:start;max-width:720px;margin-inline:auto}
 .ct-side,.ct-form{border:1px solid var(--line);border-radius:20px;background:var(--panel);padding:26px;min-width:0}
 .ct-side h3,.ct-form h3{font:700 24px/1.2 var(--display);letter-spacing:-.02em;margin:0 0 8px}
 .ct-side > p{color:var(--muted);margin:0 0 16px}
@@ -1694,7 +1695,7 @@ document.addEventListener('click',function(e){
     msgText.value=msg;
     sms.href='sms:'+PHONE+'?&body='+encodeURIComponent(msg);
     mail.href='mailto:'+EMAIL+'?subject='+encodeURIComponent('Repair quote: '+current.name)+'&body='+encodeURIComponent(msg);
-    form.hidden=true; diagList.hidden=true; diagRes.hidden=true; result.hidden=false; msgText.focus();
+    form.hidden=true; diagList.hidden=true; diagRes.hidden=true; result.hidden=false; msgText.focus(); try{msgText.setSelectionRange(0,0);}catch(e){} msgText.scrollTop=0;
   }
   function showDiagList(){
     var list=DIAG[DIAG_OF[currentKey]]||[]; symptomsEl.innerHTML='';
