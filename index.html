@@ -16,7 +16,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="google-site-verification" content="Rrbp5fmxHjwBnIxrUnZQb3A2pVlU7RRErqcdxHakSF0" />
 <title>PS5, Xbox &amp; Controller Repair in Peabody, MA | Lami Tech Repair</title>
-<meta name="description" content="PS5 and Xbox deep cleaning and controller repair in Peabody, MA. Deep clean $60+, stick cleaning $30+, bumpers $25+, DualSense batteries $40+. Soldering repairs are paused for now. Meetups at a public spot. Call (857) 244-1258.">
+<meta name="description" content="PS5 and Xbox deep cleaning and controller repair in Peabody, MA. Deep clean $60+, stick cleaning $30+, bumpers $25+, controller batteries $40+. Soldering repairs are paused for now. Meetups at a public spot. Call (857) 244-1258.">
 <link rel="canonical" href="https://www.lamitechrepair.com/">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="/favicon.png">
@@ -915,7 +915,7 @@ html.locked{overflow:hidden}
       <p class="eyebrow">Get a quote</p>
       <h2>What needs fixing?</h2>
       <p class="lede">Tap your device. Pick the problem. Get a price.</p>
-      <p class="pause-note"><b>No soldering jobs right now:</b> I'm still doing console deep cleans, controller stick cleanings, bumpers and DualSense batteries. HDMI ports, consoles that won't turn on, charging ports and new sticks are paused while I upgrade my tools. Pick one anyway and I'll show you shops near you that can fix it.</p>
+      <p class="pause-note"><b>No soldering jobs right now:</b> I'm still doing console deep cleans, controller stick cleanings, bumpers and controller batteries. HDMI ports, consoles that won't turn on, charging ports and new sticks are paused while I upgrade my tools. Pick one anyway and I'll show you shops near you that can fix it.</p>
       <div class="groups">
         <div class="group" id="consoles">
           <h3>Consoles + controllers</h3>
@@ -954,7 +954,7 @@ html.locked{overflow:hidden}
           <tbody>
             <tr><td class="svc"><b>Console deep clean</b><span>PS5 (any model) or Xbox Series X|S. Fan, heatsink and vents. Xbox also gets fresh thermal paste.</span><span class="vs">Other shops often charge $119 to $200.</span></td><td class="mine" data-l="My price">$60+</td></tr>
             <tr><td class="svc"><b>Bumper repair</b><span>Any PlayStation or Xbox controller.</span></td><td class="mine" data-l="My price">$25+</td></tr>
-            <tr><td class="svc"><b>Battery replacement</b><span>PS5 DualSense controllers. Battery included. Other controllers are priced after I see them.</span></td><td class="mine" data-l="My price">$40+</td></tr>
+            <tr><td class="svc"><b>Battery replacement</b><span>PS5 and Xbox controllers. Battery included. Edge and Elite are priced after I see them.</span></td><td class="mine" data-l="My price">$40+</td></tr>
             <tr><td class="svc"><b>Stick drift cleaning</b><span>Any PlayStation or Xbox controller. Cleaning only for now. Putting in a new stick is paused. <a href="/drift-test">Test yours for drift</a>.</span></td><td class="mine" data-l="My price">$30+</td></tr>
             <tr><td class="svc"><b>Phone repair</b><span>iPhone and Android: screens, batteries and charging ports.</span></td><td class="soon" data-l="My price">Coming soon</td></tr>
             <tr><td class="svc"><b>Soldering and board repair</b><span>HDMI ports, charging ports. Not offered right now. <a href="#fix" data-pause="hdmi">See shops that do it</a>.</span></td><td class="soon" data-l="My price">Not offered</td></tr>
@@ -1176,7 +1176,7 @@ html.locked{overflow:hidden}
       <div class="faq" style="margin-top:28px">
         <details><summary>How much is stick drift cleaning?</summary><p>$30+ per controller. Right now I clean the stick only. Putting in a new stick is paused while I upgrade my tools. Edge and Elite cost more. I text you the price before any work. See the <a href="#prices">prices</a>.</p></details>
         <details><summary>How do I get started?</summary><p>Text or call <a href="tel:+18572441258">(857) 244-1258</a> with the model, the problem and a photo. I send your exact price first, then we set a time.</p></details>
-        <details><summary>What do you fix?</summary><p>Right now: PS5 and Xbox Series X|S deep cleans, plus stick cleanings, bumpers and DualSense batteries for their controllers. Anything that needs soldering (HDMI ports, consoles that won't turn on, charging ports, new sticks) is paused while I upgrade my tools. Pick that problem in the <a href="#fix">quote form</a> and I'll show you shops near you that do it. Not yet: Nintendo Switch, phones or water damage.</p></details>
+        <details><summary>What do you fix?</summary><p>Right now: PS5 and Xbox Series X|S deep cleans, plus stick cleanings, bumpers and controller batteries for their controllers. Anything that needs soldering (HDMI ports, consoles that won't turn on, charging ports, new sticks) is paused while I upgrade my tools. Pick that problem in the <a href="#fix">quote form</a> and I'll show you shops near you that do it. Not yet: Nintendo Switch, phones or water damage.</p></details>
         <details><summary>How long does a repair take?</summary><p>Controllers are often done the same day. Consoles usually take 1 to 2 days, and I confirm your time when I quote.</p></details>
         <details><summary>What if you can't fix it?</summary><p>You pay nothing. I put it back together the way it came and return it.</p></details>
         <details><summary>Do you pick up or meet me?</summary><p>We meet at a public spot we agree on by text. I don't do pickups, and I don't take devices at my home.</p></details>
@@ -1487,7 +1487,7 @@ document.addEventListener('click',function(e){
     'Shuts off by itself':{c:'about $60, since it\'s usually dust'},
     'Stick drift':{p:'about $30 for a cleaning'},
     'Bumper or trigger not working':{x:'about $25 for a bumper. A trigger is priced after I see it',ps:'about $25 for a bumper. A trigger is priced after I see it'},
-    'Battery dies fast':{ps:'about $40, battery included'}
+    'Battery dies fast':{p:'about $40, battery included'}
   };
   function estText(issue){
     var m=modelOpts.querySelector('input:checked'), kind=m?m.dataset.kind:'', e=EST[issue], v=null;
@@ -1624,7 +1624,7 @@ document.addEventListener('click',function(e){
     if(issue==='Needs a cleaning (dusty or overheating)'&&!pad) v='$60';
     else if(issue==='Stick drift'&&pad&&kind!=='edge'&&kind!=='elite') return '<b>From $30</b> &middot; cleaning only for now';
     else if(issue==='Bumper or trigger not working'&&((currentKey==='xbox-pad'&&kind!=='elite')||(currentKey==='dualsense'&&kind!=='edge'))) v='$25';
-    else if(issue==='Battery dies fast'&&currentKey==='dualsense'&&kind!=='edge') v='$40';
+    else if(issue==='Battery dies fast'&&((currentKey==='dualsense'&&kind!=='edge')||(currentKey==='xbox-pad'&&kind!=='elite'))) v='$40';
     if(v&&issue==='Bumper or trigger not working') return 'Bumper <b>from '+v+'</b> &middot; trigger priced after I see it';
     return v?'<b>From '+v+'</b> &middot; '+time:'Price after I see it';
   }
@@ -1768,7 +1768,7 @@ document.addEventListener('click',function(e){
     {label:'HDMI port or no picture',note:'Not offered right now',paused:'hdmi',k:['hdmi','hdmi port','no picture','no signal','black screen','no video','broken hdmi']},
     {label:'Soldering and board repair',note:'Not offered right now',paused:'hdmi',k:['solder','soldering','saudring','micro soldering','microsoldering','board repair','motherboard','port replacement']},
     {label:'Controller drift tester',note:'Free test in your browser',go:'/drift-test',k:['drift test','drift tester','test drift','test my controller','controller test','gamepad test','joystick test','stick test','check drift']},
-    {label:'Battery replacement',note:'From $40, PS5 DualSense',go:'#prices',k:['battery','battery replacement','new battery','dies fast','battery dies']},
+    {label:'Battery replacement',note:'From $40, PS5 and Xbox',go:'#prices',k:['battery','battery replacement','new battery','dies fast','battery dies']},
     {label:'Stick drift cleaning',note:'From $30, cleaning only for now',go:'#prices',k:['stick drift','drift','drifting','joystick','thumbstick','analog stick']},
     {label:'Water damage',note:'Not offered right now',water:true,k:['water','water damage','liquid','spill','spilled','wet','soda','juice','dropped in water','flood']},
     {label:'Check the problem yourself',note:'1-minute self-check',go:'#fix',k:['diagnose','diagnosis','not sure','whats wrong','what is wrong','troubleshoot','troubleshooting','check','self check','help me figure','problem','fix it myself','safe mode','reset controller']},
