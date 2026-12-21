@@ -581,13 +581,13 @@ html.locked{overflow:hidden}
   }
   function caption(){
     if(demo) return LABEL[fam]+' (example)';
-    if(!idx&&idx!==0) return 'No controller yet. Showing '+SHORT[fam].replace(/^an? /,'')+'.';
+    if(!idx&&idx!==0) return 'No controller yet. Showing '+{ps5:'a PS5',ps4:'a PS4',xbox:'an Xbox',nin:'a Switch'}[fam]+' controller.';
     if(picked) return LABEL[fam]+' (you picked this)';
     if(guess) return 'Controller not recognized. Best guess: '+SHORT[fam]+'.';
     return LABEL[fam]+' connected';
   }
   function layout(f,g,nb){
-    fam=f; guess=!!g; nBtn=nb||NAMES[f].length;
+    fam=f; guess=!!g; nBtn=nb||(DRAW[f]==='xbox'?17:18);
     var d=DRAW[f], xf=XFACE[f];
     lays.forEach(function(el){ el.setAttribute('display',el.getAttribute('data-lay')===d?'inline':'none'); });
     if(xf) for(var i=0;i<4;i++) document.querySelectorAll('#dtPad .xf'+i).forEach(function(t){t.textContent=xf[i];});
