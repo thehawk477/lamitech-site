@@ -221,7 +221,7 @@ html.locked{overflow:hidden}
 .dt-banner.stop .dt-bar i{background:#f87171}.dt-banner.done .dt-bar i{background:#34d399}
 .dt-pad-wrap{text-align:center;margin:0 0 12px}
 .dt-which{margin:0 0 6px;color:var(--muted);font-weight:600}
-.dt-pad{width:100%;max-width:440px;height:auto;display:block;margin:0 auto}
+.dt-pad{width:100%;max-width:320px;height:auto;display:block;margin:0 auto}
 .pad-body{fill:var(--panel2);stroke:var(--line);stroke-width:3}
 .pb{fill:var(--bg);stroke:var(--line);stroke-width:2}
 .pb.on{fill:var(--accent);stroke:var(--accent)}
@@ -229,8 +229,8 @@ html.locked{overflow:hidden}
 .ps-cap{fill:#2a3d5a}
 .fl{fill:var(--muted);font:700 13px var(--body);text-anchor:middle;pointer-events:none}
 .dt-sticks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0 0 14px}
-.dt-stick{margin:0;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
-.dt-stick svg{width:100%;max-width:200px;height:auto;display:block;margin:0 auto 8px}
+.dt-stick{margin:0;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center}
+.dt-stick svg{width:100%;max-width:130px;height:auto;display:block;margin:0 auto 6px}
 .dt-edge{fill:var(--panel2);stroke:var(--line);stroke-width:2}
 .dt-axis{stroke:var(--line);stroke-width:1}
 .dt-zone{fill:none;stroke:var(--accent);stroke-width:1.5;stroke-dasharray:3 3}
@@ -238,7 +238,7 @@ html.locked{overflow:hidden}
 .dt-dot{fill:var(--fg)}
 .dt-stick figcaption{display:flex;flex-direction:column;align-items:center;gap:2px}
 .dt-lbl{color:var(--muted);font-size:15px;font-weight:600}
-.dt-num{font:800 44px/1.05 var(--display);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.dt-num{font:800 34px/1.05 var(--display);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .dt-verdict{font-weight:600;font-size:15px;color:var(--muted)}
 .dt-stick.ok .dt-verdict{color:#34d399}.dt-stick.slight .dt-verdict{color:#fbbf24}.dt-stick.bad .dt-verdict{color:#f87171}
 .dt-stick.bad .dt-dot{fill:#f87171}
@@ -255,12 +255,16 @@ html.locked{overflow:hidden}
 .dt-opt h3{margin:0 0 6px;font:700 22px/1.2 var(--display)}
 .dt-opt > p{color:var(--muted);margin:0 0 14px}
 .dt-diy{margin:0 0 12px;padding-left:22px}.dt-diy li{margin:0 0 8px}
-.dt-btns{list-style:none;padding:0;margin:0 0 24px;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
-.dt-btns li{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:10px 12px;font-size:15px;display:flex;justify-content:space-between;gap:8px}
+.dt-btnh{font-size:18px;margin:0;padding:0}
+.dt-btnp{margin:2px 0 10px;color:var(--muted);font-size:15px;line-height:1.45}
+.dt-btns{list-style:none;padding:0;margin:0 0 16px;display:flex;flex-wrap:wrap;gap:6px}
+.dt-btns li{border:1px solid var(--line);background:var(--bg);color:var(--muted);border-radius:999px;padding:4px 11px 4px 5px;margin:0;font-size:14px;line-height:1.3;display:flex;align-items:center;gap:7px}
+.dt-btns li::before{content:"";flex:none;width:18px;height:18px;border:1.5px solid var(--muted);border-radius:50%;font:800 12px/15px var(--body);text-align:center}
+.dt-btns li.ok{color:var(--fg);border-color:#34d399}
+.dt-btns li.ok::before{content:"\2713";background:#34d399;border-color:#34d399;color:var(--accent-ink)}
 .dt-btns li.on{border-color:var(--accent);background:rgba(34,211,238,.14)}
-.dt-btns li.ok::after{content:"\2713";color:var(--accent);font-weight:700}
-@media (max-width:640px){.dt-next{grid-template-columns:1fr}.dt-num{font-size:36px}}
-@media (max-width:420px){.dt-sticks{gap:10px}.dt-stick{padding:10px}}
+@media (max-width:640px){.dt-next{grid-template-columns:1fr}.dt-num{font-size:30px}}
+@media (max-width:420px){.dt-sticks{gap:10px}.dt-stick{padding:8px}}
 @media (forced-colors:active){.pb.on{fill:Highlight;stroke:Highlight}.dt-bar i{background:Highlight}}
 @media print{.dt-card,.dt-btns{display:none!important}}
 </style>
@@ -369,6 +373,10 @@ html.locked{overflow:hidden}
       </figure>
     </div>
 
+    <h2 class="dt-btnh">Buttons</h2>
+    <p class="dt-btnp">Press each button once. It gets a check mark when it works. <b id="dtBtnCount">0 of 17 tested.</b></p>
+    <ul class="dt-btns" id="dtBtns"></ul>
+
     <div class="dt-actions">
       <a class="btn primary" href="#next" id="dtNextBtn" hidden>What's next?</a>
       <button class="btn ghost" type="button" id="dtAgain" hidden>Test again</button>
@@ -407,10 +415,6 @@ html.locked{overflow:hidden}
       <p class="fine">Still drifting? Cleaning from the outside doesn't always reach the dirt. I can open it and clean it inside. Putting in a new stick is paused for now. Opening a controller yourself can void its warranty.</p>
     </div>
   </div>
-
-  <h2>Buttons</h2>
-  <p>Press each button once. It lights up on the picture while held and gets a check mark below once it works. <span id="dtBtnCount">0 of 17 tested.</span></p>
-  <ul class="dt-btns" id="dtBtns"></ul>
 
   <h2>Nothing shows up?</h2>
   <ul>
