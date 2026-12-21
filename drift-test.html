@@ -228,6 +228,12 @@ html.locked{overflow:hidden}
 .ps-base{fill:var(--bg);stroke:var(--line);stroke-width:2}
 .ps-cap{fill:#2a3d5a}
 .fl{fill:var(--muted);font:700 13px var(--body);text-anchor:middle;pointer-events:none}
+.fs{fill:none;stroke:var(--muted);stroke-width:2;stroke-linejoin:round;pointer-events:none}
+.lbar{fill:var(--accent);opacity:.7}
+.dt-pick{margin:8px 0 0;color:var(--muted);font-size:14px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px}
+.dt-pick-b{display:inline-flex;gap:6px}
+.dt-pick button{font:600 14px var(--body);color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:5px 12px;cursor:pointer;min-height:32px}
+.dt-pick button[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
 .dt-sticks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0 0 14px}
 .dt-stick{margin:0;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center}
 .dt-stick svg{width:100%;max-width:130px;height:auto;display:block;margin:0 auto 6px}
@@ -343,17 +349,11 @@ html.locked{overflow:hidden}
     <div class="dt-pad-wrap">
       <p class="dt-which" id="dtWhich">No controller yet</p>
       <svg class="dt-pad" id="dtPad" viewBox="0 0 400 260" role="img" aria-labelledby="dtPadT"><title id="dtPadT">Picture of your controller. Sticks and buttons light up as you use them.</title>
-        <path class="pad-body" d="M120 40h160c42 0 66 26 80 74l22 76c10 38-8 60-34 60-22 0-34-14-46-34l-14-24H112l-14 24c-12 20-24 34-46 34-26 0-44-22-34-60l22-76c14-48 38-74 80-74z"/>
-        <rect class="pb" data-b="4" x="84" y="22" width="62" height="16" rx="8"/><rect class="pb" data-b="5" x="254" y="22" width="62" height="16" rx="8"/>
-        <rect class="pb trig" data-b="6" x="92" y="2" width="46" height="16" rx="6"/><rect class="pb trig" data-b="7" x="262" y="2" width="46" height="16" rx="6"/>
-        <g id="dtDpad"><rect class="pb" data-b="12" x="88" y="90" width="18" height="22" rx="3"/><rect class="pb" data-b="13" x="88" y="132" width="18" height="22" rx="3"/><rect class="pb" data-b="14" x="64" y="113" width="22" height="18" rx="3"/><rect class="pb" data-b="15" x="108" y="113" width="22" height="18" rx="3"/></g>
-        <g id="dtFace"><circle class="pb" data-b="3" cx="303" cy="96" r="13"/><circle class="pb" data-b="1" cx="330" cy="122" r="13"/><circle class="pb" data-b="0" cx="303" cy="148" r="13"/><circle class="pb" data-b="2" cx="276" cy="122" r="13"/>
-          <text class="fl" x="303" y="101" id="dtF3">Y</text><text class="fl" x="330" y="127" id="dtF1">B</text><text class="fl" x="303" y="153" id="dtF0">A</text><text class="fl" x="276" y="127" id="dtF2">X</text></g>
-        <rect class="pb sm" data-b="8" x="160" y="78" width="22" height="10" rx="5"/><rect class="pb sm" data-b="9" x="218" y="78" width="22" height="10" rx="5"/>
-        <circle class="pb" data-b="16" cx="200" cy="112" r="11"/>
-        <g id="dtSL"><circle class="ps-base" r="24"/><circle class="ps-cap pb" data-b="10" id="dtCapL" r="14"/></g>
-        <g id="dtSR"><circle class="ps-base" r="24"/><circle class="ps-cap pb" data-b="11" id="dtCapR" r="14"/></g>
+<g class="lay" data-lay="ps5"><path class="pad-body" d="M200 46 L126 44 C88 40 60 52 48 80 C36 108 22 160 16 198 C10 236 32 256 60 254 C84 252 96 232 112 208 C124 190 142 182 162 182 L200 182 L238 182 C258 182 276 190 288 208 C304 232 316 252 340 254 C368 256 390 236 384 198 C378 160 364 108 352 80 C340 52 312 40 274 44 L200 46 Z"/><rect class="pb" data-b="6" x="82" y="8" width="54" height="18" rx="8"/><rect class="pb" data-b="4" x="74" y="30" width="70" height="13" rx="6"/><rect class="pb" data-b="7" x="264" y="8" width="54" height="18" rx="8"/><rect class="pb" data-b="5" x="256" y="30" width="70" height="13" rx="6"/><rect class="pb tp" data-b="17" x="146" y="52" width="108" height="58" rx="12"/><rect class="pb" data-b="8" x="122" y="56" width="11" height="20" rx="5"/><rect class="pb" data-b="9" x="267" y="56" width="11" height="20" rx="5"/><circle class="pb" data-b="16" cx="200" cy="150" r="10"/><rect class="pb" data-b="12" x="83" y="85" width="18" height="21" rx="3"/><rect class="pb" data-b="13" x="83" y="114" width="18" height="21" rx="3"/><rect class="pb" data-b="14" x="67" y="101" width="21" height="18" rx="3"/><rect class="pb" data-b="15" x="96" y="101" width="21" height="18" rx="3"/><circle class="pb" data-b="3" cx="308" cy="84" r="12"/><circle class="pb" data-b="1" cx="334" cy="110" r="12"/><circle class="pb" data-b="0" cx="308" cy="136" r="12"/><circle class="pb" data-b="2" cx="282" cy="110" r="12"/><g class="fs"><path d="M302 130l12 12m0 -12l-12 12"/><circle cx="334" cy="110" r="6"/><rect x="276.5" y="104.5" width="11" height="11"/><path d="M308 78l6.5 11h-13z"/></g><g transform="translate(150 154)"><circle class="ps-base" r="24"/><circle class="ps-cap pb capL" data-b="10" r="13"/></g><g transform="translate(250 154)"><circle class="ps-base" r="24"/><circle class="ps-cap pb capR" data-b="11" r="13"/></g></g>
+<g class="lay" data-lay="ps4"><path class="pad-body" d="M200 44 L132 44 C96 44 70 48 56 70 C42 94 26 152 18 194 C12 232 34 254 60 252 C84 250 98 230 114 206 C126 188 144 180 164 180 L200 180 L236 180 C256 180 274 188 286 206 C302 230 316 250 340 252 C366 254 388 232 382 194 C374 152 358 94 344 70 C330 48 304 44 268 44 L200 44 Z"/><rect class="pb" data-b="6" x="82" y="10" width="54" height="18" rx="8"/><rect class="pb" data-b="4" x="76" y="33" width="68" height="12" rx="6"/><rect class="pb" data-b="7" x="264" y="10" width="54" height="18" rx="8"/><rect class="pb" data-b="5" x="256" y="33" width="68" height="12" rx="6"/><rect class="pb tp" data-b="17" x="154" y="55" width="92" height="46" rx="9"/><rect class="lbar" x="160" y="48" width="80" height="4" rx="2"/><rect class="pb" data-b="8" x="136" y="54" width="8" height="16" rx="4"/><rect class="pb" data-b="9" x="256" y="54" width="8" height="16" rx="4"/><circle class="pb" data-b="16" cx="200" cy="140" r="9"/><rect class="pb" data-b="12" x="87" y="83" width="18" height="21" rx="3"/><rect class="pb" data-b="13" x="87" y="112" width="18" height="21" rx="3"/><rect class="pb" data-b="14" x="71" y="99" width="21" height="18" rx="3"/><rect class="pb" data-b="15" x="100" y="99" width="21" height="18" rx="3"/><circle class="pb" data-b="3" cx="304" cy="82" r="12"/><circle class="pb" data-b="1" cx="330" cy="108" r="12"/><circle class="pb" data-b="0" cx="304" cy="134" r="12"/><circle class="pb" data-b="2" cx="278" cy="108" r="12"/><g class="fs"><path d="M298 128l12 12m0 -12l-12 12"/><circle cx="330" cy="108" r="6"/><rect x="272.5" y="102.5" width="11" height="11"/><path d="M304 76l6.5 11h-13z"/></g><g transform="translate(152 150)"><circle class="ps-base" r="24"/><circle class="ps-cap pb capL" data-b="10" r="13"/></g><g transform="translate(248 150)"><circle class="ps-base" r="24"/><circle class="ps-cap pb capR" data-b="11" r="13"/></g></g>
+<g class="lay" data-lay="xbox"><path class="pad-body" d="M200 42 L142 42 C102 42 72 48 56 70 C40 92 26 150 19 190 C13 232 34 254 60 252 C82 250 96 232 110 210 C122 192 138 184 160 184 L200 184 L240 184 C262 184 278 192 290 210 C304 232 318 250 340 252 C366 254 387 232 381 190 C374 150 360 92 344 70 C328 48 298 42 258 42 L200 42 Z"/><rect class="pb" data-b="6" x="82" y="8" width="52" height="18" rx="8"/><rect class="pb" data-b="4" x="70" y="30" width="72" height="13" rx="6"/><rect class="pb" data-b="7" x="266" y="8" width="52" height="18" rx="8"/><rect class="pb" data-b="5" x="258" y="30" width="72" height="13" rx="6"/><circle class="pb" data-b="16" cx="200" cy="70" r="13"/><rect class="pb" data-b="8" x="166" y="98" width="18" height="10" rx="5"/><rect class="pb" data-b="9" x="216" y="98" width="18" height="10" rx="5"/><rect class="pb" data-b="12" x="141" y="123" width="18" height="21" rx="3"/><rect class="pb" data-b="13" x="141" y="152" width="18" height="21" rx="3"/><rect class="pb" data-b="14" x="125" y="139" width="21" height="18" rx="3"/><rect class="pb" data-b="15" x="154" y="139" width="21" height="18" rx="3"/><circle class="pb" data-b="3" cx="294" cy="72" r="12"/><circle class="pb" data-b="1" cx="320" cy="98" r="12"/><circle class="pb" data-b="0" cx="294" cy="124" r="12"/><circle class="pb" data-b="2" cx="268" cy="98" r="12"/><text class="fl xf0" x="294" y="129">A</text><text class="fl xf1" x="320" y="103">B</text><text class="fl xf2" x="268" y="103">X</text><text class="fl xf3" x="294" y="77">Y</text><g transform="translate(104 98)"><circle class="ps-base" r="24"/><circle class="ps-cap pb capL" data-b="10" r="13"/></g><g transform="translate(250 148)"><circle class="ps-base" r="24"/><circle class="ps-cap pb capR" data-b="11" r="13"/></g></g>
       </svg>
+      <p class="dt-pick" id="dtPick"><span id="dtPickL">Not your controller? Pick yours:</span> <span class="dt-pick-b" role="group" aria-labelledby="dtPickL"><button type="button" data-lay="ps5" aria-pressed="false">PS5</button><button type="button" data-lay="ps4" aria-pressed="false">PS4</button><button type="button" data-lay="xbox" aria-pressed="false">Xbox</button></span></p>
     </div>
 
     <div class="dt-sticks">
@@ -543,34 +543,58 @@ html.locked{overflow:hidden}
 (function(){
   var $=function(id){return document.getElementById(id);};
   var NAMES={
-    ps:['Cross','Circle','Square','Triangle','L1','R1','L2','R2','Create','Options','L3 (left stick click)','R3 (right stick click)','D-pad up','D-pad down','D-pad left','D-pad right','PS button'],
-    xbox:['A','B','X','Y','LB','RB','LT','RT','View','Menu','Left stick click','Right stick click','D-pad up','D-pad down','D-pad left','D-pad right','Xbox button'],
-    nin:['B','A','Y','X','L','R','ZL','ZR','Minus','Plus','Left stick click','Right stick click','D-pad up','D-pad down','D-pad left','D-pad right','Home']
+    ps5:['Cross','Circle','Square','Triangle','L1','R1','L2','R2','Create','Options','L3 (left stick click)','R3 (right stick click)','D-pad up','D-pad down','D-pad left','D-pad right','PS button','Touchpad click'],
+    ps4:['Cross','Circle','Square','Triangle','L1','R1','L2','R2','Share','Options','L3 (left stick click)','R3 (right stick click)','D-pad up','D-pad down','D-pad left','D-pad right','PS button','Touchpad click'],
+    xbox:['A','B','X','Y','LB','RB','LT','RT','View','Menu','Left stick click','Right stick click','D-pad up','D-pad down','D-pad left','D-pad right','Xbox button','Share'],
+    nin:['B','A','Y','X','L','R','ZL','ZR','Minus','Plus','Left stick click','Right stick click','D-pad up','D-pad down','D-pad left','D-pad right','Home','Capture']
   };
-  var FACE={ps:['✕','○','□','△'],xbox:['A','B','X','Y'],nin:['B','A','Y','X']};
-  var LABEL={ps:'PlayStation controller',xbox:'Xbox controller',nin:'Nintendo controller',gen:'Controller'};
+  // which picture each family uses (Switch Pro is shaped like an Xbox pad)
+  var DRAW={ps5:'ps5',ps4:'ps4',xbox:'xbox',nin:'xbox'};
+  var XFACE={xbox:['A','B','X','Y'],nin:['B','A','Y','X']};
+  var LABEL={ps5:'PS5 controller (DualSense)',ps4:'PS4 controller (DualShock 4)',xbox:'Xbox controller',nin:'Nintendo Switch controller'};
+  var SHORT={ps5:'a PS5 controller',ps4:'a PS4 controller',xbox:'an Xbox-style controller',nin:'a Switch-style controller'};
   var SETTLE=1500, MEASURE=3000;
   var banner=$('dtBanner'), status=$('dtStatus'), bar=$('dtBar'), which=$('dtWhich'), again=$('dtAgain'), demoBtn=$('dtDemo'), demoNote=$('dtDemoNote'), txt=$('dtText');
   var ul=$('dtBtns'), lis=[], tested={}, padBtns=document.querySelectorAll('#dtPad .pb[data-b]');
-  var warned=false, idx=null, demo=false, running=false, fam='', state='wait', tStill=0, tMeasure=0, hist=[], samples=[], last='', t0=0;
+  var lays=[].slice.call(document.querySelectorAll('#dtPad .lay')), pickBtns=[].slice.call(document.querySelectorAll('#dtPick button'));
+  var capsL=document.querySelectorAll('#dtPad .capL'), capsR=document.querySelectorAll('#dtPad .capR');
+  var warned=false, idx=null, demo=false, running=false, fam='', guess=false, picked=false, nBtn=17, state='wait', tStill=0, tMeasure=0, hist=[], samples=[], last='', t0=0;
   var TXT0=txt.getAttribute('href'), mailA=$('dtMail'), MAIL0=mailA.getAttribute('href');
 
   function say(m,cls){ if(m!==last){status.textContent=m;last=m;} banner.className='dt-banner '+cls; }
+  // Reads the name the browser gives the controller (and its USB vendor and product ids when shown).
+  // Returns [family, guessed]. Unknown controllers get a best guess.
   function family(id){ id=(id||'').toLowerCase();
-    if(/045e|xbox|xinput|microsoft/.test(id)) return 'xbox';
-    if(/057e|nintendo|pro controller|joy-con|joycon/.test(id)) return 'nin';
-    if(/054c|playstation|dualsense|dualshock|sony|wireless controller/.test(id)) return 'ps';
-    return 'gen'; }
-  function layout(f){
-    fam=f; var n=NAMES[f]||NAMES.xbox, face=FACE[f]||FACE.xbox, ps=f==='ps';
-    // PlayStation: both sticks low. Xbox and Nintendo: left stick high, d-pad low.
-    $('dtSL').setAttribute('transform',ps?'translate(150 170)':'translate(97 122)');
-    $('dtSR').setAttribute('transform','translate(250 170)');
-    $('dtDpad').setAttribute('transform',ps?'':'translate(53 48)');
-    for(var i=0;i<4;i++) $('dtF'+i).textContent=face[i];
-    which.textContent=LABEL[f]+(demo?' (example)':' connected');
+    var m=id.match(/vendor:\s*([0-9a-f]{4}).*?product:\s*([0-9a-f]{4})/)||id.match(/^([0-9a-f]{1,4})-([0-9a-f]{1,4})-/);
+    var v=m?('000'+m[1]).slice(-4):'', pr=m?('000'+m[2]).slice(-4):'';
+    if(/^(0ce6|0df2)$/.test(pr)&&v==='054c') return ['ps5',false];
+    if(/^(05c4|09cc|0ba0)$/.test(pr)&&v==='054c') return ['ps4',false];
+    if((v==='054c'&&pr==='0268')||/ps3|playstation\(r\)3|dualshock ?3/.test(id)) return ['ps4',true]; // PS3 pad: closest picture is the PS4 one
+    if(/dualsense|ps5/.test(id)) return ['ps5',false];
+    if(/dualshock|ps4/.test(id)) return ['ps4',false];
+    if(v==='045e'||/xbox|xinput|microsoft/.test(id)) return ['xbox',false];
+    if(v==='057e'||/nintendo|pro controller|joy-con|joycon/.test(id)) return ['nin',false];
+    if(v==='054c'||/playstation|sony/.test(id)) return [/wireless controller/.test(id)?'ps4':'ps5',true];
+    if(/wireless controller/.test(id)) return ['ps4',true];
+    if(/\bps\s?[345]\b|playstation/.test(id)) return ['ps5',true];
+    return ['xbox',true]; // most other controllers use the Xbox layout
+  }
+  function caption(){
+    if(demo) return LABEL[fam]+' (example)';
+    if(!idx&&idx!==0) return 'No controller yet. Showing '+SHORT[fam].replace(/^an? /,'')+'.';
+    if(picked) return LABEL[fam]+' (you picked this)';
+    if(guess) return 'Controller not recognized. Best guess: '+SHORT[fam]+'.';
+    return LABEL[fam]+' connected';
+  }
+  function layout(f,g,nb){
+    fam=f; guess=!!g; nBtn=nb||NAMES[f].length;
+    var d=DRAW[f], xf=XFACE[f];
+    lays.forEach(function(el){ el.setAttribute('display',el.getAttribute('data-lay')===d?'inline':'none'); });
+    if(xf) for(var i=0;i<4;i++) document.querySelectorAll('#dtPad .xf'+i).forEach(function(t){t.textContent=xf[i];});
+    pickBtns.forEach(function(b){ b.setAttribute('aria-pressed',b.getAttribute('data-lay')===d?'true':'false'); });
+    which.textContent=caption();
     ul.textContent=''; lis=[];
-    n.forEach(function(name){var li=document.createElement('li');var s=document.createElement('span');s.textContent=name;li.appendChild(s);ul.appendChild(li);lis.push(li);});
+    NAMES[f].slice(0,nBtn).forEach(function(name){var li=document.createElement('li');var s=document.createElement('span');s.textContent=name;li.appendChild(s);ul.appendChild(li);lis.push(li);});
     tested={}; count();
   }
   function count(){ var k=Object.keys(tested).length; $('dtBtnCount').textContent=k+' of '+lis.length+' tested.'; }
@@ -589,6 +613,7 @@ html.locked{overflow:hidden}
     $('dtVer'+side).textContent=c==='ok'?'No drift':c==='slight'?'Slight drift':v>0.6?'Severe drift (unless something is pushing the stick)':'Drift';
   }
   function reset(){ warned=false; state='settle'; tStill=0; tMeasure=0; hist=[]; samples=[]; verdict('L',null); verdict('R',null); again.hidden=true; $('dtNextBtn').hidden=true; bar.style.width='0'; txt.setAttribute('href',TXT0); mailA.setAttribute('href',MAIL0); }
+  function moveCap(caps,x,y){ var r=Math.hypot(x,y), k=r>1?11/r:11; caps.forEach(function(c){ c.setAttribute('cx',(x*k).toFixed(1)); c.setAttribute('cy',(y*k).toFixed(1)); }); }
   function demoAxes(t){
     if(t<1.4){ var a=t*6; return [0.7*Math.cos(a),0.7*Math.sin(a),0.02,0.01]; } // pretend someone is still holding the stick
     return [0.17+0.004*Math.sin(t*9),-0.08+0.004*Math.cos(t*7),0.012+0.003*Math.sin(t*5),0.018+0.003*Math.cos(t*6)];
@@ -596,16 +621,15 @@ html.locked{overflow:hidden}
   function frame(ts){
     var p=getPad(), ax, bt=[];
     if(demo){ ax=demoAxes((ts-t0)/1000); }
-    else if(p){ ax=p.axes; bt=p.buttons; if(!fam||which.dataset.id!==p.id){ which.dataset.id=p.id; layout(family(p.id)); reset(); } }
-    else { reset(); running=false; state='wait'; fam=''; which.textContent='No controller yet'; which.dataset.id=''; say('Plug in your controller or connect it by Bluetooth, then press any button on it.','wait'); bar.style.width='0'; return; }
+    else if(p){ ax=p.axes; bt=p.buttons; if(which.dataset.id!==p.id){ which.dataset.id=p.id; picked=false; var fg=family(p.id); layout(fg[0],fg[1],Math.max(17,Math.min(NAMES[fg[0]].length,p.buttons.length))); reset(); } }
+    else { reset(); running=false; state='wait'; which.dataset.id=''; picked=false; layout(fam||'ps5'); say('Plug in your controller or connect it by Bluetooth, then press any button on it.','wait'); bar.style.width='0'; return; }
     var lx=ax[0]||0, ly=ax[1]||0, rx=ax[2]||0, ry=ax[3]||0;
     // live picture
-    $('dtCapL').setAttribute('cx',(lx*12).toFixed(1)); $('dtCapL').setAttribute('cy',(ly*12).toFixed(1));
-    $('dtCapR').setAttribute('cx',(rx*12).toFixed(1)); $('dtCapR').setAttribute('cy',(ry*12).toFixed(1));
+    moveCap(capsL,lx,ly); moveCap(capsR,rx,ry);
     $('dtDotL').setAttribute('cx',(lx*100).toFixed(1)); $('dtDotL').setAttribute('cy',(ly*100).toFixed(1));
     $('dtDotR').setAttribute('cx',(rx*100).toFixed(1)); $('dtDotR').setAttribute('cy',(ry*100).toFixed(1));
     var held=false;
-    for(var i=0;i<17;i++){ var b=bt[i], on=!!(b&&(b.pressed||b.value>0.5)); if(on) held=true;
+    for(var i=0;i<lis.length;i++){ var b=bt[i], on=!!(b&&(b.pressed||b.value>0.5)); if(on) held=true;
       if(lis[i]){ lis[i].classList.toggle('on',on); if(on&&!tested[i]){tested[i]=1;lis[i].classList.add('ok');count();} } }
     padBtns.forEach(function(el){ var b=bt[+el.getAttribute('data-b')]; el.classList.toggle('on',!!(b&&(b.pressed||b.value>0.5))); });
     // is anyone touching it? compare with where the sticks were 150 ms ago
@@ -639,7 +663,7 @@ html.locked{overflow:hidden}
     verdict('L',L); verdict('R',R); state='done'; again.hidden=false; $('dtNextBtn').hidden=false; bar.style.width='100%';
     var worst=Math.max(L,R);
     say((demo?'Example result: ':'Done. ')+(worst<=0.05?'No drift found. Left '+L.toFixed(2)+', right '+R.toFixed(2)+'.':worst<=0.15?'Slight drift. Left '+L.toFixed(2)+', right '+R.toFixed(2)+'. See what’s next below.':'Drift found. Left '+L.toFixed(2)+', right '+R.toFixed(2)+'. See what’s next below.'),'done');
-    if(!demo){ var dtMsg='Hi, I tested my '+(fam&&fam!=='gen'?LABEL[fam]:'controller')+' on your site. Left stick drift '+L.toFixed(2)+', right stick drift '+R.toFixed(2)+'. '+(worst<=0.05?'The test found no drift, but something still feels off. Can you take a look?':'Can you fix it?'); txt.setAttribute('href','sms:+18572441258?&body='+encodeURIComponent(dtMsg)); mailA.setAttribute('href','mailto:lamitechrepair@gmail.com?subject='+encodeURIComponent('Drift test results')+'&body='+encodeURIComponent(dtMsg)); }
+    if(!demo){ var dtMsg='Hi, I tested my '+(fam&&!guess&&!picked?LABEL[fam]:'controller')+' on your site. Left stick drift '+L.toFixed(2)+', right stick drift '+R.toFixed(2)+'. '+(worst<=0.05?'The test found no drift, but something still feels off. Can you take a look?':'Can you fix it?'); txt.setAttribute('href','sms:+18572441258?&body='+encodeURIComponent(dtMsg)); mailA.setAttribute('href','mailto:lamitechrepair@gmail.com?subject='+encodeURIComponent('Drift test results')+'&body='+encodeURIComponent(dtMsg)); }
   }
   function start(){ if(!running){ running=true; t0=performance.now(); requestAnimationFrame(frame); } }
   window.addEventListener('gamepadconnected',function(e){ if(demo) return; idx=e.gamepad.index; start(); });
@@ -647,12 +671,17 @@ html.locked{overflow:hidden}
   again.addEventListener('click',function(){ if(demo) t0=performance.now(); reset(); });
   demoBtn.addEventListener('click',function(){
     demo=!demo; demoBtn.setAttribute('aria-pressed',demo); demoBtn.textContent=demo?'Stop example':'Show an example'; demoNote.hidden=!demo;
-    running=false; idx=null; fam=''; which.dataset.id='';
-    if(demo){ layout('ps'); reset(); t0=performance.now(); running=true; requestAnimationFrame(frame); }
-    else { reset(); state='wait'; setTimeout(function(){ running=false; start(); },30); }
+    running=false; idx=null; which.dataset.id=''; picked=false;
+    if(demo){ layout('ps5'); reset(); t0=performance.now(); running=true; requestAnimationFrame(frame); }
+    else { reset(); state='wait'; layout('ps5'); setTimeout(function(){ running=false; start(); },30); }
   });
+  // "Not your controller? Pick yours" switches the picture and button names
+  pickBtns.forEach(function(b){ b.addEventListener('click',function(){
+    var f=b.getAttribute('data-lay'); picked=!!getPad()&&!demo;
+    var keep=nBtn; layout(f,false,Math.min(NAMES[f].length,Math.max(17,keep)));
+  }); });
   if(!('getGamepads' in navigator)) say("This browser can't read controllers. Try an up-to-date Chrome, Edge, Firefox or Safari.",'stop');
-  else { layout('xbox'); which.textContent='No controller yet'; if(getPad()) start(); }
+  else { layout('ps5'); if(getPad()) start(); }
 })();
 </script>
 <script>
