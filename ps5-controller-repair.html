@@ -358,6 +358,13 @@ html.locked{overflow:hidden}
 (function(){
   var hdr=document.querySelector('header'), btn=document.getElementById('menuBtn'), panel=document.getElementById('menuPanel');
   if(!hdr||!btn||!panel) return;
+  /* A link to a section: late fonts or pictures can move it, so line it up once more unless the visitor already moved */
+  (function(){
+    var t=location.hash.length>1&&document.getElementById(location.hash.slice(1)), moved=false; if(!t) return;
+    ['wheel','touchstart','pointerdown','keydown'].forEach(function(n){ window.addEventListener(n,function(){ moved=true; },{once:true,passive:true}); });
+    function again(){ if(!moved) t.scrollIntoView({behavior:'instant',block:'start'}); }
+    window.addEventListener('load',function(){ (document.fonts?document.fonts.ready:Promise.resolve()).then(function(){ setTimeout(again,150); setTimeout(again,900); }); });
+  })();
   function setOpen(o,focusBack){
     btn.setAttribute('aria-expanded',o?'true':'false'); panel.hidden=!o; hdr.classList.toggle('open',o);
     if(o){ var f=panel.querySelector('a'); if(f) f.focus({preventScroll:true}); } else if(focusBack){ btn.focus({preventScroll:true}); }

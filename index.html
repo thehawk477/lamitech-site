@@ -1153,7 +1153,7 @@ ol.steps li:not(:last-child)::after{content:"";position:absolute;top:20px;left:5
       <div class="faq">
         <details><summary>How much is stick drift cleaning?</summary><p>$30+ per controller. Right now I clean the stick only. Putting in a new stick is paused while I upgrade my tools. Edge and Elite cost more. I text you the price before any work. See the <a href="#prices">prices</a>.</p></details>
         <details><summary>How do I get started?</summary><p>Text or call <a href="tel:+18572441258">(857) 244-1258</a> with the model, the problem and a photo. I send your exact price first, then we set a time.</p></details>
-        <details><summary>What do you fix?</summary><p>Right now: deep cleans for any PlayStation or Xbox (PS1 to PS5, original Xbox to Series X|S) and the Nintendo Switch, with fresh thermal paste (new liquid metal on PS5), plus stick cleanings and bumpers for their controllers, PS5 controller batteries, and free AA swaps for Xbox controllers. Anything that needs soldering (HDMI ports, consoles that won't turn on, charging ports, new sticks, buttons and triggers) is paused while I upgrade my tools. Pick that problem in the <a href="#fix">quote form</a> and I'll show you shops near you that do it. Not yet: phones, laptops or water damage.</p></details>
+        <details id="whatfix"><summary>What do you fix?</summary><p>Right now: deep cleans for any PlayStation or Xbox (PS1 to PS5, original Xbox to Series X|S) and the Nintendo Switch, with fresh thermal paste (new liquid metal on PS5), plus stick cleanings and bumpers for their controllers, PS5 controller batteries, and free AA swaps for Xbox controllers. Anything that needs soldering (HDMI ports, consoles that won't turn on, charging ports, new sticks, buttons and triggers) is paused while I upgrade my tools. Pick that problem in the <a href="#fix">quote form</a> and I'll show you shops near you that do it. Not yet: phones, laptops or water damage.</p></details>
         <details><summary>How long does a repair take?</summary><p>Controllers are often done the same day. Consoles usually take 1 to 2 days, and I confirm your time when I quote.</p></details>
         <details><summary>What if you can't fix it?</summary><p>You pay nothing. I put it back together the way it came and return it.</p></details>
         <details><summary>Do you pick up or meet me?</summary><p>We meet at a public spot we agree on by text. I don't do pickups, and I don't take devices at my home.</p></details>
@@ -1541,6 +1541,7 @@ document.addEventListener('click',function(e){
   var PAUSE_TXT={
     hdmi:['HDMI port repair isn\'t offered right now.','Fixing an HDMI port takes soldering, and I\'m not doing soldering jobs while I upgrade my tools. These shops do it, closest to Peabody first:','PS5 Xbox HDMI port repair'],
     power:['Power and disc drive repairs are paused right now.','I\'m not doing board repairs while I upgrade my tools. These shops repair consoles, closest to Peabody first:','game console repair'],
+    solder:['Soldering jobs are paused right now.','That includes new sticks, ports and board repair. These shops do it, closest to Peabody first:','game console repair'],
     button:['Button and trigger repairs are paused right now.','These can need soldering, and I\'m not doing soldering jobs while I upgrade my tools. These shops repair controllers, closest to Peabody first:','game controller repair'],
     bumper:['Bumper and trigger repairs are paused right now.','Right now I only do cleanings while I upgrade my tools. These shops repair controllers, closest to Peabody first:','game controller repair'],
     pad:['Charging and connection repairs are paused right now.','These can need soldering, and I\'m not doing soldering jobs while I upgrade my tools. These shops repair controllers, closest to Peabody first:','game controller repair'],
@@ -1614,8 +1615,15 @@ document.addEventListener('click',function(e){
     forEl.textContent=devName()+(pick?', '+(pick.value==='Other'?'something else':(pick.dataset.label||pick.value).toLowerCase()):'');
     liveEst();
   }
+  /* A slow double-tap must not answer the screen that just appeared under the finger */
+  var stepAt=0, prevP=null, curP=null;
+  dlg.addEventListener('pointerdown',function(e){ prevP=curP; curP=[e.clientX,e.clientY]; },true);
+  dlg.addEventListener('click',function(e){
+    if(!e.isTrusted||!e.detail||!prevP||Date.now()-stepAt>400||e.target===dlg||e.target.closest('[data-close]')) return;
+    if(Math.hypot(curP[0]-prevP[0],curP[1]-prevP[1])<30){ e.preventDefault(); e.stopImmediatePropagation(); }
+  },true);
   function showStep(i){
-    si=i; var name=STEPS[i], n=STEPS.length;
+    stepAt=Date.now(); si=i; var name=STEPS[i], n=STEPS.length;
     form.querySelectorAll('.qstep').forEach(function(el){ el.hidden=el.dataset.step!==name; });
     qStepTxt.textContent='Step '+(i+1)+' of '+n;
     qBar.innerHTML=''; for(var k=0;k<n;k++){ var sp=document.createElement('span'); if(k<=i) sp.className='on'; qBar.appendChild(sp); }
@@ -1676,12 +1684,13 @@ document.addEventListener('click',function(e){
     return out;
   }
   function showMsg(msg){
+    stepAt=Date.now();
     msgText.value=msg;
     sms.href='sms:'+PHONE+'?&body='+encodeURIComponent(msg);
     mail.href='mailto:'+EMAIL+'?subject='+encodeURIComponent(current.other?'Repair quote':'Repair quote: '+current.name)+'&body='+encodeURIComponent(msg);
     form.hidden=true; diagList.hidden=true; diagRes.hidden=true; result.hidden=false; msgText.focus(); try{msgText.setSelectionRange(0,0);}catch(e){} msgText.scrollTop=0;
   }
-  function showDiagList(){
+  function showDiagList(){ stepAt=Date.now();
     var list=DIAG[DIAG_OF[currentKey]]||[]; symptomsEl.innerHTML='';
     list.forEach(function(d,i){
       var li=document.createElement('li'), b=document.createElement('button'); b.type='button'; b.textContent=d.q;
@@ -1700,7 +1709,7 @@ document.addEventListener('click',function(e){
     src.appendChild(document.createTextNode('Source: '));
     var a=document.createElement('a'); a.href=d.src[1]; a.target='_blank'; a.rel='noopener'; a.textContent=d.src[0]+' (opens in a new tab)'; src.appendChild(a);
     document.getElementById('diagText').textContent=PAUSED[d.i]?'See shops that can fix it':'Still not fixed? Text me';
-    document.getElementById('diagWarn').hidden=currentKey!=='ps5'&&currentKey!=='xbox';
+    stepAt=Date.now(); document.getElementById('diagWarn').hidden=currentKey!=='ps5'&&currentKey!=='xbox';
     diagList.hidden=true; diagRes.hidden=false; document.getElementById('diagTitle').focus();
     track('diag_result',{device:current.name,symptom:d.q});
   }
@@ -1756,10 +1765,10 @@ document.addEventListener('click',function(e){
     {label:'Console cleaning',note:'Consoles',go:'#consoles',k:['console','consoles','console repair','game console','gaming','clean','cleaning','dust','dusty','overheat','overheating','hot','loud','noise','noisy','fan','thermal paste','repaste','liquid metal','wont turn on','shuts off']},
     {label:'Won\'t turn on or disc drive',note:'Paused right now',paused:'power',k:['wont turn on','dead console','no power','disc drive','disc','wont read disc']},
     {label:'Nintendo Switch cleaning',note:'From $60',dev:'other',k:['nintendo','switch','nintendo switch','switch cleaning','switch lite','switch oled']},
-    {label:'Something else',note:'Other devices',dev:'other',k:['other device','joycon','joy con','oculus','quest','meta quest','steam deck','vr headset']},
+    {label:'Something else',note:'Other devices',dev:'other',k:['other device','wii','wii u','gamecube','psp','ps vita','vita','nintendo ds','3ds','gameboy','game boy','n64','nintendo 64','sega','dreamcast','joycon','joy con','oculus','quest','meta quest','steam deck','vr headset']},
     {label:'Phone repair',note:'Coming soon',go:'#phones',k:['phone repair','phone','phones','iphone','i phone','android','samsung','galaxy','pixel','google pixel','cell','cellphone','cell phone','mobile','smartphone','screen repair','cracked screen','broken screen','tablet','ipad','motorola','oneplus']},
     {label:'HDMI port or no picture',note:'Not offered right now',paused:'hdmi',k:['hdmi','hdmi port','no picture','no signal','black screen','no video','broken hdmi']},
-    {label:'Soldering and board repair',note:'Not offered right now',paused:'hdmi',k:['solder','soldering','saudring','micro soldering','microsoldering','board repair','motherboard','port replacement']},
+    {label:'Soldering and board repair',note:'Paused right now',paused:'solder',k:['stick replacement','new stick','replace stick','solder','soldering','saudring','micro soldering','microsoldering','board repair','motherboard','port replacement']},
     {label:'Controller drift tester',note:'Free test in your browser',go:'/drift-test',k:['drift test','drift tester','test drift','test my controller','controller test','gamepad test','joystick test','stick test','check drift']},
     {label:'Battery replacement',note:'$40+ for PS5, free AA swap for Xbox',go:'#prices',k:['battery','batteries','aa batteries','battery replacement','new battery','dies fast','battery dies']},
     {label:'Stick drift cleaning',note:'From $30, cleaning only for now',go:'#prices',k:['stick drift','drift','drifting','joystick','thumbstick','analog stick']},
@@ -1769,6 +1778,7 @@ document.addEventListener('click',function(e){
     {label:'Reviews',note:'What customers say',go:'#reviews',k:['review','reviews','rating','ratings','stars','testimonials','google reviews','yelp']},
     {label:'Devices for sale',note:'Tested, 30-day guarantee',go:'/shop#for-sale',k:['for sale','buy a ps5','buy ps5','buy xbox','used ps5','used xbox','refurbished','shop','store','buy a controller']},
     {label:'Rules for buying and selling',note:'ID, age, guarantee',go:'/shop#sell',k:['rules','policy','id','photo id','age','18','minor','stolen','serial','guardian']},
+    {label:'Laptop repair',note:'Not offered',go:'#whatfix',k:['laptop repair','laptop screen','fix laptop','repair laptop','macbook','laptop broken','broken laptop']},
     {label:'Sell me your device',note:'Cash or Zelle',go:'/shop#sell',k:['sell','selling','buy','buying','cash','trade','trade in','broken console','sell controller','sell ps5','sell xbox','for parts','laptop','sell laptop','sell phone','sell iphone']},
     {label:'Where we meet',note:'Public meetups only',go:'#area',k:['area','service area','where','location','near me','address','peabody','salem','lynn','danvers','beverly','marblehead','saugus','north shore','meet','meetup','meet up','pickup','pick up']},
     {label:'Questions and guarantee',note:'FAQ',go:'#faq',k:['faq','question','questions','guarantee','warranty','how long','time','payment','pay','zelle','venmo','refund']},
@@ -1798,7 +1808,7 @@ document.addEventListener('click',function(e){
   var padPaused=IDX.filter(function(e){return e.paused==='pad';})[0];
   function results(q){ var n=norm(q); if(/ (controll?ers?|dualsense|gamepad) /.test(n)&&/ (charg\w*|connect\w*|pair\w*|turn on) /.test(n)) return [padPaused].concat(rank(q).filter(function(e){return e!==padPaused;})).slice(0,5); var r=rank(q);
     /* "xbox" with no model named: ask which one instead of guessing */
-    if(r[0]&&/^Xbox/.test(r[0].model||'')&&!/ (one|360|series|x|s|xsx|xss) /.test(n)){ r=[anyXbox].concat(r.filter(function(e){return e!==anyXbox;})); }
+    if(r[0]&&/xbox/i.test(r[0].model||'')&&!/ (one|360|series|x|s|xsx|xss|original|og|first|old) /.test(n)){ r=[anyXbox].concat(r.filter(function(e){return e!==anyXbox;})); }
     return r.slice(0,5); }
   function rank(q){ if(/^\s*repairs?\s*$/i.test(q)) q='prices'; if(/^\s*screen\s*$/i.test(q)) q='phone'; if(/^ xbox( wont work| not working| repair)? $/.test(norm(q))) q='xbox cleaning'; return IDX.map(function(e){return {e:e,s:score(q,e)};}).filter(function(r){return r.s>0;}).sort(function(a,b){return b.s-a.s;}).map(function(r){return r.e;}); }
   var input=document.getElementById('q'), list=document.getElementById('sugg'), msg=document.getElementById('searchMsg'), sform=document.getElementById('siteSearch');
@@ -1810,9 +1820,9 @@ document.addEventListener('click',function(e){
     if(e.water){ water.showModal(); document.getElementById('waterBack').textContent='OK'; document.getElementById('waterBack').focus(); return; }
     if(e.dev){ var card=document.querySelector('.dev-card[data-device="'+e.dev+'"]'); if(card){ card.scrollIntoView({block:'center'}); openDevice(e.dev,card,e.model); } return; }
     if(e.go.charAt(0)==='/'){ location.href=e.go; return; }
-    var t=document.querySelector(e.go); if(!t) return;
+    var t=document.querySelector(e.go); if(!t) return; if(t.tagName==='DETAILS') t.open=true;
     t.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
-    var h=t.querySelector('h2,h3')||t; if(!h.hasAttribute('tabindex')) h.setAttribute('tabindex','-1'); setTimeout(function(){ h.focus({preventScroll:true}); },350);
+    var h=t.querySelector('h2,h3,summary')||t; if(h.tagName!=='SUMMARY'&&!h.hasAttribute('tabindex')) h.setAttribute('tabindex','-1'); setTimeout(function(){ h.focus({preventScroll:true}); },350);
     msg.textContent='Showing: '+e.label+'.';
   }
   function render(){
@@ -1862,6 +1872,13 @@ document.addEventListener('click',function(e){
 (function(){
   var hdr=document.querySelector('header'), btn=document.getElementById('menuBtn'), panel=document.getElementById('menuPanel');
   if(!hdr||!btn||!panel) return;
+  /* A link to a section: late fonts or pictures can move it, so line it up once more unless the visitor already moved */
+  (function(){
+    var t=location.hash.length>1&&document.getElementById(location.hash.slice(1)), moved=false; if(!t) return;
+    ['wheel','touchstart','pointerdown','keydown'].forEach(function(n){ window.addEventListener(n,function(){ moved=true; },{once:true,passive:true}); });
+    function again(){ if(!moved) t.scrollIntoView({behavior:'instant',block:'start'}); }
+    window.addEventListener('load',function(){ (document.fonts?document.fonts.ready:Promise.resolve()).then(function(){ setTimeout(again,150); setTimeout(again,900); }); });
+  })();
   function setOpen(o,focusBack){
     btn.setAttribute('aria-expanded',o?'true':'false'); panel.hidden=!o; hdr.classList.toggle('open',o);
     if(o){ var f=panel.querySelector('a'); if(f) f.focus({preventScroll:true}); } else if(focusBack){ btn.focus({preventScroll:true}); }

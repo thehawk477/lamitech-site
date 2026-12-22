@@ -302,7 +302,7 @@ html.locked{overflow:hidden}
 
   <h3 id="terms-quotes-and-prices">1. Quotes and prices</h3>
   <ul>
-    <li>Prices on this site are starting prices and include parts. A "+" after a price means it can be higher depending on the device and the problem.</li>
+    <li>Prices on this site are starting prices and include parts, unless the price list says otherwise. A "+" after a price means it can be higher depending on the device and the problem.</li>
     <li>You always get your exact price before any work starts.</li>
     <li>Every quote is based on what you describe. If I open your device and find a different or bigger problem, I'll tell you the new price first. Nothing extra happens without your OK.</li>
     <li>Stick drift is priced per controller. Right now I clean the stick only. Putting in a new stick is paused. The price depends on the model. Edge and Elite controllers cost more. I text you the price before any work, and nothing extra happens without your OK.</li>
@@ -649,6 +649,13 @@ html.locked{overflow:hidden}
 (function(){
   var hdr=document.querySelector('header'), btn=document.getElementById('menuBtn'), panel=document.getElementById('menuPanel');
   if(!hdr||!btn||!panel) return;
+  /* A link to a section: late fonts or pictures can move it, so line it up once more unless the visitor already moved */
+  (function(){
+    var t=location.hash.length>1&&document.getElementById(location.hash.slice(1)), moved=false; if(!t) return;
+    ['wheel','touchstart','pointerdown','keydown'].forEach(function(n){ window.addEventListener(n,function(){ moved=true; },{once:true,passive:true}); });
+    function again(){ if(!moved) t.scrollIntoView({behavior:'instant',block:'start'}); }
+    window.addEventListener('load',function(){ (document.fonts?document.fonts.ready:Promise.resolve()).then(function(){ setTimeout(again,150); setTimeout(again,900); }); });
+  })();
   function setOpen(o,focusBack){
     btn.setAttribute('aria-expanded',o?'true':'false'); panel.hidden=!o; hdr.classList.toggle('open',o);
     if(o){ var f=panel.querySelector('a'); if(f) f.focus({preventScroll:true}); } else if(focusBack){ btn.focus({preventScroll:true}); }
