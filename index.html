@@ -162,8 +162,6 @@ header .wrap{gap:12px}
 
 
 /* site search */
-.search-band{border-bottom:1px solid var(--line);background:rgba(11,20,34,.6)}
-.search-band .wrap{padding-block:12px}
 .search{position:relative;max-width:640px}
 .search label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .search-row{display:flex;gap:8px}
@@ -180,25 +178,8 @@ header .wrap{gap:12px}
 .groups{display:grid;gap:36px}
 .group h3{font:700 22px var(--display);margin:0 0 4px}
 .group > p{margin:0 0 16px;color:var(--muted)}
-.dev-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
-.dev-card{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:6px;background:rgba(20,35,59,.8);border:1px solid var(--line);border-radius:14px;padding:16px;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;min-height:24px}
-.dev-card:hover{border-color:rgba(34,211,238,.6)}
-.dev-card:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-.dev-pic{height:96px;display:grid;place-items:center;border-radius:10px;background:radial-gradient(circle at 50% 60%,rgba(34,211,238,.16),transparent 70%)}
-.dev-pic svg{height:78px;width:auto;max-width:100%}
-.dev-pic.photo{background:radial-gradient(circle at 50% 62%,rgba(148,180,214,.20),rgba(148,180,214,.04) 72%)}
-.dev-pic.photo img{height:88px;width:auto;max-width:100%;object-fit:contain}
 @media (forced-colors:active){.dev-pic.photo{border:1px solid CanvasText}}
-.dev-card b{font:700 16px var(--body);color:var(--fg)}
-.dev-main{grid-template-columns:repeat(2,minmax(0,1fr));max-width:620px}
-.dev-main .dev-pic{height:130px}.dev-main .dev-pic.photo img{height:120px}
 .sub-label{margin:22px 0 10px;font-weight:600;color:var(--muted);font-size:15px}
-.dev-small{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
-.dev-small .dev-card{flex-direction:row;align-items:center;gap:12px;padding:10px 12px}
-.dev-small .dev-pic{height:56px;width:64px;flex:none}.dev-small .dev-pic.photo img{height:50px}
-.dev-small .dev-pic svg{height:30px;width:30px;fill:none;stroke:var(--accent);stroke-width:1.7;stroke-linejoin:round}
-.dev-txt{display:flex;flex-direction:column;gap:2px;min-width:0}
-.dev-other{border-style:dashed}
 @media (min-width:861px){
   .dev-layout{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
   .dev-layout>.dev-grid{display:contents}
@@ -221,7 +202,6 @@ header .wrap{gap:12px}
 .mdl input{width:18px;height:18px;accent-color:var(--accent);margin:0}
 .mdl:has(input:checked){border-color:var(--accent)}
 @media (max-width:760px){.dev-small{grid-template-columns:1fr}}
-.dev-card span{color:var(--muted);font-size:14px}
 .phones{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:16px;padding:22px;background:rgba(20,35,59,.6)}
 .phones .bgphones{position:absolute;inset:0;display:flex;justify-content:space-around;align-items:center;opacity:.13;pointer-events:none}
 .phones .bgphones svg{height:85%;width:auto}
@@ -338,21 +318,11 @@ input.invalid,textarea.invalid{border-color:#f87171!important;box-shadow:0 0 0 2
 .skip{position:absolute;left:12px;top:-60px;z-index:50;background:var(--accent);color:var(--accent-ink);font:700 15px var(--body);padding:10px 14px;border-radius:8px;text-decoration:none}
 .skip:focus{top:calc(12px + env(safe-area-inset-top,0px))}
 /* hero */
-.hero{position:relative;overflow:hidden;isolation:isolate}
-.hero::after{content:"";position:absolute;inset:auto 0 0;height:120px;background:linear-gradient(transparent,var(--bg));z-index:-1;pointer-events:none}
-.hero .wrap{position:relative}
-.hero .wrap{display:grid;grid-template-columns:1.25fr 1fr;gap:48px;align-items:center;padding-block:64px 56px}
-.hero h1{font-size:clamp(52px,10vw,104px);line-height:.98;font-weight:800;letter-spacing:-.045em;margin-bottom:16px}
-.hero h1 span{color:var(--accent)}
-.hero p.sub{font-size:clamp(19px,2.2vw,24px);color:var(--muted);max-width:34ch;margin:0 auto 30px;line-height:1.35;font-weight:500}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
 .btn{display:inline-flex;align-items:center;gap:8px;font:700 16px var(--body);padding:13px 20px;border-radius:10px;text-decoration:none;border:1.5px solid var(--accent)}
 .btn.primary{background:var(--accent);color:var(--accent-ink)}
 .btn.ghost{color:var(--fg);border-color:var(--line);background:var(--panel)}
 .btn.ghost:hover{border-color:var(--accent)}
-.hero-card{background:linear-gradient(160deg,rgba(20,35,59,.82),rgba(15,27,46,.82));backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:18px;padding:28px;display:grid;gap:18px;box-shadow:0 0 0 1px rgba(34,211,238,.05),0 30px 80px -30px rgba(34,211,238,.25)}
-.hero-card svg{width:100%;max-width:240px;margin:0 auto;display:block;transition:transform .35s cubic-bezier(.2,.8,.2,1),filter .35s;will-change:transform}
-.hero-card svg.near{filter:drop-shadow(0 0 22px rgba(34,211,238,.45))}
 .facts{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .facts li{display:flex;gap:10px;align-items:baseline;font-size:15px}
 .facts li::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--accent);flex:none;transform:translateY(-1px)}
@@ -379,10 +349,6 @@ input.invalid,textarea.invalid{border-color:#f87171!important;box-shadow:0 0 0 2
 .band > .wrap > .eyebrow,.band > .wrap > h2,.band > .wrap > .lede{text-align:center;margin-inline:auto}
 .band{padding-block:96px}
 /* centered Apple-style hero */
-.hero .wrap.center{display:block;text-align:center;padding-block:72px 84px}
-.hero-logo{width:112px;height:112px;margin:0 auto 18px;display:block;transition:transform .35s cubic-bezier(.2,.8,.2,1),filter .35s}
-.hero-logo.near{filter:drop-shadow(0 0 22px rgba(34,211,238,.5))}
-.hero .btns{justify-content:center}
 .link-cta{font:600 19px var(--body);color:var(--accent);text-decoration:none;display:inline-flex;align-items:center;gap:4px;padding:12px 6px;min-height:24px}
 .link-cta:hover{text-decoration:underline}
 /* big category tiles */
@@ -392,32 +358,9 @@ input.invalid,textarea.invalid{border-color:#f87171!important;box-shadow:0 0 0 2
 .cat:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
 .cat h3{font:700 clamp(28px,3vw,36px)/1.05 var(--display);letter-spacing:-.03em;margin:0}
 .cat p{margin:6px 0 0;color:var(--muted);font-size:17px;font-weight:500}
-.hero-proof{margin:-14px 0 26px;font-size:15px;font-weight:600}
-.hero-proof a{color:var(--fg);text-decoration:none;display:inline-block;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:rgba(11,20,34,.55)}
-.hero-proof a:hover{border-color:var(--accent)}
-.hero-proof .chip{display:inline-block;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:rgba(11,20,34,.55);margin:6px 0 0 4px}
-.hero-proof .hs{color:var(--star)}
-.hero-sell{margin:22px 0 0;font-size:16px}
-.hero-sell a{color:var(--fg);text-decoration:underline;text-decoration-color:rgba(34,211,238,.6);text-underline-offset:4px;display:inline-block;padding:6px 0}
-.hero-sell a:hover{color:var(--accent)}
 /* Split hero (zip layout) */
-.hero-bg{background:linear-gradient(90deg,#0b1422 0%,#0b1422 22%,rgba(11,20,34,.8) 40%,rgba(11,20,34,.32) 70%,rgba(11,20,34,.12) 100%),url(/img/hero-bench.webp?v=2) right center/auto 100% no-repeat #0b1422;border-bottom:1px solid var(--line)}
-.hero-bg .wrap{grid-template-columns:minmax(0,1fr);min-height:min(78vh,640px)}
-.hero-bg .h2-copy{max-width:620px}
-.hero-bg .h2-kicker{color:#e7eef6;text-shadow:0 1px 8px rgba(0,0,0,.6);background:rgba(11,20,34,.72);padding:2px 8px;border-radius:6px;display:inline-block}
 @media (min-width:1600px){.hero-bg{background:linear-gradient(90deg,#0b1422 0%,rgba(11,20,34,.92) 25%,rgba(11,20,34,.55) 45%,rgba(11,20,34,.12) 70%,rgba(11,20,34,.05) 100%),url(/img/hero-bench-wide.webp) right center/cover no-repeat #0b1422}}
 @media (max-width:900px){.hero-bg{background:linear-gradient(180deg,rgba(11,20,34,.35) 0%,rgba(11,20,34,.55) 45%,rgba(11,20,34,.92) 100%),url(/img/hero-bench.webp?v=2) 40% center/cover no-repeat}.hero-bg .wrap{min-height:440px;align-content:end}.hero-bg h1{text-shadow:0 2px 18px rgba(0,0,0,.55)}}
-.hero2 .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:48px;align-items:center;padding-block:56px 48px;text-align:left}
-.hero2 h1{font-size:clamp(52px,8vw,96px)}
-.hero2 p.sub{margin:0 0 26px;max-width:46ch;font-size:clamp(17px,1.6vw,19px);line-height:1.6;font-weight:400}
-.hero2 .btns{justify-content:flex-start}
-.hero2 .btn{min-height:48px}
-.h2-kicker{color:var(--muted);font-size:15px;font-weight:500;margin:0 0 14px}
-.hero2 .hero-proof{margin:22px 0 0;display:flex;flex-wrap:wrap;gap:10px}
-.hero2 .hero-proof a{font-weight:600}
-.h2-photo{margin:0;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--panel)}
-.h2-photo img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
-.h2-photo figcaption{padding:12px 16px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
 .strip.tiles{border:0;background:none}
 .strip.tiles .wrap{gap:0;padding-block:0 8px}
 .strip.tiles .wrap > div{background:var(--panel);border:1px solid var(--line);padding:18px 20px;font-size:15px;color:var(--muted);margin:0 0 0 -1px}
@@ -483,34 +426,7 @@ input.invalid,textarea.invalid{border-color:#f87171!important;box-shadow:0 0 0 2
 .repair .price small{font:500 14px var(--body);color:var(--muted);margin-left:6px}
 
 /* price table */
-.price-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
-table.prices{width:100%;border-collapse:collapse;min-width:0;font-variant-numeric:tabular-nums}
-.prices th,.prices td{text-align:left;padding:16px 20px;border-bottom:1px solid var(--line);vertical-align:middle}
-.prices tbody tr:last-child td{border-bottom:0}
-.prices th{font:600 14px var(--body);color:var(--muted)}
-.prices td.svc b{display:block;font-weight:700}
-.prices td.svc span{color:var(--muted);font-size:14px}
-.prices td.svc .vs{display:block;margin-top:4px;color:#86efac;font-weight:600}
-.prices th:last-child,.prices td.mine,.prices td.soon{text-align:right;width:1%}
-.prices .shop{color:var(--muted);text-decoration:line-through;text-decoration-color:rgba(159,177,198,.6);white-space:nowrap}
-.prices .mine{font:800 24px/1 var(--display);color:var(--accent);white-space:nowrap}
-.prices .soon{color:var(--muted);font-size:14px;white-space:nowrap}
-.prices .save{color:#86efac;font-weight:600;white-space:nowrap}
 @media (max-width:640px){
- .price-wrap{overflow:visible;border:0;background:none}
- table.prices{min-width:0;display:block}
- .prices thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
- .prices tbody{display:grid;gap:12px;width:100%;min-width:0}
- .prices tr{min-width:0}
- .prices caption{display:block}
- .prices tr{display:grid;grid-template-columns:minmax(0,1fr);gap:8px 10px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
- .prices td{display:block;padding:0;border:0!important;white-space:normal!important;min-width:0;overflow-wrap:anywhere}
- .prices td.svc{grid-column:1/-1;padding-bottom:6px;border-bottom:1px solid var(--line)!important;margin-bottom:2px}
- .prices td[data-l]::before{content:attr(data-l);display:inline-block;width:100%;font:600 12px var(--body);color:var(--muted);text-decoration:none;margin-bottom:4px}
- .prices .shop{display:block}
- .prices .shop::before{text-decoration:none}
- .prices .mine{font-size:22px}
- .prices td.mine,.prices td.soon{text-align:left;width:auto}
 }
 .deal{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin-top:20px;padding:18px 20px;border:1px dashed var(--accent);border-radius:12px}
 .deal b{font:800 20px var(--display)}
@@ -557,8 +473,6 @@ table.prices{width:100%;border-collapse:collapse;min-width:0;font-variant-numeri
 .bs-cols span{color:var(--muted);font-size:15px}
 .bs-btns{display:flex;flex-wrap:wrap;gap:10px}
 .bs-btns .btn,.how-btns .btn{cursor:pointer}
-.how-more{margin-top:22px;padding:18px 20px;background:var(--panel);border:1px solid var(--line);border-radius:16px}
-.how-more p{margin:0 0 12px}
 .how-btns{display:flex;flex-wrap:wrap;gap:10px}
 @media (max-width:480px){.how-btns .btn{flex:1 1 100%;justify-content:center}}
 .bs-note{margin:14px 0 0;color:var(--muted);font-size:15px}
@@ -603,9 +517,6 @@ ol.steps h3{font-size:19px;font-weight:600;margin-bottom:4px}
 ol.steps p{margin:0;color:var(--muted);font-size:15px}
 
 /* area */
-.sell-note{margin:14px 0 0;padding:14px 18px;border:1px solid var(--line);border-radius:12px;background:var(--panel);font:500 15px var(--body);color:var(--fg)}
-.sell-note a{font-weight:700;white-space:nowrap}
-.sell-note a::after{content:" \203A"}
 .area-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:40px;align-items:start}
 
 /* about */
@@ -794,6 +705,111 @@ html.locked{overflow:hidden}
 .menu-panel .mfoot a{display:inline-block;padding:6px 8px;margin-left:2px;color:var(--accent);font:700 16px var(--body)}
 @media (min-width:861px){.menu-panel .mgrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;padding-top:22px}.menu-panel .mfoot{padding-left:max(28px,env(safe-area-inset-left,0px));padding-right:max(28px,env(safe-area-inset-right,0px))}}
 @media (max-width:340px){.menu-panel .mgrid{grid-template-columns:1fr}}
+/* ---------- 2026-12 layout ---------- */
+.dev-card{all:unset;box-sizing:border-box;cursor:pointer}
+.dev-card:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+@media (min-width:1000px){.hnav{display:flex}}
+.hero{position:relative;overflow:visible;isolation:isolate;background:#0b1422}
+.hero::before{content:"";position:absolute;z-index:-1;top:0;right:max(0px,calc(50% - 860px));width:min(860px,64vw);height:560px;background:linear-gradient(90deg,#0b1422 0,rgba(11,20,34,.35) 30%,rgba(11,20,34,0) 60%,rgba(11,20,34,.5) 100%),linear-gradient(180deg,rgba(11,20,34,0) 45%,#0b1422 100%),url(/img/hero-bench.webp?v=2) 4% top/auto 560px no-repeat}
+.hero::after{content:none}
+.hero .wrap{display:block;text-align:left;padding-block:44px 40px}
+.hero-rate{margin:0 0 14px}
+.hero-rate a{color:var(--fg);font:600 15px var(--body);text-decoration:none;display:inline-block;padding:4px 0}
+.hero-rate a:hover{text-decoration:underline}
+.hs{color:var(--star);letter-spacing:.06em;margin-right:4px}
+.hero h1{font-size:clamp(48px,7.4vw,80px);line-height:1;font-weight:800;letter-spacing:-.04em;margin:0 0 14px}
+.hero h1 span{color:var(--accent)}
+.hero-sub{margin:0 0 32px;max-width:36ch;font-size:clamp(18px,1.9vw,22px);line-height:1.4;font-weight:500}
+.picker{background:rgba(15,27,46,.94);border:1px solid var(--line);border-radius:20px;padding:24px}
+.picker h2{font-size:24px;font-weight:700;letter-spacing:-.02em;margin:0 0 16px}
+.tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.strip.tiles{display:block}
+.picker .dev-card{display:flex;flex-direction:column;gap:3px;padding:14px;border-radius:14px;background:#1b2f4d;border:1px solid transparent;transition:background-color .15s ease,border-color .15s ease}
+.picker .dev-card:hover{background:#223a5e;border-color:var(--accent)}
+.picker .dev-pic{height:112px;display:grid;place-items:center;margin-bottom:8px}
+.picker .dev-pic img{height:104px;width:auto;max-width:100%;object-fit:contain}
+.picker .dev-pic svg{height:52px;width:52px;fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linejoin:round}
+.picker .dev-card b{font:700 17px/1.25 var(--body);color:var(--fg)}
+.picker .dev-card>span:last-child{font-size:14px;line-height:1.35;color:#b4c4d6}
+.picker .pause-note{border:0;background:none;padding:0;margin:16px 0 0;font-size:15px;color:#c3d0de}
+.hero-find{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.hero-find .search{max-width:none}
+.hero-find .search button{background:var(--panel);color:var(--fg);border:1px solid var(--line)}
+.hero-find .search button:hover{border-color:var(--accent)}
+.band h2{font-size:clamp(32px,4.2vw,48px)}
+.band>.wrap>h2,.band>.wrap>.lede{text-align:left;margin-inline:0}
+.band>.wrap>.lede{margin-bottom:28px;max-width:60ch}
+.svc-main{display:grid;grid-template-columns:1.15fr 1fr;border-radius:20px;overflow:hidden;background:var(--panel);border:1px solid var(--line)}
+.svc-main>img{width:100%;height:100%;min-height:340px;object-fit:cover;display:block}
+.svc-main>div{padding:32px}
+.svc-main h3{font-size:28px;letter-spacing:-.02em}
+.svc-main p{margin:0 0 14px;color:#c3d0de}
+.svc-card .svc-price,.svc-main .svc-price{font:800 34px/1.1 var(--display);letter-spacing:-.03em;color:var(--accent);margin:6px 0 10px}
+.svc-main .svc-price{font-size:64px}
+.svc-main .vs{color:#86efac;font-weight:600}
+.ticks{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:8px}
+.ticks li{padding-left:28px;position:relative}
+.ticks li::before{content:"";position:absolute;left:4px;top:.35em;width:7px;height:12px;border:solid var(--accent);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.svc-list{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.svc-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.svc-card img{width:100%;height:170px;object-fit:cover;display:block}
+.svc-card img.cut{object-fit:contain;background:#1b2f4d;padding:14px;box-sizing:border-box}
+.svc-card img[src*="dualsense-open"]{object-position:50% 12%}
+.svc-card div{padding:18px 20px 20px}
+.svc-card h3{font-size:20px;letter-spacing:-.01em}
+.svc-card p{margin:0 0 8px;font-size:16px;color:#c3d0de}
+.svc-card a{display:inline-block;padding-block:4px;font-weight:600}
+.soon-row{margin-top:22px;justify-content:space-between}
+.soon-row p{margin:0;flex:1 1 320px}
+ol.steps{grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+ol.steps li{position:relative}
+ol.steps li:not(:last-child)::after{content:"";position:absolute;top:20px;left:54px;right:-14px;height:1.5px;background:var(--line)}
+.meet{margin-top:36px;padding:28px;border-radius:20px;background:var(--panel);border:1px solid var(--line);display:grid;grid-template-columns:1.5fr 1fr;gap:24px;align-items:center}
+.meet h3{font-size:24px;letter-spacing:-.02em;margin-bottom:6px}
+.meet p{margin:0;color:#c3d0de;max-width:60ch}
+.meet .how-btns{justify-content:flex-end}
+.gal{grid-auto-flow:dense}
+.bs-hero{margin-top:20px;background:var(--panel)}
+.bs-hero>.bs-note{margin:14px 0 0}
+.band{padding-block:76px}
+.ct-grid{max-width:none}
+@media (min-width:760px){.ct-quick{grid-template-columns:repeat(4,auto);justify-content:space-between;gap:24px}}
+.social{justify-content:flex-start}
+@media (max-width:860px){.band{padding-block:52px}}
+@media (min-width:901px){.gal li:first-child{grid-column:span 2;grid-row:span 2}.gal li:first-child img{height:0;min-height:100px;flex:1}.gal img{height:230px}}
+@media (max-width:900px){.gal li:first-child{grid-column:1/-1}.gal li:last-child{grid-column:1/-1}.gal li:last-child img{height:200px}.gal li:first-child img{height:240px}}
+@media (min-width:901px){
+ #faq .wrap{display:grid;grid-template-columns:1fr 2fr;gap:40px;align-items:start}
+ #faq .faq{max-width:none;margin:0;width:100%}
+}
+@media (max-width:900px){
+ .hero::before{width:100%;right:0;height:440px;background:linear-gradient(180deg,rgba(11,20,34,.6) 0,rgba(11,20,34,.72) 220px,#0b1422 440px),url(/img/hero-bench.webp?v=2) 40% top/cover no-repeat}
+ .hero .wrap{padding-block:32px 28px}
+ .hero-sub{margin-bottom:22px}
+ .picker{padding:16px;border-radius:18px}
+ .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .strip.tiles .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .picker .dev-card{padding:12px}
+ .picker .dev-pic{height:80px}.picker .dev-pic img{height:76px}
+ .picker .dev-card[data-device=other]{grid-column:1/-1;display:grid;grid-template-columns:44px 1fr;column-gap:12px;align-items:center}
+ .picker .dev-card[data-device=other] .dev-pic{grid-row:span 2;height:44px;margin:0}
+ .picker .dev-card[data-device=other] .dev-pic svg{height:32px;width:32px}
+ .svc-main{grid-template-columns:1fr}.svc-main>img{min-height:0;height:220px}.svc-main>div{padding:22px}
+ .meet{grid-template-columns:1fr;padding:22px}.meet .how-btns{justify-content:flex-start}
+}
+@media (max-width:700px){
+ .svc-list{grid-template-columns:1fr;gap:12px}
+ .svc-card{display:grid;grid-template-columns:112px 1fr}
+ .svc-card img{height:100%}
+ .svc-card div{padding:14px 16px}
+ ol.steps{grid-template-columns:1fr;gap:18px}
+ ol.steps li{display:grid;grid-template-columns:40px 1fr;column-gap:14px}
+ ol.steps li::before{grid-row:span 2;margin:0}
+ ol.steps li:not(:last-child)::after{top:44px;bottom:-14px;left:20px;right:auto;width:1.5px;height:auto}
+}
+@media (min-width:1721px){.hero::before{-webkit-mask:linear-gradient(90deg,#000 70%,transparent);mask:linear-gradient(90deg,#000 70%,transparent)}}
+@media (prefers-reduced-motion:reduce){.picker .dev-card{transition:none}}
+@media (forced-colors:active){.picker .dev-card,.svc-card,.svc-main,.meet{border:1px solid ButtonText}}
 </style>
 </head>
 <body style="margin:0">
@@ -832,7 +848,7 @@ html.locked{overflow:hidden}
 <header>
   <div class="wrap">
     <a class="brand" href="#top" aria-label="Lami Tech Repair, back to top"><svg aria-hidden="true"><use href="#logo"/></svg><span>Lami Tech <b>Repair</b></span></a>
-    <nav class="hnav" aria-label="Main"><a href="#fix">Repairs</a><a href="/drift-test">Drift test</a><a href="#prices">Prices</a><a href="/shop">Buy &amp; sell</a><a href="#reviews">Reviews</a></nav>
+    <nav class="hnav" aria-label="Main"><a href="#prices">Prices</a><a href="#reviews">Reviews</a><a href="#how">How it works</a><a href="/shop">Buy &amp; sell</a><a href="/drift-test">Drift test</a></nav>
     <a class="nav-quote" href="#fix">Get a quote</a>
     <a class="nav-call" href="tel:+18572441258">(857)&nbsp;244&#8209;1258</a>
     <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menuPanel"><span class="bars" aria-hidden="true"><i></i></span><span class="lbl">Menu</span></button>
@@ -872,8 +888,23 @@ html.locked{overflow:hidden}
   </div>
 </header>
 
-<div class="search-band" role="search">
-  <div class="wrap">
+<main id="top">
+  <section class="hero" id="fix">
+    <div class="wrap">
+      <p class="hero-rate"><a href="#reviews"><span class="hs" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> 4.9 on Google &middot; 14 reviews</a></p>
+      <h1>Broken? <span>Fixed.</span></h1>
+      <p class="hero-sub">PlayStation, Xbox and controller repair in Peabody, MA. You get the price before I touch anything.</p>
+      <div class="picker" id="consoles">
+        <h2>What needs fixing?</h2>
+        <div class="tiles">
+          <button class="dev-card" type="button" data-device="ps5" aria-haspopup="dialog"><span class="dev-pic photo"><img src="/img/ps5.webp?v=2" alt="" width="180" height="180" decoding="async"></span><b>PlayStation</b><span>PS5, PS4, PS3 or PS2</span></button>
+          <button class="dev-card" type="button" data-device="xbox" aria-haspopup="dialog"><span class="dev-pic photo"><img src="/img/xbox-x.webp?v=2" alt="" width="180" height="180" decoding="async"></span><b>Xbox</b><span>Series X|S, One or 360</span></button>
+          <button class="dev-card" id="controllers" type="button" data-device="dualsense" aria-haspopup="dialog"><span class="dev-pic photo"><img src="/img/dualsense.webp?v=2" alt="" width="180" height="180" decoding="async"></span><b>PlayStation controller</b><span>DualSense, Edge or other</span></button>
+          <button class="dev-card" type="button" data-device="xbox-pad" aria-haspopup="dialog"><span class="dev-pic photo"><img src="/img/xbox-pad.webp?v=2" alt="" width="180" height="180" decoding="async"></span><b>Xbox controller</b><span>Series X|S, One, Elite or other</span></button>
+          <button class="dev-card" type="button" data-device="other" aria-haspopup="dialog"><span class="dev-pic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></span><b>Something else</b><span>Not listed? Ask me.</span></button>
+        </div>
+        <p class="pause-note"><b>No soldering jobs right now.</b> HDMI ports, power problems, charging ports and new sticks are paused. Pick yours anyway and I'll show you shops near you that do it.</p>
+        <div class="hero-find" role="search">
     <form class="search" id="siteSearch" autocomplete="off">
       <label for="q">Search repairs, devices and info</label>
       <div class="search-row">
@@ -883,22 +914,10 @@ html.locked{overflow:hidden}
       <ul class="sugg" id="sugg" hidden></ul>
       <p class="search-msg" id="searchMsg" aria-live="polite"></p>
     </form>
-  </div>
-</div>
-
-<main id="top">
-  <div class="hero hero2 hero-bg">
-    <div class="wrap">
-      <div class="h2-copy">
-        <p class="h2-kicker">Peabody, MA &middot; 7 AM to 10 PM daily</p>
-        <h1>Broken? <span>Fixed.</span></h1>
-        <div class="btns">
-          <a class="btn primary" href="#fix">Get a quote</a>
         </div>
-        <p class="hero-proof"><a href="#reviews"><span class="hs" aria-hidden="true">&#9733;</span> 4.9 on Google &middot; 14 reviews</a> <a href="#buying">I buy electronics in any condition <span aria-hidden="true">&rsaquo;</span></a></p>
       </div>
     </div>
-  </div>
+  </section>
 
   <div class="strip tiles">
     <div class="wrap">
@@ -909,68 +928,48 @@ html.locked{overflow:hidden}
     </div>
   </div>
 
-  <section class="band alt" id="fix">
-    <div class="wrap">
-      <p class="eyebrow">Get a quote</p>
-      <h2>What needs fixing?</h2>
-      <p class="lede">Tap your device. Pick the problem. Get a price.</p>
-      <p class="pause-note"><b>No soldering jobs right now:</b> I'm still doing console deep cleans, controller stick cleanings, bumpers and controller batteries. HDMI ports, consoles that won't turn on, charging ports and new sticks are paused while I upgrade my tools. Pick one anyway and I'll show you shops near you that can fix it.</p>
-      <div class="groups">
-        <div class="group" id="consoles">
-          <h3>Consoles + controllers</h3>
-          <div class="dev-layout">
-          <div class="dev-grid dev-main">
-          <button class="dev-card" type="button" data-device="ps5" aria-haspopup="dialog"><span class="dev-pic photo"><img src="/img/ps5.webp?v=2" alt="" width="180" height="180" loading="lazy" decoding="async"></span><b>PlayStation</b><span>PS5, PS4, PS3 or PS2</span></button>
-          <button class="dev-card" type="button" data-device="xbox" aria-haspopup="dialog"><span class="dev-pic photo"><img src="/img/xbox-x.webp?v=2" alt="" width="180" height="180" loading="lazy" decoding="async"></span><b>Xbox</b><span>Series X|S, One or 360</span></button>
-          </div>
-          <div class="dev-grid dev-small">
-          <button class="dev-card" id="controllers" type="button" data-device="dualsense" aria-haspopup="dialog"><span class="dev-pic photo"><img src="/img/dualsense.webp?v=2" alt="" width="180" height="180" loading="lazy" decoding="async"></span><span class="dev-txt"><b>PlayStation controller</b><span>DualSense, Edge or other</span></span></button>
-          <button class="dev-card" type="button" data-device="xbox-pad" aria-haspopup="dialog"><span class="dev-pic photo"><img src="/img/xbox-pad.webp?v=2" alt="" width="180" height="180" loading="lazy" decoding="async"></span><span class="dev-txt"><b>Xbox controller</b><span>Series X|S, One, Elite or other</span></span></button>
-          <button class="dev-card dev-other" type="button" data-device="other" aria-haspopup="dialog"><span class="dev-pic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></span><span class="dev-txt"><b>Something else</b><span>Not listed? Ask me.</span></span></button>
-          </div>
-          </div>
-        </div>
-        <div class="soon-row" id="phones">
-          <span class="soon-badge">Coming soon</span>
-          <ul class="soon-list"><li><b>Phone repair</b> <span>iPhone, Android</span></li><li><b id="soldering">Soldering</b> <span>HDMI, charging ports</span></li></ul>
-          <a class="btn ghost soon-btn" href="sms:+18572441258?&amp;body=Hi%2C%20let%20me%20know%20when%20phone%20repair%20or%20soldering%20is%20available.">Get notified</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-
   <section class="band" id="prices">
     <div class="wrap">
-      <p class="eyebrow">Prices</p>
       <h2>Great repairs. Way less.</h2>
-      <p class="lede">Your exact price comes before any work.</p>
-      <div class="price-wrap">
-        <table class="prices">
-          <caption class="vh">Repair prices: my starting price for each repair</caption>
-          <thead><tr><th scope="col">Repair</th><th scope="col">My price</th></tr></thead>
-          <tbody>
-            <tr><td class="svc"><b>Console deep clean</b><span>Any PlayStation or Xbox, old or new: PS2, PS3, PS4, PS5, Xbox 360, One and Series X|S. Fan, heatsink and vents, plus fresh thermal paste. PS5 gets new liquid metal.</span><span class="vs">Other shops often charge $119 to $200.</span></td><td class="mine" data-l="My price">$60+</td></tr>
-            <tr><td class="svc"><b>Bumper repair</b><span>Any PlayStation or Xbox controller.</span></td><td class="mine" data-l="My price">$25+</td></tr>
-            <tr><td class="svc"><b>Battery replacement</b><span>PS5 and Xbox controllers. Battery included. Edge and Elite are priced after I see them.</span></td><td class="mine" data-l="My price">$40+</td></tr>
-            <tr><td class="svc"><b>Stick drift cleaning</b><span>Any PlayStation or Xbox controller. Cleaning only for now. Putting in a new stick is paused. <a href="/drift-test">Test yours for drift</a>.</span></td><td class="mine" data-l="My price">$30+</td></tr>
-            <tr><td class="svc"><b>Phone repair</b><span>iPhone and Android: screens, batteries and charging ports.</span></td><td class="soon" data-l="My price">Coming soon</td></tr>
-            <tr><td class="svc"><b>Soldering and board repair</b><span>HDMI ports, charging ports. Not offered right now. <a href="#fix" data-pause="hdmi">See shops that do it</a>.</span></td><td class="soon" data-l="My price">Not offered</td></tr>
-          </tbody>
-        </table>
+      <p class="lede">Your exact price comes before any work. Pay cash or Zelle when it's done.</p>
+      <div class="svc-main">
+        <img src="/img/work-console-strip.webp" width="1200" height="900" loading="lazy" decoding="async" alt="A PlayStation console fully stripped down, with the fan, hard drive, heatsink and copper heat pipes separated for cleaning">
+        <div>
+          <h3>Console deep clean</h3>
+          <p class="svc-price">$60+</p>
+          <p class="vs">Other shops often charge $119 to $200.</p>
+          <p>Any PlayStation or Xbox, old or new: PS2, PS3, PS4, PS5, Xbox 360, One and Series X|S.</p>
+          <ul class="ticks"><li>Fan, heatsink and vents cleaned</li><li>Fresh thermal paste</li><li>New liquid metal on PS5</li></ul>
+          <a class="btn primary" href="#fix">Get a quote</a>
+        </div>
       </div>
-      <p class="sell-note">Selling a phone or laptop? I buy them working or broken. <a href="/shop#sell">Get an offer</a></p>
-      <p class="fine">"+" is the starting price. It only goes up if it needs more work, and I text you first. Drift is a cleaning only for now. Edge and Elite cost more, priced after I see them. Pay cash or Zelle when it's done.</p>
-      <p class="fine">Full details: <a href="/consoles">Consoles</a> &middot; <a href="/controllers">Controllers</a></p>
+      <ul class="svc-list">
+        <li class="svc-card">
+          <img src="/img/work-dualsense-board.webp" width="900" height="675" loading="lazy" decoding="async" alt="Close-up of a DualSense controller's inner frame showing both thumbsticks, the trigger motors and the button contacts">
+          <div><h3>Stick drift cleaning</h3><p class="svc-price">$30+</p><p>Any PlayStation or Xbox controller. Cleaning only for now.</p><a href="/drift-test">Test yours for drift</a></div>
+        </li>
+        <li class="svc-card">
+          <img src="/img/work-dualsense-open.webp" width="900" height="675" loading="lazy" decoding="async" alt="A PS5 DualSense controller taken apart, with the circuit board, sticks and front shell laid out on a mat">
+          <div><h3>Battery replacement</h3><p class="svc-price">$40+</p><p>PS5 and Xbox controllers. Battery included.</p><a href="/controllers">Controller details</a></div>
+        </li>
+        <li class="svc-card">
+          <img class="cut" src="/img/xbox-pad.webp?v=2" width="180" height="180" loading="lazy" decoding="async" alt="An Xbox controller">
+          <div><h3>Bumper repair</h3><p class="svc-price">$25+</p><p>Any PlayStation or Xbox controller.</p><a href="/controllers">Controller details</a></div>
+        </li>
+      </ul>
+      <p class="fine">"+" is the starting price. It only goes up if it needs more work, and I text you first. Edge and Elite controllers cost more, priced after I see them.</p>
       <details class="method"><summary>Where the "other shops" price comes from</summary>
         <p>Console cleaning prices that other repair shops in Massachusetts posted online, checked November 2026. Shops change prices often, so treat it as a rough guide. Prices for stick drift, bumpers and batteries vary too much between shops to compare fairly, so I don't claim a savings number for them.</p>
       </details>
+      <div class="soon-row" id="phones">
+        <p><b>Not yet:</b> phone repair, <span id="soldering">soldering</span> and HDMI ports. <a href="#fix" data-pause="hdmi">See shops that do HDMI ports</a></p>
+        <a class="btn ghost soon-btn" href="sms:+18572441258?&amp;body=Hi%2C%20let%20me%20know%20when%20phone%20repair%20or%20soldering%20is%20available.">Get notified</a>
+      </div>
     </div>
   </section>
 
   <section class="band alt" id="reviews">
     <div class="wrap">
-      <p class="eyebrow">Reviews</p>
       <h2>What customers say.</h2>
       <p class="lede">Real reviews from real repairs, copied word for word from Google.</p>
       <div class="rv-top">
@@ -978,7 +977,7 @@ html.locked{overflow:hidden}
           <div class="rv-ring" aria-hidden="true"><b>4.9</b><span>out of 5</span></div>
           <div>
             <div class="rv-stars big" aria-hidden="true"><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg></div>
-            <p class="rv-count">14 ratings on Google as of Dec 2026. Written reviews are below.</p>
+            <p class="rv-count">14 ratings on Google as of Dec 2026</p>
           </div>
         </div>
         <div class="rv-actions">
@@ -1083,30 +1082,29 @@ html.locked{overflow:hidden}
 
   <section class="band" id="how">
     <div class="wrap">
-      <p class="eyebrow">How it works</p>
-      <h2>Three steps.</h2>
+      <h2>How it works.</h2>
       <p class="lede">No shipping. No waiting in line.</p>
       <ol class="steps">
         <li><h3>Text me</h3><p>Model, problem, photo.</p></li>
-        <li><h3>Get a price</h3><p>Upfront. Pay only when it works.</p></li>
-        <li><h3>Meet up</h3><p>At a public spot. Controllers are often back the same day.</p></li>
+        <li><h3>Get a price</h3><p>Nothing happens until you say yes.</p></li>
+        <li><h3>Meet up</h3><p>At a busy public spot, any day, 7 AM to 10 PM.</p></li>
+        <li><h3>Pay when it works</h3><p>Controllers are often back the same day.</p></li>
       </ol>
-      <div class="how-more">
-        <p><b>Looking for something else?</b></p>
-        <div class="how-btns"><a class="btn ghost" href="#fix">Get a repair quote</a><a class="btn ghost" href="/shop#sell">Sell me a device</a><a class="btn ghost" href="/shop#for-sale">See what's for sale</a></div>
+      <div class="meet" id="area">
+        <div><h3>Meetups only, in public.</h3><p>Based in Peabody, serving the North Shore. We pick a spot by text, like a store parking lot or a coffee shop. No pickups, and I don't take devices at my home.</p></div>
+        <div class="how-btns"><a class="btn primary" href="sms:+18572441258?&amp;body=Hi%2C%20I%27d%20like%20to%20set%20up%20a%20meetup.">Text me to set up a meetup</a><a class="btn ghost" href="mailto:lamitechrepair@gmail.com?subject=Meetup&amp;body=Hi%2C%20I%27d%20like%20to%20set%20up%20a%20meetup." data-desk="Email me to set up a meetup">Email instead</a></div>
       </div>
     </div>
   </section>
 
   <section class="band alt" id="work" aria-labelledby="work-h">
     <div class="wrap">
-      <p class="eyebrow">Real work</p>
       <h2 id="work-h">On the bench.</h2>
       <p class="lede">My own repairs, shot on my bench.</p>
       <ul class="gal">
+        <li><figure><img src="/img/work-xbox-teardown.webp" width="1200" height="900" loading="lazy" decoding="async" alt="An Xbox Series X fully taken apart on the bench: the empty case, the fan, the disc drive and the motherboard with its heatsink"><figcaption>Xbox Series X deep clean.</figcaption></figure></li>
         <li><figure><img style="object-position:top" src="/img/work-dualsense-open.webp" width="900" height="1200" loading="lazy" decoding="async" alt="A PS5 DualSense controller taken apart, with the circuit board, sticks and front shell laid out on a mat"><figcaption>DualSense taken apart for repair.</figcaption></figure></li>
         <li><figure><img src="/img/work-dualsense-board.webp" width="900" height="1200" loading="lazy" decoding="async" alt="Close-up of a DualSense controller's inner frame showing both thumbsticks, the trigger motors and the button contacts"><figcaption>Inside a DualSense.</figcaption></figure></li>
-        <li><figure><img src="/img/work-xbox-teardown.webp" width="1200" height="900" loading="lazy" decoding="async" alt="An Xbox Series X fully taken apart on the bench: the empty case, the fan, the disc drive and the motherboard with its heatsink"><figcaption>Xbox Series X deep clean.</figcaption></figure></li>
         <li><figure><img src="/img/work-xbox-board.webp" width="1200" height="900" loading="lazy" decoding="async" alt="The Xbox Series X motherboard assembly with its metal shield and power supply, next to the disc drive and tweezers"><figcaption>Series X board out of the case.</figcaption></figure></li>
         <li><figure><img src="/img/work-console-strip.webp" width="1200" height="900" loading="lazy" decoding="async" alt="A PlayStation console fully stripped down, with the fan, hard drive, heatsink and copper heat pipes separated for cleaning"><figcaption>PlayStation deep clean.</figcaption></figure></li>
         <li><figure><img src="/img/work-ps3-open.webp" width="1200" height="900" loading="lazy" decoding="async" alt="An original PS3 with the top cover removed, showing the power supply and the metal heatsink brackets"><figcaption>PS3 opened for diagnosis.</figcaption></figure></li>
@@ -1114,26 +1112,10 @@ html.locked{overflow:hidden}
     </div>
   </section>
 
-  <section class="band" id="area">
+  <section class="band" id="buying">
     <div class="wrap">
-      <p class="eyebrow">Where we meet</p>
-      <h2>Meetups only, in public.</h2>
-      <p class="lede">Based in Peabody, serving the North Shore. No pickups, and I don't take devices at my home.</p>
-      <ol class="steps">
-        <li><h3>Pick a spot</h3><p>A busy public place we agree on by text, like a store parking lot or a coffee shop.</p></li>
-        <li><h3>Pick a time</h3><p>Any day, 7 AM to 10 PM. I confirm the time when I reply.</p></li>
-        <li><h3>Hand it over</h3><p>We meet again when it's fixed. You pay only once it works.</p></li>
-      </ol>
-      <div class="how-btns" style="margin-top:24px;justify-content:center"><a class="btn primary" href="sms:+18572441258?&amp;body=Hi%2C%20I%27d%20like%20to%20set%20up%20a%20meetup.">Text me to set up a meetup</a><a class="btn ghost" href="mailto:lamitechrepair@gmail.com?subject=Meetup&amp;body=Hi%2C%20I%27d%20like%20to%20set%20up%20a%20meetup." data-desk="Email me to set up a meetup">Email instead</a></div>
-    </div>
-  </section>
-
-  <section class="band alt" id="buying">
-    <div class="wrap">
-      <p class="eyebrow">Buy &amp; sell</p>
       <h2>Buy and sell.</h2>
       <div class="bs-hero">
-        <div class="bs-top"><span>Buy &amp; sell desk</span><span>Cash or Zelle</span></div>
         <h3>Got a broken PS5, Xbox, phone, or a drawer of old controllers?</h3>
         <p>Skip the marketplace back-and-forth and the selling fees. I buy consoles, controllers, phones and laptops, working or broken, and I sell the ones I've repaired, cleaned and tested. No stolen or account-locked devices.</p>
         <ul class="bs-cols">
@@ -1148,7 +1130,7 @@ html.locked{overflow:hidden}
     </div>
   </section>
 
-  <section class="band" id="about">
+  <section class="band alt" id="about">
     <div class="wrap">
       <div class="about">
         <div class="badge"><svg aria-hidden="true"><use href="#logo"/></svg></div>
@@ -1159,19 +1141,13 @@ html.locked{overflow:hidden}
           <p>When you text, you're talking to me directly, not a call center. I test every repair before it goes back to you.</p>
         </div>
       </div>
-      <div class="stats">
-        <div class="stat"><b>4.9</b><span>stars on Google</span></div>
-        <div class="stat"><b>Public</b><span>meetups only</span></div>
-        <div class="stat"><b>$0</b><span>if I can't fix it</span></div>
-      </div>
     </div>
   </section>
 
-  <section class="band alt" id="faq">
+  <section class="band" id="faq">
     <div class="wrap">
-      <p class="eyebrow">FAQ</p>
       <h2>Questions.</h2>
-      <div class="faq" style="margin-top:28px">
+      <div class="faq">
         <details><summary>How much is stick drift cleaning?</summary><p>$30+ per controller. Right now I clean the stick only. Putting in a new stick is paused while I upgrade my tools. Edge and Elite cost more. I text you the price before any work. See the <a href="#prices">prices</a>.</p></details>
         <details><summary>How do I get started?</summary><p>Text or call <a href="tel:+18572441258">(857) 244-1258</a> with the model, the problem and a photo. I send your exact price first, then we set a time.</p></details>
         <details><summary>What do you fix?</summary><p>Right now: deep cleans for any PlayStation or Xbox (PS2 to PS5, Xbox 360 to Series X|S) with fresh thermal paste (new liquid metal on PS5), plus stick cleanings, bumpers and controller batteries for their controllers. Anything that needs soldering (HDMI ports, consoles that won't turn on, charging ports, new sticks) is paused while I upgrade my tools. Pick that problem in the <a href="#fix">quote form</a> and I'll show you shops near you that do it. Not yet: Nintendo Switch, phones or water damage.</p></details>
@@ -1189,9 +1165,8 @@ html.locked{overflow:hidden}
     </div>
   </section>
 
-  <section class="band" id="contact">
+  <section class="band alt" id="contact">
     <div class="wrap">
-      <p class="eyebrow">Contact</p>
       <h2>Let's fix it.</h2>
       <p class="lede">Text or call. For a price, use <a href="#fix">Get a quote</a>.</p>
       <div class="ct-grid">
