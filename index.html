@@ -941,7 +941,7 @@ ol.steps li:not(:last-child)::after{content:"";position:absolute;top:20px;left:5
           <h3>Console deep clean</h3>
           <p class="svc-price">$60+</p>
           <p class="vs">Other shops often charge $119 to $200.</p>
-          <p>Any PlayStation or Xbox, old or new, from the PS1 and original Xbox to the PS5 and Series X|S. Nintendo Switch too, priced after I see it.</p>
+          <p>Any PlayStation or Xbox, old or new, from the PS1 and original Xbox to the PS5 and Series X|S. Nintendo Switch too.</p>
           <ul class="ticks"><li>Fan, heatsink and vents cleaned</li><li>Fresh thermal paste</li><li>New liquid metal on PS5</li></ul>
           <a class="btn primary" href="#fix">Get a quote</a>
         </div>
@@ -1655,7 +1655,7 @@ document.addEventListener('click',function(e){
     clearErrs();
     if(current.other){
       var ot=otherText.value.trim();
-      estEl.innerHTML='<b>About the price:</b> I\'ll let you know if I can fix it, and give you a price once I see it. Quotes are free.';
+      estEl.innerHTML='<b>About the price:</b> Console cleanings start at $60. For anything else, I\'ll let you know if I can fix it and give you a price once I see it. Quotes are free.';
       showMsg('Hi Lami Tech Repair, I have something that isn\'t on your list: '+(trimEnd(ot)||ot)+'. Can you fix it?'+handoff()+' I\'ll send a photo or video.');
       track('quote_ready',{device:'Other',issue:'Other'}); return;
     }
@@ -1755,7 +1755,7 @@ document.addEventListener('click',function(e){
     {label:'Controller charging or connection',note:'Paused right now',paused:'pad',k:['charging','wont charge','charging port','wont connect','pairing']},
     {label:'Console cleaning',note:'Consoles',go:'#consoles',k:['console','consoles','console repair','game console','gaming','clean','cleaning','dust','dusty','overheat','overheating','hot','loud','noise','noisy','fan','thermal paste','repaste','liquid metal','wont turn on','shuts off']},
     {label:'Won\'t turn on or disc drive',note:'Paused right now',paused:'power',k:['wont turn on','dead console','no power','disc drive','disc','wont read disc']},
-    {label:'Nintendo Switch cleaning',note:'Price after I see it',dev:'other',k:['nintendo','switch','nintendo switch','switch cleaning','switch lite','switch oled']},
+    {label:'Nintendo Switch cleaning',note:'From $60',dev:'other',k:['nintendo','switch','nintendo switch','switch cleaning','switch lite','switch oled']},
     {label:'Something else',note:'Other devices',dev:'other',k:['other device','joycon','joy con','oculus','quest','meta quest','steam deck','vr headset']},
     {label:'Phone repair',note:'Coming soon',go:'#phones',k:['phone repair','phone','phones','iphone','i phone','android','samsung','galaxy','pixel','google pixel','cell','cellphone','cell phone','mobile','smartphone','screen repair','cracked screen','broken screen','tablet','ipad','motorola','oneplus']},
     {label:'HDMI port or no picture',note:'Not offered right now',paused:'hdmi',k:['hdmi','hdmi port','no picture','no signal','black screen','no video','broken hdmi']},
