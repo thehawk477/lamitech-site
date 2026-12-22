@@ -286,7 +286,7 @@ html.locked{overflow:hidden}
     <article>
 <section class="doc" id="terms" aria-labelledby="terms-title">
   <h2 class="doc-title" id="terms-title">Terms of Service</h2>
-  <p class="updated">Effective December 11, 2026</p>
+  <p class="updated">Effective December 21, 2026</p>
   <h3 class="glance-h" id="terms-glance">The short version.</h3>
 <ul class="glance">
     <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="8" cy="8" r="1.5"/></svg><b>Price before work.</b><span>You get a quote first. Nothing extra without your OK.</span></li>
@@ -304,7 +304,7 @@ html.locked{overflow:hidden}
     <li>Prices on this site are starting prices and include parts. A "+" after a price means it can be higher depending on the device and the problem.</li>
     <li>You always get your exact price before any work starts.</li>
     <li>Every quote is based on what you describe. If I open your device and find a different or bigger problem, I'll tell you the new price first. Nothing extra happens without your OK.</li>
-    <li>Stick drift is priced per controller. I clean the stick, or put in a new stick if it's worn out, and the price depends on the model. Edge and Elite controllers cost more. I text you the price before any work, and nothing extra happens without your OK.</li>
+    <li>Stick drift is priced per controller. Right now I clean the stick only. Putting in a new stick is paused. The price depends on the model. Edge and Elite controllers cost more. I text you the price before any work, and nothing extra happens without your OK.</li>
     <li>Every quote comes by text or email, with the price and how long the repair should take. I don't do paper estimates. There's no charge to look at your device or put it back together.</li>
     <li>Sales tax is added where the law requires it.</li>
     <li>Quotes are based on current parts prices and are good for 7 days.</li>
@@ -328,7 +328,7 @@ html.locked{overflow:hidden}
     <li><b>Water or liquid damage.</b> I don't take these jobs right now. Corrosion can keep spreading after a device dries, so these repairs rarely last, and I only take jobs I can stand behind.</li>
     <li>Devices that are banned, locked to someone else's account, or reported stolen.</li>
     <li>Phone and laptop repair. I buy phones and laptops, but I don't repair them yet. Also services marked "Coming soon", like soldering or board repair (HDMI and charging ports). I don't take these jobs until they're listed with a price.</li>
-    <li>Devices that aren't on my price list, like older consoles, until I've looked at them and told you I can fix them.</li>
+    <li>Devices that aren't on my price list, until I've looked at them and told you I can fix them.</li>
     <li>Any job I don't believe I can do reliably. I'll tell you upfront.</li>
   </ul>
 
@@ -682,9 +682,9 @@ html.locked{overflow:hidden}
     document.getElementById('mailTitle').textContent=fb?'Send feedback':'Email me';
     document.getElementById('mailSub').textContent=fb?'Something broken, confusing or missing on the site? Tell me. Pick how you want to send it:':'Pick how you want to send it:';
     app.href='mailto:'+EMAIL+(subject||body?'?subject='+q(subject)+'&body='+q(body):'');
-    g.href='https://mail.google.com/mail/?view=cm&fs=1&to='+EMAIL+'&su='+q(subject)+'&body='+q(body);
-    o.href='https://outlook.live.com/mail/0/deeplink/compose?to='+EMAIL+'&subject='+q(subject)+'&body='+q(body);
-    y.href='https://compose.mail.yahoo.com/?to='+EMAIL+'&subject='+q(subject)+'&body='+q(body);
+    g.dataset.u='https://mail.google.com/mail/?view=cm&fs=1&to='+EMAIL+'&su='+q(subject)+'&body='+q(body);
+    o.dataset.u='https://outlook.live.com/mail/0/deeplink/compose?to='+EMAIL+'&subject='+q(subject)+'&body='+q(body);
+    y.dataset.u='https://compose.mail.yahoo.com/?to='+EMAIL+'&subject='+q(subject)+'&body='+q(body);
     d.showModal(); app.focus({preventScroll:true});
   }
   document.addEventListener('click',function(e){
@@ -694,7 +694,8 @@ html.locked{overflow:hidden}
   });
   d.querySelectorAll('[data-mail-close]').forEach(function(b){ b.addEventListener('click',function(){ d.close(); }); });
   d.addEventListener('click',function(e){ if(e.target===d) d.close(); });
-  d.querySelectorAll('a.mail-opt').forEach(function(a){ a.addEventListener('click',function(){ setTimeout(function(){ d.close(); },300); }); });
+  /* The message stays out of the link address, because Google Analytics records the address of tapped links */
+  d.querySelectorAll('a.mail-opt').forEach(function(a){ a.addEventListener('click',function(e){ if(a.dataset.u){ e.preventDefault(); window.open(a.dataset.u,'_blank','noopener'); } setTimeout(function(){ d.close(); },300); }); });
   d.addEventListener('close',function(){ var t=opener; if(t&&t.closest&&t.closest('#menuPanel')) t=document.getElementById('menuBtn'); if(t&&t.focus) t.focus({preventScroll:true}); });
   cp.addEventListener('click',function(){
     function done(ok){ st.textContent=ok?'Copied: '+EMAIL:'Copy this: '+EMAIL; }

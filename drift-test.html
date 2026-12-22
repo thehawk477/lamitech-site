@@ -507,9 +507,9 @@ html.locked{overflow:hidden}
     document.getElementById('mailTitle').textContent=fb?'Send feedback':'Email me';
     document.getElementById('mailSub').textContent=fb?'Something broken, confusing or missing on the site? Tell me. Pick how you want to send it:':'Pick how you want to send it:';
     app.href='mailto:'+EMAIL+(subject||body?'?subject='+q(subject)+'&body='+q(body):'');
-    g.href='https://mail.google.com/mail/?view=cm&fs=1&to='+EMAIL+'&su='+q(subject)+'&body='+q(body);
-    o.href='https://outlook.live.com/mail/0/deeplink/compose?to='+EMAIL+'&subject='+q(subject)+'&body='+q(body);
-    y.href='https://compose.mail.yahoo.com/?to='+EMAIL+'&subject='+q(subject)+'&body='+q(body);
+    g.dataset.u='https://mail.google.com/mail/?view=cm&fs=1&to='+EMAIL+'&su='+q(subject)+'&body='+q(body);
+    o.dataset.u='https://outlook.live.com/mail/0/deeplink/compose?to='+EMAIL+'&subject='+q(subject)+'&body='+q(body);
+    y.dataset.u='https://compose.mail.yahoo.com/?to='+EMAIL+'&subject='+q(subject)+'&body='+q(body);
     d.showModal(); app.focus({preventScroll:true});
   }
   document.addEventListener('click',function(e){
@@ -519,7 +519,8 @@ html.locked{overflow:hidden}
   });
   d.querySelectorAll('[data-mail-close]').forEach(function(b){ b.addEventListener('click',function(){ d.close(); }); });
   d.addEventListener('click',function(e){ if(e.target===d) d.close(); });
-  d.querySelectorAll('a.mail-opt').forEach(function(a){ a.addEventListener('click',function(){ setTimeout(function(){ d.close(); },300); }); });
+  /* The message stays out of the link address, because Google Analytics records the address of tapped links */
+  d.querySelectorAll('a.mail-opt').forEach(function(a){ a.addEventListener('click',function(e){ if(a.dataset.u){ e.preventDefault(); window.open(a.dataset.u,'_blank','noopener'); } setTimeout(function(){ d.close(); },300); }); });
   d.addEventListener('close',function(){ var t=opener; if(t&&t.closest&&t.closest('#menuPanel')) t=document.getElementById('menuBtn'); if(t&&t.focus) t.focus({preventScroll:true}); });
   cp.addEventListener('click',function(){
     function done(ok){ st.textContent=ok?'Copied: '+EMAIL:'Copy this: '+EMAIL; }
@@ -612,7 +613,8 @@ html.locked{overflow:hidden}
     var c=v<=0.05?'ok':v<=0.15?'slight':'bad'; box.classList.add(c);
     $('dtVer'+side).textContent=c==='ok'?'No drift':c==='slight'?'Slight drift':v>0.6?'Severe drift (unless something is pushing the stick)':'Drift';
   }
-  function reset(){ warned=false; state='settle'; tStill=0; tMeasure=0; hist=[]; samples=[]; verdict('L',null); verdict('R',null); again.hidden=true; $('dtNextBtn').hidden=true; bar.style.width='0'; txt.setAttribute('href',TXT0); mailA.setAttribute('href',MAIL0); }
+  var holdT=[], stuck='', tJit=0, jitter=false, STUCK_MS=8000; // a worn stick can jitter and a button can stick: after this long, measure anyway
+  function reset(){ warned=false; tJit=0; jitter=false; state='settle'; tStill=0; tMeasure=0; hist=[]; samples=[]; verdict('L',null); verdict('R',null); again.hidden=true; $('dtNextBtn').hidden=true; bar.style.width='0'; txt.setAttribute('href',TXT0); mailA.setAttribute('href',MAIL0); }
   function moveCap(caps,x,y){ var r=Math.hypot(x,y), k=r>1?11/r:11; caps.forEach(function(c){ c.setAttribute('cx',(x*k).toFixed(1)); c.setAttribute('cy',(y*k).toFixed(1)); }); }
   function demoAxes(t){
     if(t<1.4){ var a=t*6; return [0.7*Math.cos(a),0.7*Math.sin(a),0.02,0.01]; } // pretend someone is still holding the stick
@@ -621,21 +623,23 @@ html.locked{overflow:hidden}
   function frame(ts){
     var p=getPad(), ax, bt=[];
     if(demo){ ax=demoAxes((ts-t0)/1000); }
-    else if(p){ ax=p.axes; bt=p.buttons; if(which.dataset.id!==p.id){ which.dataset.id=p.id; picked=false; var fg=family(p.id); layout(fg[0],fg[1],Math.max(17,Math.min(NAMES[fg[0]].length,p.buttons.length))); reset(); } }
+    else if(p){ ax=p.axes; bt=p.buttons; if(which.dataset.id!==p.index+' '+p.id){ which.dataset.id=p.index+' '+p.id; holdT=[]; picked=false; var fg=family(p.id); layout(fg[0],fg[1],Math.max(17,Math.min(NAMES[fg[0]].length,p.buttons.length))); reset(); } }
     else { reset(); running=false; state='wait'; which.dataset.id=''; picked=false; layout(fam||'ps5'); say('Plug in your controller or connect it by Bluetooth, then press any button on it.','wait'); bar.style.width='0'; return; }
     var lx=ax[0]||0, ly=ax[1]||0, rx=ax[2]||0, ry=ax[3]||0;
     // live picture
     moveCap(capsL,lx,ly); moveCap(capsR,rx,ry);
     $('dtDotL').setAttribute('cx',(lx*100).toFixed(1)); $('dtDotL').setAttribute('cy',(ly*100).toFixed(1));
     $('dtDotR').setAttribute('cx',(rx*100).toFixed(1)); $('dtDotR').setAttribute('cy',(ry*100).toFixed(1));
-    var held=false;
-    for(var i=0;i<lis.length;i++){ var b=bt[i], on=!!(b&&(b.pressed||b.value>0.5)); if(on) held=true;
+    var held=false; stuck='';
+    for(var i=0;i<lis.length;i++){ var b=bt[i], on=!!(b&&(b.pressed||b.value>0.5)); if(!on) holdT[i]=0; else { if(!holdT[i]) holdT[i]=ts; if(ts-holdT[i]>STUCK_MS) stuck=NAMES[fam][i]; else held=true; }
       if(lis[i]){ lis[i].classList.toggle('on',on); if(on&&!tested[i]){tested[i]=1;lis[i].classList.add('ok');count();} } }
     padBtns.forEach(function(el){ var b=bt[+el.getAttribute('data-b')]; el.classList.toggle('on',!!(b&&(b.pressed||b.value>0.5))); });
     // is anyone touching it? compare with where the sticks were 150 ms ago
     hist.push([ts,lx,ly,rx,ry]); while(hist.length&&ts-hist[0][0]>150) hist.shift();
     var o=hist[0], moved=Math.max(Math.hypot(lx-o[1],ly-o[2]),Math.hypot(rx-o[3],ry-o[4]));
-    var touching=held||moved>0.04;
+    if(held||moved>=0.15) tJit=0; else if(moved>0.04&&!tJit) tJit=ts;
+    if(!demo&&tJit&&moved>0.04&&ts-tJit>STUCK_MS) jitter=true;
+    var touching=held||moved>(jitter?0.15:0.04);
     if(state==='settle'||state==='measure'){
       if(touching){
         state='settle'; tStill=0; samples=[]; bar.style.width='0'; warned=true;
@@ -662,8 +666,8 @@ html.locked{overflow:hidden}
     L=Math.round(L*100)/100; R=Math.round(R*100)/100;
     verdict('L',L); verdict('R',R); state='done'; again.hidden=false; $('dtNextBtn').hidden=false; bar.style.width='100%';
     var worst=Math.max(L,R);
-    say((demo?'Example result: ':'Done. ')+(worst<=0.05?'No drift found. Left '+L.toFixed(2)+', right '+R.toFixed(2)+'.':worst<=0.15?'Slight drift. Left '+L.toFixed(2)+', right '+R.toFixed(2)+'. See what’s next below.':'Drift found. Left '+L.toFixed(2)+', right '+R.toFixed(2)+'. See what’s next below.'),'done');
-    if(!demo){ var dtMsg='Hi, I tested my '+(fam&&!guess&&!picked?LABEL[fam]:'controller')+' on your site. Left stick drift '+L.toFixed(2)+', right stick drift '+R.toFixed(2)+'. '+(worst<=0.05?'The test found no drift, but something still feels off. Can you take a look?':'Can you fix it?'); txt.setAttribute('href','sms:+18572441258?&body='+encodeURIComponent(dtMsg)); mailA.setAttribute('href','mailto:lamitechrepair@gmail.com?subject='+encodeURIComponent('Drift test results')+'&body='+encodeURIComponent(dtMsg)); }
+    say((demo?'Example result: ':'Done. ')+(worst<=0.05?'No drift found. Left '+L.toFixed(2)+', right '+R.toFixed(2)+'.':worst<=0.15?'Slight drift. Left '+L.toFixed(2)+', right '+R.toFixed(2)+'. See what’s next below.':'Drift found. Left '+L.toFixed(2)+', right '+R.toFixed(2)+'. See what’s next below.')+(jitter?' A stick is also jumping on its own, which is a sign of a worn or dirty stick.':'')+(stuck?' '+stuck+' looks stuck down.':''),'done');
+    if(!demo){ var dtMsg='Hi, I tested my '+(fam&&!guess&&!picked?LABEL[fam]:'controller')+' on your site. Left stick drift '+L.toFixed(2)+', right stick drift '+R.toFixed(2)+'. '+(jitter?'The stick jumps on its own. ':'')+(stuck?stuck+' looks stuck. ':'')+(worst<=0.05&&!jitter&&!stuck?'The test found no drift, but something still feels off. Can you take a look?':'Can you fix it?'); txt.setAttribute('href','sms:+18572441258?&body='+encodeURIComponent(dtMsg)); mailA.setAttribute('href','mailto:lamitechrepair@gmail.com?subject='+encodeURIComponent('Drift test results')+'&body='+encodeURIComponent(dtMsg)); }
   }
   function start(){ if(!running){ running=true; t0=performance.now(); requestAnimationFrame(frame); } }
   window.addEventListener('gamepadconnected',function(e){ if(demo) return; idx=e.gamepad.index; start(); });

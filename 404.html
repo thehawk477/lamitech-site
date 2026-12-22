@@ -318,9 +318,9 @@ html.locked{overflow:hidden}
     document.getElementById('mailTitle').textContent=fb?'Send feedback':'Email me';
     document.getElementById('mailSub').textContent=fb?'Something broken, confusing or missing on the site? Tell me. Pick how you want to send it:':'Pick how you want to send it:';
     app.href='mailto:'+EMAIL+(subject||body?'?subject='+q(subject)+'&body='+q(body):'');
-    g.href='https://mail.google.com/mail/?view=cm&fs=1&to='+EMAIL+'&su='+q(subject)+'&body='+q(body);
-    o.href='https://outlook.live.com/mail/0/deeplink/compose?to='+EMAIL+'&subject='+q(subject)+'&body='+q(body);
-    y.href='https://compose.mail.yahoo.com/?to='+EMAIL+'&subject='+q(subject)+'&body='+q(body);
+    g.dataset.u='https://mail.google.com/mail/?view=cm&fs=1&to='+EMAIL+'&su='+q(subject)+'&body='+q(body);
+    o.dataset.u='https://outlook.live.com/mail/0/deeplink/compose?to='+EMAIL+'&subject='+q(subject)+'&body='+q(body);
+    y.dataset.u='https://compose.mail.yahoo.com/?to='+EMAIL+'&subject='+q(subject)+'&body='+q(body);
     d.showModal(); app.focus({preventScroll:true});
   }
   document.addEventListener('click',function(e){
@@ -330,7 +330,8 @@ html.locked{overflow:hidden}
   });
   d.querySelectorAll('[data-mail-close]').forEach(function(b){ b.addEventListener('click',function(){ d.close(); }); });
   d.addEventListener('click',function(e){ if(e.target===d) d.close(); });
-  d.querySelectorAll('a.mail-opt').forEach(function(a){ a.addEventListener('click',function(){ setTimeout(function(){ d.close(); },300); }); });
+  /* The message stays out of the link address, because Google Analytics records the address of tapped links */
+  d.querySelectorAll('a.mail-opt').forEach(function(a){ a.addEventListener('click',function(e){ if(a.dataset.u){ e.preventDefault(); window.open(a.dataset.u,'_blank','noopener'); } setTimeout(function(){ d.close(); },300); }); });
   d.addEventListener('close',function(){ var t=opener; if(t&&t.closest&&t.closest('#menuPanel')) t=document.getElementById('menuBtn'); if(t&&t.focus) t.focus({preventScroll:true}); });
   cp.addEventListener('click',function(){
     function done(ok){ st.textContent=ok?'Copied: '+EMAIL:'Copy this: '+EMAIL; }

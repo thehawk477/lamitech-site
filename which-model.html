@@ -294,9 +294,9 @@ html.locked{overflow:hidden}
     <h2 id="ps-h">PlayStation</h2>
     <h3>Consoles</h3>
     <div class="mcard"><div class="mpic"><img src="/img/ps5.webp?v=2" alt="PS5 (original)" width="180" height="180" loading="lazy" decoding="async"></div><div><h4>PS5 (original)</h4><p>The biggest one. White side panels that curve out like wings, with a black middle. Model number starts with <span class="code">CFI-10</span>, <span class="code">CFI-11</span> or <span class="code">CFI-12</span>.</p><p class="credit">Photo: Sony Interactive Entertainment. <a href="https://www.playstation.com/en-us/ps5/" target="_blank" rel="noopener">See it on playstation.com<span class="sr"> (opens in a new tab)</span></a></p></div></div>
-    <div class="mcard"><div class="mpic"><img src="/img/ps5-slim.webp" alt="PS5 Slim" width="180" height="180" loading="lazy" decoding="async"></div><div><h4>PS5 Slim</h4><p>Smaller. Each white side is split into a top panel and a bottom panel. Model number starts with <span class="code">CFI-20</span>.</p><p class="credit">Photo: Sony Interactive Entertainment. <a href="https://www.playstation.com/en-us/ps5/" target="_blank" rel="noopener">See it on playstation.com<span class="sr"> (opens in a new tab)</span></a></p></div></div>
-    <div class="mcard"><div class="mpic" style="background:rgb(193,192,190)"><img src="/img/ps5-pro.webp" alt="PS5 Pro" width="180" height="180" loading="lazy" decoding="async"></div><div><h4>PS5 Pro</h4><p>Three black stripes run across the middle of the white side panels. Model number starts with <span class="code">CFI-70</span>.</p><p class="credit">Photo: Sony Interactive Entertainment. <a href="https://www.playstation.com/en-us/ps5/" target="_blank" rel="noopener">See it on playstation.com<span class="sr"> (opens in a new tab)</span></a></p></div></div>
-    <p>The model number is on the bottom of the console when it's standing upright (<a href="https://www.playstation.com/en-us/support/hardware/ps5-find-serial-model-numbers/" target="_blank" rel="noopener">PlayStation Support<span class="sr"> (opens in a new tab)</span></a>). PS4 or older? Pick "Other or not sure" and type it in.</p>
+    <div class="mcard"><div class="mpic"><img src="/img/ps5-slim.webp" alt="PS5 Slim" width="180" height="180" loading="lazy" decoding="async"></div><div><h4>PS5 Slim</h4><p>Smaller. Each white side is split into a top panel and a bottom panel. Model number starts with <span class="code">CFI-20</span> or <span class="code">CFI-21</span>.</p><p class="credit">Photo: Sony Interactive Entertainment. <a href="https://www.playstation.com/en-us/ps5/" target="_blank" rel="noopener">See it on playstation.com<span class="sr"> (opens in a new tab)</span></a></p></div></div>
+    <div class="mcard"><div class="mpic" style="background:rgb(193,192,190)"><img src="/img/ps5-pro.webp" alt="PS5 Pro" width="180" height="180" loading="lazy" decoding="async"></div><div><h4>PS5 Pro</h4><p>Three black stripes run across the middle of the white side panels. Model number starts with <span class="code">CFI-70</span> or <span class="code">CFI-71</span>.</p><p class="credit">Photo: Sony Interactive Entertainment. <a href="https://www.playstation.com/en-us/ps5/" target="_blank" rel="noopener">See it on playstation.com<span class="sr"> (opens in a new tab)</span></a></p></div></div>
+    <p>The model number is on the bottom of the console when it's standing upright (<a href="https://www.playstation.com/en-us/support/hardware/ps5-find-serial-model-numbers/" target="_blank" rel="noopener">PlayStation Support<span class="sr"> (opens in a new tab)</span></a>). PS4, PS3 or PS2? You can pick those in the <a href="/#quote-ps5">quote form</a>.</p>
     <h3 id="ps-controller">Controllers</h3>
     <div class="mcard"><div class="mpic"><img src="/img/dualsense.webp?v=2" alt="DualSense" width="180" height="180" loading="lazy" decoding="async"></div><div><h4>DualSense</h4><p>The standard PS5 controller, with a touchpad in the middle.</p><p class="credit">Photo: Sony Interactive Entertainment. <a href="https://www.playstation.com/en-us/accessories/dualsense-wireless-controller/" target="_blank" rel="noopener">See it on playstation.com<span class="sr"> (opens in a new tab)</span></a></p></div></div>
     <div class="mcard"><div class="mpic"><img src="/img/dualsense-edge.webp" alt="DualSense Edge" width="180" height="180" loading="lazy" decoding="async"></div><div><h4>DualSense Edge</h4><p>Has two buttons on the back, stick caps that pop off, and small extra buttons under the sticks.</p><p class="credit">Photo: Sony Interactive Entertainment. <a href="https://www.playstation.com/en-us/accessories/dualsense-edge-wireless-controller/" target="_blank" rel="noopener">See it on playstation.com<span class="sr"> (opens in a new tab)</span></a></p></div></div>
@@ -333,7 +333,7 @@ html.locked{overflow:hidden}
         <tr><td class="p">1708</td><td>Xbox One S</td><td>Bluetooth, headphone jack, micro-USB port</td></tr>
         <tr><td class="p">1697</td><td>Xbox One</td><td>Headphone jack, micro-USB, no Bluetooth</td></tr>
         <tr><td class="p">1537</td><td>Xbox One (first one)</td><td>No headphone jack, micro-USB, no Bluetooth</td></tr>
-        <tr><td class="p">1797</td><td>Elite Series 2 (and Core)</td><td>Paddles on the back, USB-C, built-in battery</td></tr>
+        <tr><td class="p">1797</td><td>Elite Series 2 (and Core)</td><td>Paddles on the back (Core comes without them), USB-C, built-in battery</td></tr>
         <tr><td class="p">1698</td><td>Elite (first one)</td><td>Paddles on the back, micro-USB, no Bluetooth</td></tr>
       </tbody>
     </table>
@@ -417,9 +417,9 @@ html.locked{overflow:hidden}
     document.getElementById('mailTitle').textContent=fb?'Send feedback':'Email me';
     document.getElementById('mailSub').textContent=fb?'Something broken, confusing or missing on the site? Tell me. Pick how you want to send it:':'Pick how you want to send it:';
     app.href='mailto:'+EMAIL+(subject||body?'?subject='+q(subject)+'&body='+q(body):'');
-    g.href='https://mail.google.com/mail/?view=cm&fs=1&to='+EMAIL+'&su='+q(subject)+'&body='+q(body);
-    o.href='https://outlook.live.com/mail/0/deeplink/compose?to='+EMAIL+'&subject='+q(subject)+'&body='+q(body);
-    y.href='https://compose.mail.yahoo.com/?to='+EMAIL+'&subject='+q(subject)+'&body='+q(body);
+    g.dataset.u='https://mail.google.com/mail/?view=cm&fs=1&to='+EMAIL+'&su='+q(subject)+'&body='+q(body);
+    o.dataset.u='https://outlook.live.com/mail/0/deeplink/compose?to='+EMAIL+'&subject='+q(subject)+'&body='+q(body);
+    y.dataset.u='https://compose.mail.yahoo.com/?to='+EMAIL+'&subject='+q(subject)+'&body='+q(body);
     d.showModal(); app.focus({preventScroll:true});
   }
   document.addEventListener('click',function(e){
@@ -429,7 +429,8 @@ html.locked{overflow:hidden}
   });
   d.querySelectorAll('[data-mail-close]').forEach(function(b){ b.addEventListener('click',function(){ d.close(); }); });
   d.addEventListener('click',function(e){ if(e.target===d) d.close(); });
-  d.querySelectorAll('a.mail-opt').forEach(function(a){ a.addEventListener('click',function(){ setTimeout(function(){ d.close(); },300); }); });
+  /* The message stays out of the link address, because Google Analytics records the address of tapped links */
+  d.querySelectorAll('a.mail-opt').forEach(function(a){ a.addEventListener('click',function(e){ if(a.dataset.u){ e.preventDefault(); window.open(a.dataset.u,'_blank','noopener'); } setTimeout(function(){ d.close(); },300); }); });
   d.addEventListener('close',function(){ var t=opener; if(t&&t.closest&&t.closest('#menuPanel')) t=document.getElementById('menuBtn'); if(t&&t.focus) t.focus({preventScroll:true}); });
   cp.addEventListener('click',function(){
     function done(ok){ st.textContent=ok?'Copied: '+EMAIL:'Copy this: '+EMAIL; }
