@@ -163,6 +163,7 @@ header{overflow-anchor:none}
 @media (max-width:400px){.brand{font-size:17px;gap:6px}.brand svg{width:28px;height:28px}.menu-btn{padding:9px 11px}.menu-btn .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}header .wrap{gap:10px}}
 @media (prefers-reduced-motion:reduce){header,.menu-btn .bars::before,.menu-btn .bars::after,.menu-btn .bars i{transition:none}}
 header.tight .wrap{flex-wrap:wrap}
+footer,td{overflow-wrap:anywhere}
 header .wrap{display:flex;align-items:center;gap:20px;padding-block:12px}
 .brand{display:flex;align-items:center;gap:8px;color:var(--fg);text-decoration:none;font:800 20px/1 var(--display);letter-spacing:-.4px;margin-right:auto;white-space:nowrap}
 .brand svg{width:34px;height:34px;flex:none}
@@ -384,8 +385,16 @@ html.locked{overflow:hidden}
     open(u?u.searchParams.get('subject'):'',u?u.searchParams.get('body'):'',a);
   });
   d.querySelectorAll('[data-mail-close]').forEach(function(b){ b.addEventListener('click',function(){ d.close(); }); });
+  /* The second half of a double-tap that opened a pop-up must not press what is now under the finger */
+  var lastT=0, lastIn=null, lastX=0, lastY=0;
+  document.addEventListener('click',function(e){
+    if(!e.isTrusted) return;
+    var box=e.target.closest?e.target.closest('dialog'):null;
+    if(box&&e.target!==box&&lastIn!==box&&Date.now()-lastT<400&&Math.hypot(e.clientX-lastX,e.clientY-lastY)<30){ e.preventDefault(); e.stopImmediatePropagation(); return; }
+    lastT=Date.now(); lastIn=box; lastX=e.clientX; lastY=e.clientY;
+  },true);
   /* Only a fresh press that starts on the backdrop closes it: not a drag, not the second half of a double-click */
-  var down=null, tap=0; document.addEventListener('click',function(){ tap=Date.now(); }); d.addEventListener('pointerdown',function(e){ down=e.target; });
+  var down=null, tap=0; document.addEventListener('click',function(e){ if(e.target!==d) tap=Date.now(); }); d.addEventListener('pointerdown',function(e){ down=e.target; });
   d.addEventListener('click',function(e){ if(e.target===d&&down===d&&Date.now()-tap>500) d.close(); });
   /* The message stays out of the link address, because Google Analytics records the address of tapped links */
   d.querySelectorAll('a.mail-opt').forEach(function(a){ a.addEventListener('click',function(e){ if(a.dataset.u){ e.preventDefault(); window.open(a.dataset.u,'_blank','noopener'); } setTimeout(function(){ d.close(); },300); }); });
