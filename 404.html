@@ -101,7 +101,7 @@ li{margin-bottom:6px}
 :root{--body:"Geist",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;--display:"Geist",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}
 /* Header and menu: same as the home page */
 header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(11,20,34,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-@media (forced-colors:active){.menu-btn .bars::before,.menu-btn .bars::after,.menu-btn .bars i{background:ButtonText}}
+@media (forced-colors:active){.menu-btn .bars::before,.menu-btn .bars::after,.menu-btn .bars i{background:ButtonText!important}}
 .vh{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .menu-btn{display:inline-flex;align-items:center;gap:8px;font:600 15px var(--body);color:var(--fg);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:9px 14px;min-height:40px;cursor:pointer}
 .menu-btn:hover{border-color:var(--accent)}
@@ -123,6 +123,7 @@ header{overflow-anchor:none}
 @media (min-width:861px){.menu-panel ul{grid-template-columns:repeat(4,minmax(0,1fr))}.menu-panel li.wide{grid-column:span 2}}
 @media (max-width:400px){.brand{font-size:17px;gap:6px}.brand svg{width:28px;height:28px}.menu-btn{padding:9px 11px}.menu-btn .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}header .wrap{gap:10px}}
 @media (prefers-reduced-motion:reduce){header,.menu-btn .bars::before,.menu-btn .bars::after,.menu-btn .bars i{transition:none}}
+header.tight .wrap{flex-wrap:wrap}
 header .wrap{display:flex;align-items:center;gap:20px;padding-block:12px}
 .brand{display:flex;align-items:center;gap:8px;color:var(--fg);text-decoration:none;font:800 20px/1 var(--display);letter-spacing:-.4px;margin-right:auto;white-space:nowrap}
 .brand svg{width:34px;height:34px;flex:none}
@@ -241,6 +242,7 @@ html.locked{overflow:hidden}
     </nav>
   </div>
 </header>
+<noscript><p style="margin:0;padding:12px 20px;text-align:center">The menu and quote form need JavaScript. Call or text <a href="tel:+18572441258" style="color:inherit">(857) 244-1258</a>, or see <a href="/consoles" style="color:inherit">consoles</a>, <a href="/controllers" style="color:inherit">controllers</a> and <a href="/shop" style="color:inherit">buy and sell</a>.</p></noscript>
 <main class="page" id="main">
   <div class="hero">
     <p class="eyebrow">Error 404</p>
@@ -284,6 +286,11 @@ html.locked{overflow:hidden}
     btn.setAttribute('aria-expanded',o?'true':'false'); panel.hidden=!o; hdr.classList.toggle('open',o);
     if(o){ var f=panel.querySelector('a'); if(f) f.focus({preventScroll:true}); } else if(focusBack){ btn.focus({preventScroll:true}); }
   }
+  /* Extra letter spacing or a bigger font can make the bar too wide: wrap it instead of cutting off Menu */
+  var bar=hdr.querySelector('.wrap');
+  function fit(){ hdr.classList.remove('tight'); hdr.classList.toggle('tight',bar.scrollWidth>bar.clientWidth); }
+  fit(); window.addEventListener('resize',fit);
+  if(window.ResizeObserver){ var ro=new ResizeObserver(fit); [].forEach.call(bar.children,function(el){ ro.observe(el); }); }
   btn.addEventListener('click',function(){ setOpen(panel.hidden); });
   panel.addEventListener('click',function(e){ if(e.target.closest('a')) setOpen(false); });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!panel.hidden) setOpen(false,true); });
@@ -315,7 +322,9 @@ html.locked{overflow:hidden}
     open(u?u.searchParams.get('subject'):'',u?u.searchParams.get('body'):'',a);
   });
   d.querySelectorAll('[data-mail-close]').forEach(function(b){ b.addEventListener('click',function(){ d.close(); }); });
-  d.addEventListener('click',function(e){ if(e.target===d) d.close(); });
+  /* Only a fresh press that starts on the backdrop closes it: not a drag, not the second half of a double-click */
+  var down=null, tap=0; document.addEventListener('click',function(){ tap=Date.now(); }); d.addEventListener('pointerdown',function(e){ down=e.target; });
+  d.addEventListener('click',function(e){ if(e.target===d&&down===d&&Date.now()-tap>500) d.close(); });
   /* The message stays out of the link address, because Google Analytics records the address of tapped links */
   d.querySelectorAll('a.mail-opt').forEach(function(a){ a.addEventListener('click',function(e){ if(a.dataset.u){ e.preventDefault(); window.open(a.dataset.u,'_blank','noopener'); } setTimeout(function(){ d.close(); },300); }); });
   d.addEventListener('close',function(){ var t=opener; if(t&&t.closest&&t.closest('#menuPanel')) t=document.getElementById('menuBtn'); if(t&&t.focus) t.focus({preventScroll:true}); });

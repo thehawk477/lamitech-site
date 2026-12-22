@@ -118,7 +118,7 @@ h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
 
 /* nav */
 header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(11,20,34,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-@media (forced-colors:active){.menu-btn .bars::before,.menu-btn .bars::after,.menu-btn .bars i{background:ButtonText}}
+@media (forced-colors:active){.menu-btn .bars::before,.menu-btn .bars::after,.menu-btn .bars i{background:ButtonText!important}}
 .vh{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .menu-btn{display:inline-flex;align-items:center;gap:8px;font:600 15px var(--body);color:var(--fg);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:9px 14px;min-height:40px;cursor:pointer}
 .menu-btn:hover{border-color:var(--accent)}
@@ -140,6 +140,7 @@ header{overflow-anchor:none}
 @media (min-width:861px){.menu-panel ul{grid-template-columns:repeat(4,minmax(0,1fr))}.menu-panel li.wide{grid-column:span 2}}
 @media (max-width:400px){.brand{font-size:17px;gap:6px}.brand svg{width:28px;height:28px}.menu-btn{padding:9px 11px}.menu-btn .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}header .wrap{gap:10px}}
 @media (prefers-reduced-motion:reduce){header,.menu-btn .bars::before,.menu-btn .bars::after,.menu-btn .bars i{transition:none}}
+header.tight .wrap{flex-wrap:wrap}
 header .wrap{display:flex;align-items:center;gap:20px;padding-block:12px}
 .brand{display:flex;align-items:center;gap:8px;color:var(--fg);text-decoration:none;font:800 20px/1 var(--display);letter-spacing:-.4px;margin-right:auto;white-space:nowrap}
 .brand svg{width:34px;height:34px;flex:none}
@@ -559,8 +560,8 @@ ol.steps p{margin:0;color:var(--muted);font-size:15px}
 .rv-more{align-self:flex-start;background:none;border:0;padding:6px 0;font:700 14px var(--body);color:var(--accent);cursor:pointer;text-decoration:underline;text-underline-offset:3px;min-height:24px}
 .rv-more:focus-visible,.rv-nav:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
 .rv-nav{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--fg);font:700 26px/1 var(--body);cursor:pointer;display:grid;place-items:center}
-.rv-nav:hover:not(:disabled){border-color:var(--accent)}
-.rv-nav:disabled{opacity:.35;cursor:default}
+.rv-nav:hover:not([aria-disabled=true]){border-color:var(--accent)}
+.rv-nav[aria-disabled=true]{opacity:.35;cursor:default}
 .rv-also{text-align:center;color:var(--muted);margin:14px 0 0}
 .rv-also a{color:var(--fg);display:inline-block;padding-block:3px}
 @media (max-width:900px){.rv-track{grid-auto-columns:minmax(260px,calc((100% - 16px)/2))}}
@@ -704,7 +705,11 @@ html.locked{overflow:hidden}
 /* ---------- 2026-12 layout ---------- */
 .dev-card{all:unset;box-sizing:border-box;cursor:pointer}
 .dev-card:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-@media (min-width:1000px){.hnav{display:flex}}
+@media (min-width:1100px){.hnav{display:flex}}
+input::placeholder,textarea::placeholder{color:var(--muted);opacity:1}
+.other-box textarea,.result textarea,#nearTown{border-color:#6b84a3}
+.search-msg{overflow-wrap:anywhere}
+@media print{details::details-content{content-visibility:visible!important;block-size:auto!important}.rv-track{display:block!important;overflow:visible!important}.rv-card{margin-bottom:8pt!important}}
 .hero{position:relative;overflow:visible;isolation:isolate;background:#0b1422}
 .hero::before{content:"";position:absolute;z-index:-1;top:0;right:max(0px,calc(50% - 860px));width:min(860px,64vw);height:560px;background:linear-gradient(90deg,#0b1422 0,rgba(11,20,34,.35) 30%,rgba(11,20,34,0) 60%,rgba(11,20,34,.5) 100%),linear-gradient(180deg,rgba(11,20,34,0) 45%,#0b1422 100%),url(/img/hero-bench.webp?v=2) 4% top/auto 560px no-repeat}
 .hero::after{content:none}
@@ -883,6 +888,7 @@ ol.steps li:not(:last-child)::after{content:"";position:absolute;top:20px;left:5
     </nav>
   </div>
 </header>
+<noscript><p style="margin:0;padding:12px 20px;text-align:center">The menu and quote form need JavaScript. Call or text <a href="tel:+18572441258" style="color:inherit">(857) 244-1258</a>, or see <a href="/consoles" style="color:inherit">consoles</a>, <a href="/controllers" style="color:inherit">controllers</a> and <a href="/shop" style="color:inherit">buy and sell</a>.</p></noscript>
 
 <main id="top">
   <section class="hero" id="fix">
@@ -904,7 +910,7 @@ ol.steps li:not(:last-child)::after{content:"";position:absolute;top:20px;left:5
     <form class="search" id="siteSearch" autocomplete="off">
       <label for="q">Search repairs, devices and info</label>
       <div class="search-row">
-        <input id="q" name="q" type="search" placeholder="Try &quot;stick drift&quot;" aria-describedby="searchMsg" aria-controls="sugg"><script>(function(){var q=document.getElementById('q');function f(){q.placeholder=window.innerWidth>=560?'Search "PS5 cleaning" or "stick drift"':'Try "stick drift"';}f();window.addEventListener('resize',f);})();</script>
+        <input id="q" type="search" placeholder="Try &quot;stick drift&quot;" aria-describedby="searchMsg" aria-controls="sugg"><script>(function(){var q=document.getElementById('q');function f(){q.placeholder=window.innerWidth>=560?'Search "PS5 cleaning" or "stick drift"':'Try "stick drift"';}f();window.addEventListener('resize',f);})();</script>
         <button type="submit">Search</button>
       </div>
       <ul class="sugg" id="sugg" hidden></ul>
@@ -1306,7 +1312,7 @@ ol.steps li:not(:last-child)::after{content:"";position:absolute;top:20px;left:5
       <p style="font-weight:700;margin:0 0 6px">Try this first</p>
       <ol id="diagSteps"></ol>
       <p class="src" id="diagSrc"></p>
-      <p class="warn">Unplug before cleaning vents. Don't open the console yourself. That can void your warranty and cause damage.</p>
+      <p class="warn" id="diagWarn">Unplug before cleaning vents. Don't open the console yourself. That can void your warranty and cause damage.</p>
       <div class="dlg-actions">
         <button class="btn primary" type="button" id="diagText">Still not fixed? Text me</button>
         <button class="btn ghost" type="button" id="diagAgain">Pick a different symptom</button>
@@ -1390,7 +1396,7 @@ ol.steps li:not(:last-child)::after{content:"";position:absolute;top:20px;left:5
 <script>
 document.querySelectorAll('[data-copy]').forEach(function(b){
   b.addEventListener('click',function(){
-    var t=b.getAttribute('data-copy'),old=b.textContent;
+    var t=b.getAttribute('data-copy'),old=b.dataset.label||(b.dataset.label=b.textContent);
     function done(ok){b.textContent=ok?'Copied':'Select it';setTimeout(function(){b.textContent=old},1600)}
     try{navigator.clipboard.writeText(t).then(function(){done(true)},function(){done(false)})}catch(e){done(false)}
   });
@@ -1421,7 +1427,7 @@ document.addEventListener('click',function(e){
      To bring a repair back, delete its line here. */
   var PAUSED={'No picture on the TV (HDMI)':'hdmi','Won\'t turn on':'power','Disc drive problem':'power','Won\'t connect or pair':'pad','Won\'t charge':'pad'};
 
-  var DIAG={"console-ps": [{"q": "Gets hot, loud, or shuts off during games", "t": "Sounds like dust buildup", "c": "Dust blocks the airflow, so the console runs hot. This is the most common PS5 problem.", "s": ["Leave about 4 inches (10 cm) of space on every side.", "Keep it off carpet and out of closed cabinets.", "Unplug it, then vacuum the side and back vents on low power.", "A louder fan in big games is normal. Hot and loud all the time is not."], "src": ["PlayStation Support: PS5 console noise", "https://www.playstation.com/en-us/support/hardware/ps5-console-noise/"], "i": "Needs a cleaning (dusty or overheating)"}, {"q": "Fan is loud even on the home screen", "t": "Sounds like a dusty or worn fan", "c": "Dust on the fan blades makes it spin harder and louder. A fan that rattles or grinds may be failing.", "s": ["Give it space on every side and keep the vents clear.", "Unplug it and vacuum the vents on low power.", "Update the system software in Settings > System > System Software."], "src": ["PlayStation Support: PS5 console noise", "https://www.playstation.com/en-us/support/hardware/ps5-console-noise/"], "i": "Needs a cleaning (dusty or overheating)"}, {"q": "Won't turn on at all", "t": "Sounds like a power problem", "c": "The cause is the outlet, the cable, or the power supply inside the console.", "s": ["Plug it straight into a wall outlet, not a power strip.", "Push the power cable firmly into the back of the console.", "Unplug it for 60 seconds, plug it back in, and press the power button.", "If no light comes on at all, the problem is inside."], "src": ["PlayStation Support: PS5 hardware", "https://www.playstation.com/en-us/support/hardware/ps5/"], "i": "Won't turn on"}, {"q": "Turns on, but the TV shows no picture", "t": "Sounds like a video or HDMI problem", "c": "It could be a video setting, the HDMI cable, or the HDMI port.", "s": ["Try a different HDMI cable and a different input on the TV.", "Make sure the TV is set to the right input.", "Start Safe Mode: turn the PS5 off, then hold the power button until the second beep, about 7 seconds.", "Connect the controller with a USB cable, press the PS button, and choose Change Video Output.", "Still black? The HDMI port may be damaged. I can't fix ports right now, but tap below to see shops that can."], "src": ["PlayStation Support: Safe Mode", "https://www.playstation.com/en-us/support/hardware/safe-mode-playstation/"], "i": "No picture on the TV (HDMI)"}, {"q": "Freezes, crashes, or turns off by itself", "t": "Sounds like heat or a software glitch", "c": "Heat causes most random shutdowns. Corrupted data or a failing part causes the rest.", "s": ["Update the system software.", "Start Safe Mode (turn it off, hold power until the second beep) and choose Rebuild Database. Your games and saves stay.", "Give it space on every side so it can cool."], "src": ["PlayStation Support: Safe Mode", "https://www.playstation.com/en-us/support/hardware/safe-mode-playstation/"], "i": "Needs a cleaning (dusty or overheating)"}, {"q": "Disc won't read or won't come out", "t": "Sounds like a disc or drive problem", "c": "A dirty disc, a software glitch, or a worn disc drive. The Digital Edition has no disc drive.", "s": ["Try a different disc. Wipe discs from the center outward.", "Update the system software.", "Fully turn the console off (not Rest Mode), then turn it back on."], "src": ["PlayStation Support: PS5 hardware", "https://www.playstation.com/en-us/support/hardware/ps5/"], "i": "Disc drive problem"}], "console-xbox": [{"q": "Gets hot, loud, or shuts off during games", "t": "Sounds like dust buildup", "c": "Dust blocks the airflow, so the console runs hot.", "s": ["Leave space on every side. A Series X needs extra room above it.", "Keep it off carpet, out of closed cabinets, and don't stack things on top.", "Unplug it, then wipe or vacuum the vents on low power."], "src": ["Xbox Support", "https://support.xbox.com/en-US/"], "i": "Needs a cleaning (dusty or overheating)"}, {"q": "Fan is loud even on the home screen", "t": "Sounds like a dusty or worn fan", "c": "Dust on the fan makes it spin harder and louder. A rattle or grind may mean the fan is failing.", "s": ["Give it space and keep the vents clear.", "Unplug it and clean the vents.", "Check for updates in Settings > System > Updates."], "src": ["Xbox Support", "https://support.xbox.com/en-US/"], "i": "Needs a cleaning (dusty or overheating)"}, {"q": "Won't turn on at all", "t": "Sounds like a power problem", "c": "The cause is the outlet, the cable, or the power supply inside the console.", "s": ["Plug it straight into a wall outlet, not a power strip.", "Push the power cable firmly into the back.", "Unplug it for 10 seconds, plug it back in, and press the power button.", "No light and no sound at all usually means the power supply inside."], "src": ["Xbox Support", "https://support.xbox.com/en-US/"], "i": "Won't turn on"}, {"q": "Turns on, but the TV shows no picture", "t": "Sounds like a video or HDMI problem", "c": "It could be a display setting, the HDMI cable, or the HDMI port.", "s": ["Try a different HDMI cable and a different input on the TV.", "Reset the display: with the console off, hold Power and Eject (Series S: Power and Pair) until you hear a second beep, about 10 seconds.", "It starts in low resolution. Then set your TV settings again in Settings > General > TV & display options.", "Still black? The HDMI port may be damaged. I can't fix ports right now, but tap below to see shops that can."], "src": ["Xbox Support", "https://support.xbox.com/en-US/"], "i": "No picture on the TV (HDMI)"}, {"q": "Freezes, crashes, or turns off by itself", "t": "Sounds like heat or a software glitch", "c": "Heat causes most random shutdowns. A stuck update or a failing part causes the rest.", "s": ["Hold the power button on the console for 10 seconds until it turns off.", "Unplug it for 10 seconds, then turn it back on.", "Check for updates in Settings > System > Updates.", "Give it space so it can cool."], "src": ["Xbox Support", "https://support.xbox.com/en-US/"], "i": "Needs a cleaning (dusty or overheating)"}, {"q": "Disc won't read or won't come out", "t": "Sounds like a disc or drive problem", "c": "A dirty disc, a software glitch, or a worn drive. The Series S has no disc drive.", "s": ["Try a different disc. Wipe discs from the center outward.", "Hold the console power button for 10 seconds, unplug for 10 seconds, then turn it on.", "Check for updates."], "src": ["Xbox Support", "https://support.xbox.com/en-US/"], "i": "Disc drive problem"}], "pad-ps": [{"q": "Moves on its own (stick drift)", "t": "Sounds like stick drift", "c": "The stick sensors wear out over time. It's very common after a year or two of use.", "s": ["Turn off the PS5 and unplug the controller.", "Press the reset button in the small hole next to the Sony logo on the back with a pin for at least 5 seconds.", "Connect it with a USB cable and press the PS button.", "Update the PS5 system software.", "Still drifting? It needs a hands-on check. Text me and I'll tell you if a cleaning can fix it."], "src": ["PlayStation Support: DualSense troubleshooting", "https://www.playstation.com/en-us/support/hardware/troubleshoot-dualsense/"], "i": "Stick drift"}, {"q": "A button, trigger, or bumper is sticky or not working", "t": "Sounds like a worn or dirty button", "c": "Dirt, a spill, or a worn part under the button.", "s": ["Reset the controller with the button on the back (hold 5 seconds with a pin).", "Connect with USB and press the PS button.", "Sticky after a spill? Stop using it. Liquid keeps spreading inside."], "src": ["PlayStation Support: DualSense troubleshooting", "https://www.playstation.com/en-us/support/hardware/troubleshoot-dualsense/"], "i": "Bumper or trigger not working"}, {"q": "Won't connect to the PS5", "t": "Sounds like a pairing problem", "c": "Usually fixed by a reset. If not, it can be the charging port or the board.", "s": ["Reset the controller with the button on the back (hold 5 seconds).", "Connect it with a USB cable that carries data, then press the PS button.", "Try a different USB cable."], "src": ["PlayStation Support: DualSense troubleshooting", "https://www.playstation.com/en-us/support/hardware/troubleshoot-dualsense/"], "i": "Won't connect or pair"}, {"q": "Won't charge", "t": "Sounds like a cable, port, or battery problem", "c": "Often the cable. If the light never comes on, it can be the charging port or the battery.", "s": ["Try a different USB cable and a different USB port.", "Charge it for at least an hour.", "Reset the controller with the button on the back."], "src": ["PlayStation Support: DualSense troubleshooting", "https://www.playstation.com/en-us/support/hardware/troubleshoot-dualsense/"], "i": "Won't charge"}, {"q": "Battery dies really fast", "t": "Sounds like a worn battery", "c": "DualSense batteries lose capacity over time. A few hours of play is normal. Under an hour usually means a worn battery.", "s": ["Lower the controller speaker volume, vibration, and light brightness in Settings > Accessories > Controllers.", "Update the PS5 system software.", "Still dying fast? The battery needs replacing."], "src": ["PlayStation Support: DualSense troubleshooting", "https://www.playstation.com/en-us/support/hardware/troubleshoot-dualsense/"], "i": "Battery dies fast"}], "pad-xbox": [{"q": "Moves on its own (stick drift)", "t": "Sounds like stick drift", "c": "The stick sensors wear out over time. Very common on older controllers.", "s": ["Hold the Xbox button on the controller for 5 to 10 seconds to turn it off, then turn it back on.", "Update the controller in Settings > Devices & connections > Accessories.", "Put in fresh batteries. Low batteries cause odd input.", "Still drifting? It needs a hands-on check. Text me and I'll tell you if a cleaning can fix it."], "src": ["Xbox Support", "https://support.xbox.com/en-US/"], "i": "Stick drift"}, {"q": "A button, trigger, or bumper is sticky or not working", "t": "Sounds like a worn bumper or button", "c": "Mushy or dead bumpers (LB or RB) are a very common Xbox controller wear problem.", "s": ["Update the controller in Settings > Devices & connections > Accessories.", "Turn it off and on again.", "Mushy or clicky bumper that won't press? That's a worn part."], "src": ["Xbox Support", "https://support.xbox.com/en-US/"], "i": "Bumper or trigger not working"}, {"q": "Won't connect to the Xbox", "t": "Sounds like a pairing problem", "c": "Usually batteries or pairing.", "s": ["Put in fresh batteries.", "Press the pair button on the console, then hold the pair button on the controller until the Xbox button flashes fast.", "Or connect it with a USB-C cable."], "src": ["Xbox Support", "https://support.xbox.com/en-US/"], "i": "Won't connect or pair"}, {"q": "Won't charge or keeps dying", "t": "Sounds like a battery or contact problem", "c": "Worn rechargeable packs or dirty battery contacts.", "s": ["Try fresh AA batteries to rule out the battery pack.", "Check the battery contacts for dirt or corrosion.", "Using a USB-C cable? Try a different cable."], "src": ["Xbox Support", "https://support.xbox.com/en-US/"], "i": "Battery dies fast"}]};
+  var DIAG={"console-ps": [{"q": "Gets hot, loud, or shuts off during games", "t": "Sounds like dust buildup", "c": "Dust blocks the airflow, so the console runs hot. This is the most common PS5 problem.", "s": ["Leave about 4 inches (10 cm) of space on every side.", "Keep it off carpet and out of closed cabinets.", "Unplug it, then vacuum the side and back vents on low power.", "A louder fan in big games is normal. Hot and loud all the time is not."], "src": ["PlayStation Support: PS5 console noise", "https://www.playstation.com/en-us/support/hardware/ps5-console-noise/"], "i": "Needs a cleaning (dusty or overheating)"}, {"q": "Fan is loud even on the home screen", "t": "Sounds like a dusty or worn fan", "c": "Dust on the fan blades makes it spin harder and louder. A fan that rattles or grinds may be failing.", "s": ["Give it space on every side and keep the vents clear.", "Unplug it and vacuum the vents on low power.", "Update the system software in Settings > System > System Software."], "src": ["PlayStation Support: PS5 console noise", "https://www.playstation.com/en-us/support/hardware/ps5-console-noise/"], "i": "Needs a cleaning (dusty or overheating)"}, {"q": "Won't turn on at all", "t": "Sounds like a power problem", "c": "The cause is the outlet, the cable, or the power supply inside the console.", "s": ["Plug it straight into a wall outlet, not a power strip.", "Push the power cable firmly into the back of the console.", "Unplug it for 60 seconds, plug it back in, and press the power button.", "If no light comes on at all, the problem is inside."], "src": ["PlayStation Support: PS5 hardware", "https://www.playstation.com/en-us/support/hardware/ps5/"], "i": "Won't turn on"}, {"q": "Turns on, but the TV shows no picture", "t": "Sounds like a video or HDMI problem", "c": "It could be a video setting, the HDMI cable, or the HDMI port.", "s": ["Try a different HDMI cable and a different input on the TV.", "Make sure the TV is set to the right input.", "Start Safe Mode: turn the PS5 off, then hold the power button until the second beep, about 7 seconds.", "Connect the controller with a USB cable, press the PS button, and choose Change Video Output.", "Still black? The HDMI port may be damaged. I can't fix ports right now, but tap below to see shops that can."], "src": ["PlayStation Support: Safe Mode", "https://www.playstation.com/en-us/support/hardware/safe-mode-playstation/"], "i": "No picture on the TV (HDMI)"}, {"q": "Freezes, crashes, or turns off by itself", "t": "Sounds like heat or a software glitch", "c": "Heat causes most random shutdowns. Corrupted data or a failing part causes the rest.", "s": ["Update the system software.", "Start Safe Mode (turn it off, hold power until the second beep) and choose Rebuild Database. Your games and saves stay.", "Give it space on every side so it can cool."], "src": ["PlayStation Support: Safe Mode", "https://www.playstation.com/en-us/support/hardware/safe-mode-playstation/"], "i": "Needs a cleaning (dusty or overheating)"}, {"q": "Disc won't read or won't come out", "t": "Sounds like a disc or drive problem", "c": "A dirty disc, a software glitch, or a worn disc drive. The Digital Edition has no disc drive.", "s": ["Try a different disc. Wipe discs from the center outward.", "Update the system software.", "Fully turn the console off (not Rest Mode), then turn it back on."], "src": ["PlayStation Support: PS5 hardware", "https://www.playstation.com/en-us/support/hardware/ps5/"], "i": "Disc drive problem"}], "console-xbox": [{"q": "Gets hot, loud, or shuts off during games", "t": "Sounds like dust buildup", "c": "Dust blocks the airflow, so the console runs hot.", "s": ["Leave space on every side. A Series X needs extra room above it.", "Keep it off carpet, out of closed cabinets, and don't stack things on top.", "Unplug it, then wipe or vacuum the vents on low power."], "src": ["Xbox Support", "https://support.xbox.com/en-US/"], "i": "Needs a cleaning (dusty or overheating)"}, {"q": "Fan is loud even on the home screen", "t": "Sounds like a dusty or worn fan", "c": "Dust on the fan makes it spin harder and louder. A rattle or grind may mean the fan is failing.", "s": ["Give it space and keep the vents clear.", "Unplug it and clean the vents.", "Check for updates in Settings > System > Updates."], "src": ["Xbox Support", "https://support.xbox.com/en-US/"], "i": "Needs a cleaning (dusty or overheating)"}, {"q": "Won't turn on at all", "t": "Sounds like a power problem", "c": "The cause is the outlet, the cable, or the power supply inside the console.", "s": ["Plug it straight into a wall outlet, not a power strip.", "Push the power cable firmly into the back.", "Unplug it for 10 seconds, plug it back in, and press the power button.", "No light and no sound at all usually means the power supply inside."], "src": ["Xbox Support", "https://support.xbox.com/en-US/"], "i": "Won't turn on"}, {"q": "Turns on, but the TV shows no picture", "t": "Sounds like a video or HDMI problem", "c": "It could be a display setting, the HDMI cable, or the HDMI port.", "s": ["Try a different HDMI cable and a different input on the TV.", "Reset the display: with the console off, hold Power and Eject (Series S: Power and Pair) until you hear a second beep, about 10 seconds.", "It starts in low resolution. Then set your TV settings again in Settings > General > TV & display options.", "Still black? The HDMI port may be damaged. I can't fix ports right now, but tap below to see shops that can."], "src": ["Xbox Support", "https://support.xbox.com/en-US/"], "i": "No picture on the TV (HDMI)"}, {"q": "Freezes, crashes, or turns off by itself", "t": "Sounds like heat or a software glitch", "c": "Heat causes most random shutdowns. A stuck update or a failing part causes the rest.", "s": ["Hold the power button on the console for 10 seconds until it turns off.", "Unplug it for 10 seconds, then turn it back on.", "Check for updates in Settings > System > Updates.", "Give it space so it can cool."], "src": ["Xbox Support", "https://support.xbox.com/en-US/"], "i": "Needs a cleaning (dusty or overheating)"}, {"q": "Disc won't read or won't come out", "t": "Sounds like a disc or drive problem", "c": "A dirty disc, a software glitch, or a worn drive. The Series S has no disc drive.", "s": ["Try a different disc. Wipe discs from the center outward.", "Hold the console power button for 10 seconds, unplug for 10 seconds, then turn it on.", "Check for updates."], "src": ["Xbox Support", "https://support.xbox.com/en-US/"], "i": "Disc drive problem"}], "pad-ps": [{"q": "Moves on its own (stick drift)", "t": "Sounds like stick drift", "c": "The stick sensors wear out over time. It's very common after a year or two of use.", "s": ["Turn off the PS5 and unplug the controller.", "Press the reset button in the small hole next to the Sony logo on the back with a pin for at least 5 seconds.", "Connect it with a USB cable and press the PS button.", "Update the PS5 system software.", "Still drifting? It needs a hands-on check. Text me and I'll tell you if a cleaning can fix it."], "src": ["PlayStation Support: DualSense troubleshooting", "https://www.playstation.com/en-us/support/hardware/troubleshoot-dualsense/"], "i": "Stick drift"}, {"q": "A button, trigger, or bumper is sticky or not working", "t": "Sounds like a worn or dirty button", "c": "Dirt, a spill, or a worn part under the button.", "s": ["Reset the controller with the button on the back (hold 5 seconds with a pin).", "Connect with USB and press the PS button.", "Sticky after a spill? Stop using it. Liquid keeps spreading inside."], "src": ["PlayStation Support: DualSense troubleshooting", "https://www.playstation.com/en-us/support/hardware/troubleshoot-dualsense/"], "i": "Bumper or trigger not working"}, {"q": "Won't connect to the PS5", "t": "Sounds like a pairing problem", "c": "Usually fixed by a reset. If not, it can be the charging port or the board.", "s": ["Reset the controller with the button on the back (hold 5 seconds).", "Connect it with a USB cable that carries data, then press the PS button.", "Try a different USB cable."], "src": ["PlayStation Support: DualSense troubleshooting", "https://www.playstation.com/en-us/support/hardware/troubleshoot-dualsense/"], "i": "Won't connect or pair"}, {"q": "Won't charge", "t": "Sounds like a cable, port, or battery problem", "c": "Often the cable. If the light never comes on, it can be the charging port or the battery.", "s": ["Try a different USB cable and a different USB port.", "Charge it for at least an hour.", "Reset the controller with the button on the back."], "src": ["PlayStation Support: DualSense troubleshooting", "https://www.playstation.com/en-us/support/hardware/troubleshoot-dualsense/"], "i": "Won't charge"}, {"q": "Battery dies really fast", "t": "Sounds like a worn battery", "c": "DualSense batteries lose capacity over time. A few hours of play is normal. Under an hour usually means a worn battery.", "s": ["Lower the controller speaker volume, vibration, and light brightness in Settings > Accessories > Controllers.", "Update the PS5 system software.", "Still dying fast? The battery needs replacing."], "src": ["PlayStation Support: DualSense troubleshooting", "https://www.playstation.com/en-us/support/hardware/troubleshoot-dualsense/"], "i": "Battery dies fast"}], "pad-xbox": [{"q": "Moves on its own (stick drift)", "t": "Sounds like stick drift", "c": "The stick sensors wear out over time. Very common on older controllers.", "s": ["Hold the Xbox button on the controller for 5 to 10 seconds to turn it off, then turn it back on.", "Update the controller in Settings > Devices & connections > Accessories.", "Put in fresh batteries. Low batteries cause odd input.", "Still drifting? It needs a hands-on check. Text me and I'll tell you if a cleaning can fix it."], "src": ["Xbox Support", "https://support.xbox.com/en-US/"], "i": "Stick drift"}, {"q": "A button, trigger, or bumper is sticky or not working", "t": "Sounds like a worn bumper or button", "c": "Mushy or dead bumpers (LB or RB) are a very common Xbox controller wear problem.", "s": ["Update the controller in Settings > Devices & connections > Accessories.", "Turn it off and on again.", "Mushy or clicky bumper that won't press? That's a worn part."], "src": ["Xbox Support", "https://support.xbox.com/en-US/"], "i": "Bumper or trigger not working"}, {"q": "Won't connect to the Xbox", "t": "Sounds like a pairing problem", "c": "Usually batteries or pairing.", "s": ["Put in fresh batteries.", "Press the pair button on the console, then hold the pair button on the controller until the Xbox button flashes fast.", "Or connect it with a USB cable."], "src": ["Xbox Support", "https://support.xbox.com/en-US/"], "i": "Won't connect or pair"}, {"q": "Won't charge or keeps dying", "t": "Sounds like a battery or contact problem", "c": "Worn rechargeable packs or dirty battery contacts.", "s": ["Try fresh AA batteries to rule out the battery pack.", "Check the battery contacts for dirt or corrosion.", "Using a USB cable? Try a different cable."], "src": ["Xbox Support", "https://support.xbox.com/en-US/"], "i": "Battery dies fast"}]};
   var DIAG_OF={"ps5":"console-ps","xbox":"console-xbox","dualsense":"pad-ps","xbox-pad":"pad-xbox"};
   var DEVICES={
     'ps5':{name:'PlayStation',ph:'Example: PS4 Pro',issues:CONSOLE_ISSUES,help:'playstation',models:[['PS5 (original)','PS5'],['PS5 Slim','PS5 Slim'],['PS5 Pro','PS5 Pro'],['PS4','PS4'],['PS3','PS3'],['PS2','PS2']]},
@@ -1460,7 +1466,7 @@ document.addEventListener('click',function(e){
   function estText(issue){
     var m=modelOpts.querySelector('input:checked'), kind=m?m.dataset.kind:'', e=EST[issue], v=null;
     var con=currentKey==='ps5'||currentKey==='xbox';
-    if(m&&m.value==='other'&&!con) v=null;
+    if(m&&m.value==='other'&&!con&&issue==='Battery dies fast') v=null;
     else if(e){ if(e.c&&(currentKey==='ps5'||currentKey==='xbox')) v=e.c; else if(e.p&&(currentKey==='dualsense'||currentKey==='xbox-pad')&&kind!=='edge'&&kind!=='elite') v=e.p; else if(e.x&&currentKey==='xbox-pad'&&kind!=='elite') v=e.x; else if(e.ps&&currentKey==='dualsense'&&kind!=='edge') v=e.ps; }
     if(PAUSED[issue]) return '<b>Paused right now.</b> I only do cleanings for now.';
     return v?'<b>Estimated price: '+v+'.</b> It can change once I see it, and you approve the exact price before any work.':'<b>About the price:</b> I\'ll give you a price once I see it. Quotes are free.';
@@ -1504,7 +1510,7 @@ document.addEventListener('click',function(e){
   }
   /* Repair pages link to /#quote-ps5 etc. to open that device's quote form */
   (function(){ var m=location.hash.match(/^#quote-(ps5|xbox|dualsense|xbox-pad)$/); if(!m) return;
-    window.addEventListener('load',function(){ var fx=document.getElementById('fix'); if(fx) fx.scrollIntoView(); openDevice(m[1],document.querySelector('[data-device="'+m[1]+'"]')); }); })();
+    document.addEventListener('DOMContentLoaded',function(){ var fx=document.getElementById('fix'); if(fx) fx.scrollIntoView(); openDevice(m[1],document.querySelector('[data-device="'+m[1]+'"]')); }); })();
   /* Tapping a card moves on by itself. Keyboard users press Next. */
   var tapped=false, preSel=null, diagKeep=null;
   [modelOpts,opts].forEach(function(b){
@@ -1560,7 +1566,7 @@ document.addEventListener('click',function(e){
   window.lamiOpenPause=openPause;
   document.getElementById('pauseBack').addEventListener('click',function(){
     var fs=pauseFromSearch; pause.close();
-    if(fs){ var pr=document.getElementById('prices'); if(pr) pr.scrollIntoView({block:'start'}); return; }
+    if(fs){ var pr=document.getElementById('prices'); if(pr) { pr.scrollIntoView({block:'start'}); var ph=pr.querySelector('h2')||pr; ph.setAttribute('tabindex','-1'); ph.focus({preventScroll:true}); } return; }
     if(dlg.open&&form.hidden){ diagRes.hidden=true; diagList.hidden=true; result.hidden=true; form.hidden=false; showStep(STEPS.indexOf('issue')); }
     var c=opts.querySelector('input[value="Needs a cleaning (dusty or overheating)"],input[value="Stick drift"]');
     if(c&&dlg.open){ c.checked=true; liveEst(); fixed(issueSet); otherBox.hidden=true; c.focus(); }
@@ -1589,7 +1595,7 @@ document.addEventListener('click',function(e){
     var m=pickedModel(), kind=m?m.dataset.kind:'', pad=currentKey==='dualsense'||currentKey==='xbox-pad', time=pad?'often same day':'usually 1 to 2 days', v='';
     if(PAUSED[issue]) return PAUSED[issue]==='hdmi'?'Not offered right now &middot; see shops that do it':'Paused right now &middot; see shops that do it';
     if(issue==='Other') return 'Price after I see it &middot; no soldering jobs right now';
-    if(pad&&m&&m.value==='other') return 'Price after I see it';
+    if(pad&&m&&m.value==='other'&&issue==='Battery dies fast') return 'Price after I see it';
     if(issue==='Needs a cleaning (dusty or overheating)'&&!pad) v='$60';
     else if(issue==='Stick drift'&&pad&&kind!=='edge'&&kind!=='elite') return '<b>From $30</b> &middot; cleaning only for now';
     else if(issue==='Bumper or trigger not working'&&((currentKey==='xbox-pad'&&kind!=='elite')||(currentKey==='dualsense'&&kind!=='edge'))) v='$25';
@@ -1611,13 +1617,13 @@ document.addEventListener('click',function(e){
     qStepTxt.textContent='Step '+(i+1)+' of '+n;
     qBar.innerHTML=''; for(var k=0;k<n;k++){ var sp=document.createElement('span'); if(k<=i) sp.className='on'; qBar.appendChild(sp); }
     qBack.hidden=i===0; qNext.textContent=i===n-1?'Get my quote':'Next';
-    if(name==='issue') refreshCards();
+    if(name==='issue'){ refreshCards(); var pm=pickedModel(); if(diagCta) diagCta.hidden=!!current.other||!!(pm&&/^(PS[234]|Xbox 360)$/.test(pm.value)); } /* the self-check steps are for newer consoles */
     if(name==='price') renderPrice();
     clearErrs(); dlgBox.scrollTop=0;
     var f=null;
     if(name==='issue'&&current.other) f=otherText;
     else { var st=form.querySelector('.qstep[data-step="'+name+'"]'); f=st.querySelector('legend:not([hidden]),.qh'); }
-    if(f) f.focus({preventScroll:true});
+    if(f){ f.focus({preventScroll:true}); if(f.scrollIntoView&&f.getBoundingClientRect().bottom>window.innerHeight) f.scrollIntoView({block:'center'}); }
     track('quote_step',{device:current.name,step:name});
   }
   function stepErrors(name){
@@ -1625,11 +1631,11 @@ document.addEventListener('click',function(e){
     if(name==='model'){
       if(!pickedModel()) errs.push(['Pick your model, or choose "Other or not sure."',modelBox]);
     } else if(name==='issue'){
-      if(current.other){ if(otherText.value.trim().length<3) errs.push(['Tell me what the device is and what\'s wrong with it.',otherText]); }
+      if(current.other){ if(trimEnd(otherText.value).length<3) errs.push(['Tell me what the device is and what\'s wrong with it.',otherText]); }
       else { var pick=opts.querySelector('input:checked');
         if(!pick) errs.push(['Pick the problem that matches best, or choose "Something else."',issueSet]);
         else if(PAUSED[pick.value]) errs.push(['That repair is paused right now. Pick a different problem, or "Something else."',issueSet]);
-        else if(pick.value==='Other'&&otherText.value.trim().length<3) errs.push(['You picked "Something else." Add a few words about what happened.',otherText]); }
+        else if(pick.value==='Other'&&trimEnd(otherText.value).length<3) errs.push(['You picked "Something else." Add a few words about what happened.',otherText]); }
     }
     return errs;
   }
@@ -1661,8 +1667,8 @@ document.addEventListener('click',function(e){
   var WHEN={today:'today',tomorrow:'tomorrow',weekend:'this weekend',any:'any day and time works'};
   function trimEnd(v){ return v.trim().replace(/[\s.!?,;:]+$/,''); }
   function handoff(){
-    var w=form.querySelector('input[name="hoWhen"]:checked'), t=hoTown.value.trim(), out=' Handoff: let\'s meet at a public spot.';
-    if(t) out+=' I\'m in '+trimEnd(t)+'.';
+    var w=form.querySelector('input[name="hoWhen"]:checked'), t=trimEnd(hoTown.value), out=' Handoff: let\'s meet at a public spot.';
+    if(t) out+=' I\'m in '+t+'.';
     out+=' Timing: '+(w?WHEN[w.value]:'flexible, let\'s set it by text')+'.';
     return out;
   }
@@ -1691,6 +1697,7 @@ document.addEventListener('click',function(e){
     src.appendChild(document.createTextNode('Source: '));
     var a=document.createElement('a'); a.href=d.src[1]; a.target='_blank'; a.rel='noopener'; a.textContent=d.src[0]+' (opens in a new tab)'; src.appendChild(a);
     document.getElementById('diagText').textContent=PAUSED[d.i]?'See shops that can fix it':'Still not fixed? Text me';
+    document.getElementById('diagWarn').hidden=currentKey!=='ps5'&&currentKey!=='xbox';
     diagList.hidden=true; diagRes.hidden=false; document.getElementById('diagTitle').focus();
     track('diag_result',{device:current.name,symptom:d.q});
   }
@@ -1708,15 +1715,16 @@ document.addEventListener('click',function(e){
   });
   document.getElementById('backBtn').addEventListener('click',function(){ result.hidden=true; form.hidden=false; showStep(current.other||diagKeep||opts.querySelector('input:checked')?STEPS.length-1:STEPS.indexOf('issue')); });
   document.getElementById('copyMsg').addEventListener('click',function(){
-    var b=this, old=b.textContent;
+    var b=this, old=b.dataset.label||(b.dataset.label=b.textContent);
     function done(ok){ b.textContent=ok?'Copied':'Select the message above'; if(!ok){msgText.select();} setTimeout(function(){b.textContent=old},1800); }
     try{ navigator.clipboard.writeText(msgText.value).then(function(){done(true)},function(){done(false)}); }catch(x){ done(false); }
   });
+  var lastTap=0; document.addEventListener('click',function(){ lastTap=Date.now(); });
   [dlg,water,pause].forEach(function(d){
     d.querySelectorAll('[data-close]').forEach(function(b){ b.addEventListener('click',function(){ d.close(); }); });
-    /* Only a press that starts on the backdrop closes it, so dragging to select text doesn't */
+    /* Only a fresh press that starts on the backdrop closes it: not a drag, not the second half of a double-click. Typed text also keeps the form open. */
     var down=null; d.addEventListener('pointerdown',function(e){ down=e.target; });
-    d.addEventListener('click',function(e){ if(e.target===d&&down===d) d.close(); });
+    d.addEventListener('click',function(e){ if(e.target===d&&down===d&&Date.now()-lastTap>500&&!(d===dlg&&!form.hidden&&(otherText.value+modelOther.value+hoTown.value).trim())) d.close(); });
   });
   dlg.addEventListener('close',function(){ if(opener&&opener.focus) opener.focus(); });
   document.querySelectorAll('.dev-card').forEach(function(b){ b.addEventListener('click',function(){ openDevice(b.dataset.device,b); }); });
@@ -1729,12 +1737,13 @@ document.addEventListener('click',function(e){
     {label:'PS4 cleaning',note:'Console',dev:'ps5',model:'PS4',k:['ps4','ps4 pro','ps4 slim','playstation 4']},
     {label:'PS3 cleaning',note:'Console',dev:'ps5',model:'PS3',k:['ps3','playstation 3']},
     {label:'PS2 cleaning',note:'Console',dev:'ps5',model:'PS2',k:['ps2','playstation 2']},
+    {label:'Xbox cleaning',note:'Console',dev:'xbox',k:['xbox','xbox repair','xbox console','microsoft']},
     {label:'Xbox One cleaning',note:'Console',dev:'xbox',model:'Xbox One',k:['xbox one','xbox one s','xbox one x','xbox one console']},
     {label:'Xbox 360 cleaning',note:'Console',dev:'xbox',model:'Xbox 360',k:['xbox 360','360']},
-    {label:'Xbox Series X',note:'Console',dev:'xbox',model:'Xbox Series X',k:['xbox series x','series x','xbox x','xsx','xbox','xbox repair','microsoft']},
+    {label:'Xbox Series X',note:'Console',dev:'xbox',model:'Xbox Series X',k:['xbox series x','series x','xbox x','xsx']},
     {label:'Xbox Series S',note:'Console',dev:'xbox',model:'Xbox Series S',k:['xbox series s','series s','xbox s','xss']},
     {label:'PS5 DualSense controller',note:'Controller',dev:'dualsense',k:['dualsense','dual sense','ps5 controller','playstation controller','ps controller','edge','dualsense edge','ps4 controller','ps3 controller','dualshock']},
-    {label:'Xbox controller',note:'Controller',dev:'xbox-pad',k:['xbox controller','xbox one controller','xbox 360 controller','elite controller','xbox pad']},
+    {label:'Xbox controller',note:'Controller',dev:'xbox-pad',k:['xbox controller','xbox one controller','xbox 360 controller','elite controller','elite series 2','xbox elite','xbox elite series 2','elite','xbox pad']},
     {label:'Controller repair',note:'Controllers',go:'#controllers',k:['controller','controllers','controler','gamepad','joystick','joy stick','analog','thumbstick']},
     {label:'Bumper repair',note:'From $25',go:'#prices',k:['bumper','trigger','rb','lb','button','buttons']},
     {label:'Controller charging or connection',note:'Paused right now',paused:'pad',k:['charging','wont charge','charging port','wont connect','pairing']},
@@ -1754,10 +1763,11 @@ document.addEventListener('click',function(e){
     {label:'Devices for sale',note:'Tested, 30-day guarantee',go:'/shop#for-sale',k:['for sale','buy a ps5','buy ps5','buy xbox','used ps5','used xbox','refurbished','shop','store','buy a controller']},
     {label:'Rules for buying and selling',note:'ID, age, guarantee',go:'/shop#sell',k:['rules','policy','id','photo id','age','18','minor','stolen','serial','guardian']},
     {label:'Sell me your device',note:'Cash or Zelle',go:'/shop#sell',k:['sell','selling','buy','buying','cash','trade','trade in','broken console','sell controller','sell ps5','sell xbox','for parts','laptop','sell laptop','sell phone','sell iphone']},
-    {label:'Where we meet',note:'Public meetups only',go:'#area',k:['area','service area','where','location','near me','north shore','meet','meetup','meet up','pickup','pick up']},
+    {label:'Where we meet',note:'Public meetups only',go:'#area',k:['area','service area','where','location','near me','address','peabody','salem','lynn','danvers','beverly','marblehead','saugus','north shore','meet','meetup','meet up','pickup','pick up']},
     {label:'Questions and guarantee',note:'FAQ',go:'#faq',k:['faq','question','questions','guarantee','warranty','how long','time','payment','pay','zelle','venmo','refund']},
     {label:'Contact',note:'Call, text or email',go:'#contact',k:['contact','call','text','email','email me','phone number','number','reach','message','send message','write','hours','open']},
     {label:'About Sajjad',note:'About',go:'#about',k:['about','owner','who','sajjad']},
+    {label:'Which model do I have?',note:'How to tell',go:'/which-model',k:['which model','what model','what model do i have','model number','which ps5','which xbox','which controller']},
     {label:'Accessibility',note:'Page',go:'/legal#accessibility',k:['accessibility','accessible','screen reader','disability','ada']},
     {label:'Privacy policy',note:'Page',go:'/legal#privacy',k:['privacy','data','cookies','policy','legal']},
     {label:'Terms of Service',note:'Page',go:'/legal#terms',k:['terms','terms of service','tos','conditions','rules','liability','pickup','legal','warranty','guarantee terms']}
@@ -1768,6 +1778,7 @@ document.addEventListener('click',function(e){
     for(i=1;i<=a.length;i++){for(j=1;j<=b.length;j++){d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));}} return d[a.length][b.length]; }
   function score(q,e){
     var nq=norm(q), toks=nq.trim().split(' ').filter(function(x){return x.length>1;}), s=0;
+    if(nq===norm(e.label)) s+=100;
     e.k.forEach(function(k){
       var nk=norm(k), last=toks[toks.length-1]||'';
       if(nq.indexOf(nk)>-1){ s+=nk.trim().length*3; return; }
@@ -1776,11 +1787,14 @@ document.addEventListener('click',function(e){
     });
     return s;
   }
-  function results(q){ if(/^\s*repairs?\s*$/i.test(q)) q='prices'; if(/^\s*screen\s*$/i.test(q)) q='phone'; return IDX.map(function(e){return {e:e,s:score(q,e)};}).filter(function(r){return r.s>0;}).sort(function(a,b){return b.s-a.s;}).slice(0,5).map(function(r){return r.e;}); }
+  var padPaused=IDX.filter(function(e){return e.paused==='pad';})[0];
+  function results(q){ var n=norm(q); if(/ (controll?ers?|dualsense|gamepad) /.test(n)&&/ (charg\w*|connect\w*|pair\w*|turn on) /.test(n)) return [padPaused].concat(rank(q).filter(function(e){return e!==padPaused;})).slice(0,5); return rank(q); }
+  function rank(q){ if(/^\s*repairs?\s*$/i.test(q)) q='prices'; if(/^\s*screen\s*$/i.test(q)) q='phone'; if(/^ xbox( wont work| not working| repair)? $/.test(norm(q))) q='xbox cleaning'; return IDX.map(function(e){return {e:e,s:score(q,e)};}).filter(function(r){return r.s>0;}).sort(function(a,b){return b.s-a.s;}).slice(0,5).map(function(r){return r.e;}); }
   var input=document.getElementById('q'), list=document.getElementById('sugg'), msg=document.getElementById('searchMsg'), sform=document.getElementById('siteSearch');
   function goTo(e){
+    var go=sform.querySelector('button'); if(go) go.focus({preventScroll:true}); /* pop-ups return focus here when they close; the button, so phones don't open the keyboard */
     list.hidden=true;
-    track('site_search',{search_term:input.value.replace(/\S+@\S+/g,'[email]').replace(/\d[\d\s().-]{3,}\d/g,'[number]'),result:e.label});
+    track('site_search',{result:e.label});
     if(e.paused){ openPause(e.paused,true); return; }
     if(e.water){ water.showModal(); document.getElementById('waterBack').textContent='OK'; document.getElementById('waterBack').focus(); return; }
     if(e.dev){ var card=document.querySelector('.dev-card[data-device="'+e.dev+'"]'); if(card){ card.scrollIntoView({block:'center'}); openDevice(e.dev,card,e.model); } return; }
@@ -1803,7 +1817,7 @@ document.addEventListener('click',function(e){
     list.hidden=false; msg.textContent=r.length+(r.length===1?' result':' results')+'. Press Enter for the top one, or Tab to pick one.';
   }
   input.addEventListener('input',render);
-  input.addEventListener('keydown',function(e){ if(e.key==='Escape'){ list.hidden=true; } if(e.key==='ArrowDown'&&!list.hidden){ e.preventDefault(); var a=list.querySelector('a'); if(a) a.focus(); } });
+  input.addEventListener('keydown',function(e){ if(e.key==='Escape'){ list.hidden=true; } if(e.key==='ArrowDown'&&list.hidden) render(); if(e.key==='ArrowDown'&&!list.hidden){ e.preventDefault(); var a=list.querySelector('a'); if(a) a.focus(); } });
   list.addEventListener('keydown',function(e){
     var links=[].slice.call(list.querySelectorAll('a')), i=links.indexOf(document.activeElement);
     if(e.key==='ArrowDown'){ e.preventDefault(); (links[i+1]||links[0]).focus(); }
@@ -1811,6 +1825,8 @@ document.addEventListener('click',function(e){
     if(e.key==='Escape'){ list.hidden=true; input.focus(); }
   });
   document.addEventListener('click',function(e){ if(!sform.contains(e.target)){ list.hidden=true; } });
+  sform.addEventListener('focusout',function(e){ if(e.relatedTarget&&!sform.contains(e.relatedTarget)) list.hidden=true; });
+  input.addEventListener('click',function(){ if(list.hidden) render(); });
   sform.addEventListener('submit',function(e){ e.preventDefault(); var q=input.value.trim(); if(!q) return; var r=results(q); if(r.length) goTo(r[0]); else render(); });
   water.addEventListener('close',function(){ document.getElementById('waterBack').textContent='Pick a different problem'; });
  
@@ -1839,6 +1855,11 @@ document.addEventListener('click',function(e){
     btn.setAttribute('aria-expanded',o?'true':'false'); panel.hidden=!o; hdr.classList.toggle('open',o);
     if(o){ var f=panel.querySelector('a'); if(f) f.focus({preventScroll:true}); } else if(focusBack){ btn.focus({preventScroll:true}); }
   }
+  /* Extra letter spacing or a bigger font can make the bar too wide: wrap it instead of cutting off Menu */
+  var bar=hdr.querySelector('.wrap');
+  function fit(){ hdr.classList.remove('tight'); hdr.classList.toggle('tight',bar.scrollWidth>bar.clientWidth); }
+  fit(); window.addEventListener('resize',fit);
+  if(window.ResizeObserver){ var ro=new ResizeObserver(fit); [].forEach.call(bar.children,function(el){ ro.observe(el); }); }
   btn.addEventListener('click',function(){ setOpen(panel.hidden); });
   panel.addEventListener('click',function(e){ if(e.target.closest('a')) setOpen(false); });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!panel.hidden) setOpen(false,true); });
@@ -1865,7 +1886,7 @@ document.addEventListener('click',function(e){
   });
   var prev=document.getElementById('rvPrev'), next=document.getElementById('rvNext');
   function step(){ var c=track.querySelector('.rv-card'); return c? c.getBoundingClientRect().width+16 : 300; }
-  function upd(){ prev.disabled=track.scrollLeft<=4; next.disabled=track.scrollLeft+track.clientWidth>=track.scrollWidth-4; }
+  function upd(){ prev.setAttribute('aria-disabled',track.scrollLeft<=4); next.setAttribute('aria-disabled',track.scrollLeft+track.clientWidth>=track.scrollWidth-4); }
   prev.addEventListener('click',function(){ track.scrollBy({left:-step(),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}); });
   next.addEventListener('click',function(){ track.scrollBy({left:step(),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}); });
   track.addEventListener('scroll',function(){ window.requestAnimationFrame(upd); },{passive:true});
@@ -1896,7 +1917,9 @@ document.addEventListener('click',function(e){
     open(u?u.searchParams.get('subject'):'',u?u.searchParams.get('body'):'',a);
   });
   d.querySelectorAll('[data-mail-close]').forEach(function(b){ b.addEventListener('click',function(){ d.close(); }); });
-  d.addEventListener('click',function(e){ if(e.target===d) d.close(); });
+  /* Only a fresh press that starts on the backdrop closes it: not a drag, not the second half of a double-click */
+  var down=null, tap=0; document.addEventListener('click',function(){ tap=Date.now(); }); d.addEventListener('pointerdown',function(e){ down=e.target; });
+  d.addEventListener('click',function(e){ if(e.target===d&&down===d&&Date.now()-tap>500) d.close(); });
   /* The message stays out of the link address, because Google Analytics records the address of tapped links */
   d.querySelectorAll('a.mail-opt').forEach(function(a){ a.addEventListener('click',function(e){ if(a.dataset.u){ e.preventDefault(); window.open(a.dataset.u,'_blank','noopener'); } setTimeout(function(){ d.close(); },300); }); });
   d.addEventListener('close',function(){ var t=opener; if(t&&t.closest&&t.closest('#menuPanel')) t=document.getElementById('menuBtn'); if(t&&t.focus) t.focus({preventScroll:true}); });

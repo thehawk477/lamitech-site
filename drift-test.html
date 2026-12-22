@@ -125,7 +125,7 @@ td.p{font-weight:800;color:var(--fg);white-space:nowrap}
 :root{--body:"Geist",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;--display:"Geist",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}
 /* Header and menu: same as the home page */
 header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(11,20,34,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-@media (forced-colors:active){.menu-btn .bars::before,.menu-btn .bars::after,.menu-btn .bars i{background:ButtonText}}
+@media (forced-colors:active){.menu-btn .bars::before,.menu-btn .bars::after,.menu-btn .bars i{background:ButtonText!important}}
 .vh{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .menu-btn{display:inline-flex;align-items:center;gap:8px;font:600 15px var(--body);color:var(--fg);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:9px 14px;min-height:40px;cursor:pointer}
 .menu-btn:hover{border-color:var(--accent)}
@@ -147,6 +147,7 @@ header{overflow-anchor:none}
 @media (min-width:861px){.menu-panel ul{grid-template-columns:repeat(4,minmax(0,1fr))}.menu-panel li.wide{grid-column:span 2}}
 @media (max-width:400px){.brand{font-size:17px;gap:6px}.brand svg{width:28px;height:28px}.menu-btn{padding:9px 11px}.menu-btn .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}header .wrap{gap:10px}}
 @media (prefers-reduced-motion:reduce){header,.menu-btn .bars::before,.menu-btn .bars::after,.menu-btn .bars i{transition:none}}
+header.tight .wrap{flex-wrap:wrap}
 header .wrap{display:flex;align-items:center;gap:20px;padding-block:12px}
 .brand{display:flex;align-items:center;gap:8px;color:var(--fg);text-decoration:none;font:800 20px/1 var(--display);letter-spacing:-.4px;margin-right:auto;white-space:nowrap}
 .brand svg{width:34px;height:34px;flex:none}
@@ -331,6 +332,7 @@ html.locked{overflow:hidden}
     </nav>
   </div>
 </header>
+<noscript><p style="margin:0;padding:12px 20px;text-align:center">The menu and quote form need JavaScript. Call or text <a href="tel:+18572441258" style="color:inherit">(857) 244-1258</a>, or see <a href="/consoles" style="color:inherit">consoles</a>, <a href="/controllers" style="color:inherit">controllers</a> and <a href="/shop" style="color:inherit">buy and sell</a>.</p></noscript>
 <main class="page townp" id="main">
   <p class="eyebrow">Free tool</p>
   <h1>Controller tester and stick drift test.</h1>
@@ -473,6 +475,11 @@ html.locked{overflow:hidden}
     btn.setAttribute('aria-expanded',o?'true':'false'); panel.hidden=!o; hdr.classList.toggle('open',o);
     if(o){ var f=panel.querySelector('a'); if(f) f.focus({preventScroll:true}); } else if(focusBack){ btn.focus({preventScroll:true}); }
   }
+  /* Extra letter spacing or a bigger font can make the bar too wide: wrap it instead of cutting off Menu */
+  var bar=hdr.querySelector('.wrap');
+  function fit(){ hdr.classList.remove('tight'); hdr.classList.toggle('tight',bar.scrollWidth>bar.clientWidth); }
+  fit(); window.addEventListener('resize',fit);
+  if(window.ResizeObserver){ var ro=new ResizeObserver(fit); [].forEach.call(bar.children,function(el){ ro.observe(el); }); }
   btn.addEventListener('click',function(){ setOpen(panel.hidden); });
   panel.addEventListener('click',function(e){ if(e.target.closest('a')) setOpen(false); });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!panel.hidden) setOpen(false,true); });
@@ -504,7 +511,9 @@ html.locked{overflow:hidden}
     open(u?u.searchParams.get('subject'):'',u?u.searchParams.get('body'):'',a);
   });
   d.querySelectorAll('[data-mail-close]').forEach(function(b){ b.addEventListener('click',function(){ d.close(); }); });
-  d.addEventListener('click',function(e){ if(e.target===d) d.close(); });
+  /* Only a fresh press that starts on the backdrop closes it: not a drag, not the second half of a double-click */
+  var down=null, tap=0; document.addEventListener('click',function(){ tap=Date.now(); }); d.addEventListener('pointerdown',function(e){ down=e.target; });
+  d.addEventListener('click',function(e){ if(e.target===d&&down===d&&Date.now()-tap>500) d.close(); });
   /* The message stays out of the link address, because Google Analytics records the address of tapped links */
   d.querySelectorAll('a.mail-opt').forEach(function(a){ a.addEventListener('click',function(e){ if(a.dataset.u){ e.preventDefault(); window.open(a.dataset.u,'_blank','noopener'); } setTimeout(function(){ d.close(); },300); }); });
   d.addEventListener('close',function(){ var t=opener; if(t&&t.closest&&t.closest('#menuPanel')) t=document.getElementById('menuBtn'); if(t&&t.focus) t.focus({preventScroll:true}); });
@@ -545,7 +554,7 @@ html.locked{overflow:hidden}
   var ul=$('dtBtns'), lis=[], tested={}, padBtns=document.querySelectorAll('#dtPad .pb[data-b]');
   var lays=[].slice.call(document.querySelectorAll('#dtPad .lay')), pickBtns=[].slice.call(document.querySelectorAll('#dtPick button'));
   var capsL=document.querySelectorAll('#dtPad .capL'), capsR=document.querySelectorAll('#dtPad .capR');
-  var warned=false, idx=null, demo=false, running=false, fam='', guess=false, picked=false, nBtn=17, state='wait', tStill=0, tMeasure=0, hist=[], samples=[], last='', t0=0;
+  var warned=false, idx=null, demo=false, running=false, fam='', guess=false, picked=false, nBtn=17, state='wait', tStill=0, tMeasure=0, hist=[], samples=[], last='', t0=0, std=true, hasL=true, hasR=true, was=[], raf=0;
   var TXT0=txt.getAttribute('href'), mailA=$('dtMail'), MAIL0=mailA.getAttribute('href');
 
   function say(m,cls){ if(m!==last){status.textContent=m;last=m;} banner.className='dt-banner '+cls; }
@@ -574,27 +583,28 @@ html.locked{overflow:hidden}
     return LABEL[fam]+' connected';
   }
   function layout(f,g,nb){
-    fam=f; guess=!!g; nBtn=nb||(DRAW[f]==='xbox'?17:18);
+    fam=f; guess=!!g; nBtn=nb==null?(DRAW[f]==='xbox'?17:18):nb;
     var d=DRAW[f], xf=XFACE[f];
     lays.forEach(function(el){ el.setAttribute('display',el.getAttribute('data-lay')===d?'inline':'none'); });
     if(xf) for(var i=0;i<4;i++) document.querySelectorAll('#dtPad .xf'+i).forEach(function(t){t.textContent=xf[i];});
     pickBtns.forEach(function(b){ b.setAttribute('aria-pressed',b.getAttribute('data-lay')===d?'true':'false'); });
     which.textContent=caption();
     ul.textContent=''; lis=[];
-    NAMES[f].slice(0,nBtn).forEach(function(name){var li=document.createElement('li');var s=document.createElement('span');s.textContent=name;li.appendChild(s);ul.appendChild(li);lis.push(li);});
+    NAMES[f].slice(0,nBtn).forEach(function(name,i){if(!std) name='Button '+(i+1);var li=document.createElement('li');var s=document.createElement('span');s.textContent=name;li.appendChild(s);ul.appendChild(li);lis.push(li);});
     tested={}; count();
   }
   function count(){ var k=Object.keys(tested).length; $('dtBtnCount').textContent=k+' of '+lis.length+' tested.'; }
   function getPad(){
     if(demo) return null;
-    var ps=navigator.getGamepads?navigator.getGamepads():[];
+    var ps=[]; try{ ps=navigator.getGamepads()||[]; }catch(e){}
+    for(var j=0;j<ps.length;j++){ var on=!!ps[j]&&ps[j].buttons.some(function(b){return b.pressed;}); if(on&&!was[j]) idx=j; was[j]=on; } // follow the pad being pressed
     if(idx!==null&&ps[idx]) return ps[idx];
     for(var i=0;i<ps.length;i++) if(ps[i]){idx=i;return ps[i];}
     idx=null; return null;
   }
   function verdict(side,v){
     var box=$('dtBox'+side); box.classList.remove('ok','slight','bad');
-    if(v==null){$('dtNum'+side).textContent='--';$('dtVer'+side).textContent='Not tested yet';return;}
+    if(v==null){$('dtNum'+side).textContent='--';$('dtVer'+side).textContent=state==='done'?'Can’t read this stick':'Not tested yet';return;}
     $('dtNum'+side).textContent=v.toFixed(2);
     var c=v<=0.05?'ok':v<=0.15?'slight':'bad'; box.classList.add(c);
     $('dtVer'+side).textContent=c==='ok'?'No drift':c==='slight'?'Slight drift':v>0.6?'Severe drift (unless something is pushing the stick)':'Drift';
@@ -609,19 +619,20 @@ html.locked{overflow:hidden}
   function frame(ts){
     var p=getPad(), ax, bt=[];
     if(demo){ ax=demoAxes((ts-t0)/1000); }
-    else if(p){ ax=p.axes; bt=p.buttons; if(which.dataset.id!==p.index+' '+p.id){ which.dataset.id=p.index+' '+p.id; holdT=[]; picked=false; var fg=family(p.id); layout(fg[0],fg[1],Math.max(17,Math.min(NAMES[fg[0]].length,p.buttons.length))); reset(); } }
-    else { reset(); running=false; state='wait'; which.dataset.id=''; picked=false; layout(fam||'ps5'); say('Plug in your controller or connect it by Bluetooth, then press any button on it.','wait'); bar.style.width='0'; return; }
-    var lx=ax[0]||0, ly=ax[1]||0, rx=ax[2]||0, ry=ax[3]||0;
+    else if(p){ ax=p.axes; bt=p.buttons; if(which.dataset.id!==p.index+' '+p.id){ which.dataset.id=p.index+' '+p.id; holdT=[]; picked=false; var fg=family(p.id); std=p.mapping==='standard'; hasL=p.axes.length>1; hasR=std&&p.axes.length>3; layout(fg[0],fg[1],Math.min(NAMES[fg[0]].length,p.buttons.length)); reset(); } }
+    else if(state==='done'){ running=false; which.dataset.id=''; which.textContent='Controller unplugged. These are your last results.'; return; }
+    else { std=hasL=hasR=true; reset(); running=false; state='wait'; which.dataset.id=''; picked=false; layout(fam||'ps5'); say('Plug in your controller or connect it by Bluetooth, then press any button on it.','wait'); bar.style.width='0'; return; }
+    var lx=ax[0]||0, ly=ax[1]||0, rx=hasR&&ax[2]||0, ry=hasR&&ax[3]||0;
     // live picture
     moveCap(capsL,lx,ly); moveCap(capsR,rx,ry);
     $('dtDotL').setAttribute('cx',(lx*100).toFixed(1)); $('dtDotL').setAttribute('cy',(ly*100).toFixed(1));
     $('dtDotR').setAttribute('cx',(rx*100).toFixed(1)); $('dtDotR').setAttribute('cy',(ry*100).toFixed(1));
     var held=false; stuck='';
-    for(var i=0;i<lis.length;i++){ var b=bt[i], on=!!(b&&(b.pressed||b.value>0.5)); if(!on) holdT[i]=0; else { if(!holdT[i]) holdT[i]=ts; if(ts-holdT[i]>STUCK_MS) stuck=NAMES[fam][i]; else held=true; }
+    for(var i=0;i<lis.length;i++){ var b=bt[i], on=!!(b&&(b.pressed||b.value>0.5)); if(!on) holdT[i]=0; else { if(!holdT[i]) holdT[i]=ts; if(ts-holdT[i]>STUCK_MS) stuck=lis[i].textContent; else held=true; }
       if(lis[i]){ lis[i].classList.toggle('on',on); if(on&&!tested[i]){tested[i]=1;lis[i].classList.add('ok');count();} } }
-    padBtns.forEach(function(el){ var b=bt[+el.getAttribute('data-b')]; el.classList.toggle('on',!!(b&&(b.pressed||b.value>0.5))); });
+    padBtns.forEach(function(el){ var b=std&&bt[+el.getAttribute('data-b')]; el.classList.toggle('on',!!(b&&(b.pressed||b.value>0.5))); });
     // is anyone touching it? compare with where the sticks were 150 ms ago
-    hist.push([ts,lx,ly,rx,ry]); while(hist.length&&ts-hist[0][0]>150) hist.shift();
+    hist.push([ts,lx,ly,rx,ry]); while(hist.length>2&&ts-hist[0][0]>150) hist.shift();
     var o=hist[0], moved=Math.max(Math.hypot(lx-o[1],ly-o[2]),Math.hypot(rx-o[3],ry-o[4]));
     if(held||moved>=0.15) tJit=0; else if(moved>0.04&&!tJit) tJit=ts;
     if(!demo&&tJit&&moved>0.04&&ts-tJit>STUCK_MS) jitter=true;
@@ -644,34 +655,36 @@ html.locked{overflow:hidden}
         }
       }
     }
-    requestAnimationFrame(frame);
+    loop();
   }
   function finish(){
     var n=samples.length||1, s=[0,0,0,0]; samples.forEach(function(v){for(var k=0;k<4;k++)s[k]+=v[k];});
     var L=Math.hypot(s[0]/n,s[1]/n), R=Math.hypot(s[2]/n,s[3]/n);
     L=Math.round(L*100)/100; R=Math.round(R*100)/100;
-    verdict('L',L); verdict('R',R); state='done'; again.hidden=false; $('dtNextBtn').hidden=false; bar.style.width='100%';
-    var worst=Math.max(L,R);
-    say((demo?'Example result: ':'Done. ')+(worst<=0.05?'No drift found. Left '+L.toFixed(2)+', right '+R.toFixed(2)+'.':worst<=0.15?'Slight drift. Left '+L.toFixed(2)+', right '+R.toFixed(2)+'. See what’s next below.':'Drift found. Left '+L.toFixed(2)+', right '+R.toFixed(2)+'. See what’s next below.')+(jitter?' A stick is also jumping on its own, which is a sign of a worn or dirty stick.':'')+(stuck?' '+stuck+' looks stuck down.':''),'done');
-    if(!demo){ var dtMsg='Hi, I tested my '+(fam&&!guess&&!picked?LABEL[fam]:'controller')+' on your site. Left stick drift '+L.toFixed(2)+', right stick drift '+R.toFixed(2)+'. '+(jitter?'The stick jumps on its own. ':'')+(stuck?stuck+' looks stuck. ':'')+(worst<=0.05&&!jitter&&!stuck?'The test found no drift, but something still feels off. Can you take a look?':'Can you fix it?'); txt.setAttribute('href','sms:+18572441258?&body='+encodeURIComponent(dtMsg)); mailA.setAttribute('href','mailto:lamitechrepair@gmail.com?subject='+encodeURIComponent('Drift test results')+'&body='+encodeURIComponent(dtMsg)); }
+    state='done'; if(!hasL) L=null; if(!hasR) R=null; verdict('L',L); verdict('R',R); again.hidden=false; $('dtNextBtn').hidden=false; bar.style.width='100%';
+    var worst=Math.max(L,R), lt=L==null?'not readable':L.toFixed(2), rt=R==null?'not readable':R.toFixed(2);
+    say((demo?'Example result: ':'Done. ')+(!hasL&&!hasR?'This browser can’t read sticks on this controller. You can still test the buttons.':worst<=0.05?'No drift found. Left '+lt+', right '+rt+'.':worst<=0.15?'Slight drift. Left '+lt+', right '+rt+'. See what’s next below.':'Drift found. Left '+lt+', right '+rt+'. See what’s next below.')+(jitter?' A stick also moved during the test. If nobody touched it, it may be worn or dirty.':'')+(stuck?' '+stuck+' looks stuck down.':''),'done');
+    if(!demo){ var dtMsg='Hi, I tested my '+(fam&&!guess&&!picked?LABEL[fam]:'controller')+' on your site. Left stick drift '+lt+', right stick drift '+rt+'. '+(jitter?'A stick moved during the test. ':'')+(stuck?stuck+' looks stuck. ':'')+(!hasL&&!hasR?'The test couldn\'t read the sticks. Can you take a look?':worst<=0.05&&!jitter&&!stuck?'The test found no drift, but something still feels off. Can you take a look?':'Can you fix it?'); txt.setAttribute('href','sms:+18572441258?&body='+encodeURIComponent(dtMsg)); mailA.setAttribute('href','mailto:lamitechrepair@gmail.com?subject='+encodeURIComponent('Drift test results')+'&body='+encodeURIComponent(dtMsg)); }
   }
-  function start(){ if(!running){ running=true; t0=performance.now(); requestAnimationFrame(frame); } }
+  function loop(){ cancelAnimationFrame(raf); raf=requestAnimationFrame(frame); }
+  function start(){ if(!running){ running=true; t0=performance.now(); loop(); } }
   window.addEventListener('gamepadconnected',function(e){ if(demo) return; idx=e.gamepad.index; start(); });
   window.addEventListener('gamepaddisconnected',function(e){ if(e.gamepad.index===idx) idx=null; });
-  again.addEventListener('click',function(){ if(demo) t0=performance.now(); reset(); });
+  again.addEventListener('click',function(){ if(demo) t0=performance.now(); status.setAttribute('tabindex','-1'); status.focus({preventScroll:true}); reset(); start(); });
   demoBtn.addEventListener('click',function(){
     demo=!demo; demoBtn.setAttribute('aria-pressed',demo); demoBtn.textContent=demo?'Stop example':'Show an example'; demoNote.hidden=!demo;
-    running=false; idx=null; which.dataset.id=''; picked=false;
-    if(demo){ layout('ps5'); reset(); t0=performance.now(); running=true; requestAnimationFrame(frame); }
+    running=false; idx=null; which.dataset.id=''; picked=false; std=hasL=hasR=true;
+    if(demo){ layout('ps5'); reset(); t0=performance.now(); running=true; loop(); }
     else { reset(); state='wait'; layout('ps5'); setTimeout(function(){ running=false; start(); },30); }
   });
   // "Not your controller? Pick yours" switches the picture and button names
   pickBtns.forEach(function(b){ b.addEventListener('click',function(){
     var f=b.getAttribute('data-lay'); picked=!!getPad()&&!demo;
-    var keep=nBtn; layout(f,false,Math.min(NAMES[f].length,Math.max(17,keep)));
+    var keep=nBtn; var t=tested; layout(f,false,Math.min(NAMES[f].length,keep)); Object.keys(t).forEach(function(i){ if(lis[i]){ tested[i]=1; lis[i].classList.add('ok'); } }); count();
   }); });
+  layout('ps5');
   if(!('getGamepads' in navigator)) say("This browser can't read controllers. Try an up-to-date Chrome, Edge, Firefox or Safari.",'stop');
-  else { layout('ps5'); if(getPad()) start(); }
+  else if(getPad()) start();
 })();
 </script>
 <script>

@@ -81,12 +81,14 @@ h1{font:800 clamp(40px,7vw,68px)/1.02 "Geist",system-ui,sans-serif;letter-spacin
 .toc summary::after{content:"+";float:right;color:var(--muted)}
 .toc[open] summary::after{content:"\2212"}
 .toc ol{list-style:none;margin:0;padding:0 0 0 12px;border-left:1px solid var(--line)}
-.toc li{margin:0}
+.toc li{margin:0;overflow-wrap:anywhere}
+.toc{min-width:0}
+.layout a{overflow-wrap:anywhere}
 .toc a{display:block;color:var(--muted);text-decoration:none;padding:5px 10px;border-radius:6px;line-height:1.35;white-space:normal}
 .toc a:hover{color:var(--fg)}
 .toc a.on{color:var(--accent);font-weight:600}
 @media (min-width:1000px){.toc summary{pointer-events:none}.toc summary::after{display:none}}
-@media (max-width:999px){.layout{grid-template-columns:1fr;gap:12px}.toc{position:static;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:4px 16px 8px}}
+@media (max-width:999px){.layout{grid-template-columns:minmax(0,1fr);gap:12px}.toc{position:static;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:4px 16px 8px}}
 article{max-width:740px}
 article>p:first-child{font-size:19px;color:var(--fg)}
 h2{font:700 26px/1.2 "Geist",system-ui,sans-serif;letter-spacing:-.02em;margin:52px 0 12px;padding-top:4px}
@@ -127,7 +129,7 @@ article h3.glance-h{margin-top:8px}
 :root{--body:"Geist",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;--display:"Geist",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}
 /* Header and menu: same as the home page */
 header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(11,20,34,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-@media (forced-colors:active){.menu-btn .bars::before,.menu-btn .bars::after,.menu-btn .bars i{background:ButtonText}}
+@media (forced-colors:active){.menu-btn .bars::before,.menu-btn .bars::after,.menu-btn .bars i{background:ButtonText!important}}
 .vh{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .menu-btn{display:inline-flex;align-items:center;gap:8px;font:600 15px var(--body);color:var(--fg);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:9px 14px;min-height:40px;cursor:pointer}
 .menu-btn:hover{border-color:var(--accent)}
@@ -149,6 +151,7 @@ header{overflow-anchor:none}
 @media (min-width:861px){.menu-panel ul{grid-template-columns:repeat(4,minmax(0,1fr))}.menu-panel li.wide{grid-column:span 2}}
 @media (max-width:400px){.brand{font-size:17px;gap:6px}.brand svg{width:28px;height:28px}.menu-btn{padding:9px 11px}.menu-btn .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}header .wrap{gap:10px}}
 @media (prefers-reduced-motion:reduce){header,.menu-btn .bars::before,.menu-btn .bars::after,.menu-btn .bars i{transition:none}}
+header.tight .wrap{flex-wrap:wrap}
 header .wrap{display:flex;align-items:center;gap:20px;padding-block:12px}
 .brand{display:flex;align-items:center;gap:8px;color:var(--fg);text-decoration:none;font:800 20px/1 var(--display);letter-spacing:-.4px;margin-right:auto;white-space:nowrap}
 .brand svg{width:34px;height:34px;flex:none}
@@ -267,6 +270,7 @@ html.locked{overflow:hidden}
     </nav>
   </div>
 </header>
+<noscript><p style="margin:0;padding:12px 20px;text-align:center">The menu and quote form need JavaScript. Call or text <a href="tel:+18572441258" style="color:inherit">(857) 244-1258</a>, or see <a href="/consoles" style="color:inherit">consoles</a>, <a href="/controllers" style="color:inherit">controllers</a> and <a href="/shop" style="color:inherit">buy and sell</a>.</p></noscript>
 <main class="page" id="main">
   <div class="hero">
     <p class="eyebrow">Legal</p>
@@ -323,7 +327,7 @@ html.locked{overflow:hidden}
   <ul>
     <li><b>Water or liquid damage.</b> I don't take these jobs right now. Corrosion can keep spreading after a device dries, so these repairs rarely last, and I only take jobs I can stand behind.</li>
     <li>Devices that are banned, locked to someone else's account, or reported stolen.</li>
-    <li>Phone and laptop repair. I buy phones and laptops, but I don't repair them yet. Also services marked "Coming soon", like soldering or board repair (HDMI and charging ports). I don't take these jobs until they're listed with a price.</li>
+    <li>Phone and laptop repair. I buy phones and laptops, but I don't repair them yet. Also anything marked "Paused", "Not offered" or "Coming soon", like soldering or board repair (HDMI and charging ports). I don't take these jobs until they're listed with a price.</li>
     <li>Devices that aren't on my price list, until I've looked at them and told you I can fix them.</li>
     <li>Any job I don't believe I can do reliably. I'll tell you upfront.</li>
   </ul>
@@ -434,7 +438,7 @@ html.locked{overflow:hidden}
 </section>
 <section class="doc" id="privacy" aria-labelledby="privacy-title">
   <h2 class="doc-title" id="privacy-title">Privacy Policy</h2>
-  <p class="updated">Effective December 15, 2026</p>
+  <p class="updated">Effective December 21, 2026</p>
   <h3 class="glance-h" id="privacy-glance">Privacy at a glance.</h3>
 <ul class="glance">
     <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><b>Only what I need.</b><span>Just enough to fix or buy your device.</span></li>
@@ -473,8 +477,8 @@ html.locked{overflow:hidden}
   <h4>Payments</h4>
   <p>I take cash or Zelle. Zelle goes through your bank, and I only see the name and amount your bank shows me. I never ask for, collect or store bank logins, card numbers or Zelle passwords. If someone claiming to be me asks for them, it isn't me.</p>
   <h4>When you use this website</h4>
-  <p>Google Analytics records pages viewed, general location (city), device and browser type, and how you found the site. On the home page it also records when you tap Call, Text, Email, or a link to my Google, Facebook, Yelp or Apple Maps page (and where on the page you tapped it), the device and problem you pick in the quote tool and how far you get through it, which symptom you pick in the self-check, and what you search for and which result you pick. It doesn't record your model, your town, the time you pick, or anything you type in the quote tool. Phone numbers and email addresses typed into the search bar are removed before anything is recorded. Please don't type other personal details there.</p>
-  <div class="eg"><p><b>Example:</b> You search "PS5 overheating". Analytics records that a visitor searched that phrase. It doesn't record your name or number.</p></div>
+  <p>Google Analytics records pages viewed, general location (city), device and browser type, and how you found the site. On the home page it also records when you tap Call, Text, Email, or a link to my Google, Facebook, Yelp or Apple Maps page (and where on the page you tapped it), the device and problem you pick in the quote tool and how far you get through it, which symptom you pick in the self-check, which search result you pick, and in the paused repair pop-up which nearby shop you tap and whether you typed a town (not the town itself). It doesn't record your model, your town, the time you pick, or anything you type in the quote tool. It doesn't record what you type in the search bar either, only the result you pick.</p>
+  <div class="eg"><p><b>Example:</b> You search "PS5 overheating" and pick "Console cleaning". Analytics records that a visitor picked that result. It doesn't record what you typed, your name or your number.</p></div>
   <p>Anything you type in the quote tool, like the "Other" boxes or your town, stays on your device until you send the message yourself. If you pick Gmail, Outlook or Yahoo in the email menu, your message opens on that service's website.</p>
   <p>Cloudflare, which hosts this site, also runs three features on it:</p>
   <ul>
@@ -516,7 +520,7 @@ html.locked{overflow:hidden}
 
   <h3 id="privacy-cookies-and-do-not-track">Cookies and Do Not Track</h3>
   <p>Google Analytics uses cookies and a random ID (not your name) to tell visits apart. You can block them in your browser or use Google's <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener">opt-out add-on</a>. Learn <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">how Google uses data from sites that use its services</a>.</p>
-  <p>The menu and the top bar don't collect anything. Only the taps and choices described above are counted.</p>
+  <p>Opening the menu isn't recorded. Tapping Call, Text or Email in the menu or top bar is, like anywhere else on the page. Only the taps and choices described above are counted.</p>
   <p>There's no agreed standard for "Do Not Track" signals, so this site doesn't respond to them. You can still opt out as described above.</p>
   <p>Some browsers send a "Global Privacy Control" signal that asks websites not to sell or share your information. I don't sell or share your information for advertising, so there's nothing to switch off, whether or not your browser sends that signal.</p>
 
@@ -535,7 +539,7 @@ html.locked{overflow:hidden}
 </section>
 <section class="doc" id="accessibility" aria-labelledby="accessibility-title">
   <h2 class="doc-title" id="accessibility-title">Accessibility</h2>
-  <p class="updated">Last updated: December 15, 2026</p>
+  <p class="updated">Last updated: December 21, 2026</p>
   
 
   <h3 id="accessibility-accessibility-policy">Accessibility policy</h3>
@@ -648,6 +652,11 @@ html.locked{overflow:hidden}
     btn.setAttribute('aria-expanded',o?'true':'false'); panel.hidden=!o; hdr.classList.toggle('open',o);
     if(o){ var f=panel.querySelector('a'); if(f) f.focus({preventScroll:true}); } else if(focusBack){ btn.focus({preventScroll:true}); }
   }
+  /* Extra letter spacing or a bigger font can make the bar too wide: wrap it instead of cutting off Menu */
+  var bar=hdr.querySelector('.wrap');
+  function fit(){ hdr.classList.remove('tight'); hdr.classList.toggle('tight',bar.scrollWidth>bar.clientWidth); }
+  fit(); window.addEventListener('resize',fit);
+  if(window.ResizeObserver){ var ro=new ResizeObserver(fit); [].forEach.call(bar.children,function(el){ ro.observe(el); }); }
   btn.addEventListener('click',function(){ setOpen(panel.hidden); });
   panel.addEventListener('click',function(e){ if(e.target.closest('a')) setOpen(false); });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!panel.hidden) setOpen(false,true); });
@@ -679,7 +688,9 @@ html.locked{overflow:hidden}
     open(u?u.searchParams.get('subject'):'',u?u.searchParams.get('body'):'',a);
   });
   d.querySelectorAll('[data-mail-close]').forEach(function(b){ b.addEventListener('click',function(){ d.close(); }); });
-  d.addEventListener('click',function(e){ if(e.target===d) d.close(); });
+  /* Only a fresh press that starts on the backdrop closes it: not a drag, not the second half of a double-click */
+  var down=null, tap=0; document.addEventListener('click',function(){ tap=Date.now(); }); d.addEventListener('pointerdown',function(e){ down=e.target; });
+  d.addEventListener('click',function(e){ if(e.target===d&&down===d&&Date.now()-tap>500) d.close(); });
   /* The message stays out of the link address, because Google Analytics records the address of tapped links */
   d.querySelectorAll('a.mail-opt').forEach(function(a){ a.addEventListener('click',function(e){ if(a.dataset.u){ e.preventDefault(); window.open(a.dataset.u,'_blank','noopener'); } setTimeout(function(){ d.close(); },300); }); });
   d.addEventListener('close',function(){ var t=opener; if(t&&t.closest&&t.closest('#menuPanel')) t=document.getElementById('menuBtn'); if(t&&t.focus) t.focus({preventScroll:true}); });
