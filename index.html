@@ -904,7 +904,7 @@ ol.steps li:not(:last-child)::after{content:"";position:absolute;top:20px;left:5
           <button class="dev-card" type="button" data-device="xbox" aria-haspopup="dialog"><span class="dev-pic photo"><img src="/img/xbox-x.webp?v=2" alt="" width="180" height="180" decoding="async"></span><b>Xbox</b><span>Series X|S down to the original</span></button>
           <button class="dev-card" id="controllers" type="button" data-device="dualsense" aria-haspopup="dialog"><span class="dev-pic photo"><img src="/img/dualsense.webp?v=2" alt="" width="180" height="180" decoding="async"></span><b>PlayStation controller</b><span>DualSense, Edge or other</span></button>
           <button class="dev-card" type="button" data-device="xbox-pad" aria-haspopup="dialog"><span class="dev-pic photo"><img src="/img/xbox-pad.webp?v=2" alt="" width="180" height="180" decoding="async"></span><b>Xbox controller</b><span>Series X|S, One, Elite or other</span></button>
-          <button class="dev-card" type="button" data-device="other" aria-haspopup="dialog"><span class="dev-pic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></span><b>Something else</b><span>Not listed? Ask me.</span></button>
+          <button class="dev-card" type="button" data-device="other" aria-haspopup="dialog"><span class="dev-pic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></span><b>Something else</b><span>Switch or another console</span></button>
         </div>
         <p class="pause-note"><b>No soldering jobs right now.</b> HDMI ports, power problems, charging ports, new sticks, buttons and triggers are paused. Pick yours anyway and I'll show you shops near you that do it.</p>
         <div class="hero-find" role="search">
@@ -941,7 +941,7 @@ ol.steps li:not(:last-child)::after{content:"";position:absolute;top:20px;left:5
           <h3>Console deep clean</h3>
           <p class="svc-price">$60+</p>
           <p class="vs">Other shops often charge $119 to $200.</p>
-          <p>Any PlayStation or Xbox, old or new, from the PS1 and original Xbox to the PS5 and Series X|S.</p>
+          <p>Any PlayStation or Xbox, old or new, from the PS1 and original Xbox to the PS5 and Series X|S. Nintendo Switch too, priced after I see it.</p>
           <ul class="ticks"><li>Fan, heatsink and vents cleaned</li><li>Fresh thermal paste</li><li>New liquid metal on PS5</li></ul>
           <a class="btn primary" href="#fix">Get a quote</a>
         </div>
@@ -1153,7 +1153,7 @@ ol.steps li:not(:last-child)::after{content:"";position:absolute;top:20px;left:5
       <div class="faq">
         <details><summary>How much is stick drift cleaning?</summary><p>$30+ per controller. Right now I clean the stick only. Putting in a new stick is paused while I upgrade my tools. Edge and Elite cost more. I text you the price before any work. See the <a href="#prices">prices</a>.</p></details>
         <details><summary>How do I get started?</summary><p>Text or call <a href="tel:+18572441258">(857) 244-1258</a> with the model, the problem and a photo. I send your exact price first, then we set a time.</p></details>
-        <details><summary>What do you fix?</summary><p>Right now: deep cleans for any PlayStation or Xbox (PS1 to PS5, original Xbox to Series X|S) with fresh thermal paste (new liquid metal on PS5), plus stick cleanings and bumpers for their controllers, PS5 controller batteries, and free AA swaps for Xbox controllers. Anything that needs soldering (HDMI ports, consoles that won't turn on, charging ports, new sticks, buttons and triggers) is paused while I upgrade my tools. Pick that problem in the <a href="#fix">quote form</a> and I'll show you shops near you that do it. Not yet: Nintendo Switch, phones or water damage.</p></details>
+        <details><summary>What do you fix?</summary><p>Right now: deep cleans for any PlayStation or Xbox (PS1 to PS5, original Xbox to Series X|S) and the Nintendo Switch, with fresh thermal paste (new liquid metal on PS5), plus stick cleanings and bumpers for their controllers, PS5 controller batteries, and free AA swaps for Xbox controllers. Anything that needs soldering (HDMI ports, consoles that won't turn on, charging ports, new sticks, buttons and triggers) is paused while I upgrade my tools. Pick that problem in the <a href="#fix">quote form</a> and I'll show you shops near you that do it. Not yet: phones, laptops or water damage.</p></details>
         <details><summary>How long does a repair take?</summary><p>Controllers are often done the same day. Consoles usually take 1 to 2 days, and I confirm your time when I quote.</p></details>
         <details><summary>What if you can't fix it?</summary><p>You pay nothing. I put it back together the way it came and return it.</p></details>
         <details><summary>Do you pick up or meet me?</summary><p>We meet at a public spot we agree on by text. I don't do pickups, and I don't take devices at my home.</p></details>
@@ -1493,7 +1493,7 @@ document.addEventListener('click',function(e){
     }
     modelBox.hidden=!d.models; modelOtherBox.hidden=true; modelOther.value=''; if(d.help) modelHelp.href='/which-model#'+d.help; issueSet.querySelector('legend').hidden=!!d.other; if(diagCta) diagCta.hidden=!!d.other; var dc=document.getElementById('driftCta'); if(dc) dc.hidden=!(key==='dualsense'||key==='xbox-pad');
     otherLabel.textContent=d.other?'What device is it, and what\'s wrong?':'What happened?';
-    otherText.placeholder=d.other?'Example: a Steam Deck that runs hot':'Example: makes a clicking noise';
+    otherText.placeholder=d.other?'Example: a Nintendo Switch that runs hot':'Example: makes a clicking noise';
     modelOther.placeholder=d.ph||'Example: an older model';
     title.textContent=d.other?'What do you need fixed?':'What\'s wrong with your '+d.name+'?';
     legend.textContent='What\'s the problem?';
@@ -1755,7 +1755,8 @@ document.addEventListener('click',function(e){
     {label:'Controller charging or connection',note:'Paused right now',paused:'pad',k:['charging','wont charge','charging port','wont connect','pairing']},
     {label:'Console cleaning',note:'Consoles',go:'#consoles',k:['console','consoles','console repair','game console','gaming','clean','cleaning','dust','dusty','overheat','overheating','hot','loud','noise','noisy','fan','thermal paste','repaste','liquid metal','wont turn on','shuts off']},
     {label:'Won\'t turn on or disc drive',note:'Paused right now',paused:'power',k:['wont turn on','dead console','no power','disc drive','disc','wont read disc']},
-    {label:'Something else',note:'Other devices',dev:'other',k:['other device','nintendo','switch','joycon','joy con','oculus','quest','meta quest','steam deck','vr headset']},
+    {label:'Nintendo Switch cleaning',note:'Price after I see it',dev:'other',k:['nintendo','switch','nintendo switch','switch cleaning','switch lite','switch oled']},
+    {label:'Something else',note:'Other devices',dev:'other',k:['other device','joycon','joy con','oculus','quest','meta quest','steam deck','vr headset']},
     {label:'Phone repair',note:'Coming soon',go:'#phones',k:['phone repair','phone','phones','iphone','i phone','android','samsung','galaxy','pixel','google pixel','cell','cellphone','cell phone','mobile','smartphone','screen repair','cracked screen','broken screen','tablet','ipad','motorola','oneplus']},
     {label:'HDMI port or no picture',note:'Not offered right now',paused:'hdmi',k:['hdmi','hdmi port','no picture','no signal','black screen','no video','broken hdmi']},
     {label:'Soldering and board repair',note:'Not offered right now',paused:'hdmi',k:['solder','soldering','saudring','micro soldering','microsoldering','board repair','motherboard','port replacement']},
