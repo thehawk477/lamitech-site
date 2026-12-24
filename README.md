@@ -15,6 +15,7 @@ Cloudflare Pages settings:
 
 ## Files
 - `index.html` - home page; other pages: shop, legal, drift-test, consoles, controllers, which-model and the 4 repair pages (styles and script inline)
+- `motion.css`, `motion.js` - animations and the plus contact button shared by every page. `motion.js` has its own copy of the phone number and email: change them there too
 - `_redirects` - old page addresses forwarded to current ones
 - `favicon.ico`, `favicon.png`, `apple-touch-icon.png` - browser and phone icons
 - `og-image.png` - preview image when the link is shared on Facebook or in texts

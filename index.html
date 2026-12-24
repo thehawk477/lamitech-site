@@ -879,8 +879,6 @@ ol.steps li:not(:last-child)::after{content:"";position:absolute;top:20px;left:5
  .bs-hero:hover .bs-stack img:nth-child(2),.bs-hero:focus-within .bs-stack img:nth-child(2){transform:translateY(-8px)}
  .bs-hero:hover .bs-stack img:nth-child(3),.bs-hero:focus-within .bs-stack img:nth-child(3){transform:rotate(12deg) translate(80px,-6px)}
 }
-/* ".soon-row b" sets a color that would hide the shimmer */
-@media screen and (prefers-reduced-motion:no-preference) and (forced-colors:none){.soon-row b.lm-shimmer{color:transparent}}
 @keyframes qGone{to{opacity:0;filter:blur(9px);transform:translateX(10px)}}
 @keyframes likePop{0%{transform:scale(.5) rotate(-25deg)}100%{transform:none}}
 @keyframes likePress{0%{transform:scale(.6)}100%{transform:none}}
@@ -1019,21 +1017,21 @@ ol.steps li:not(:last-child)::after{content:"";position:absolute;top:20px;left:5
           <p>Any PlayStation or Xbox, old or new, from the PS1 and original Xbox to the PS5 and Series X|S. Nintendo Switch too.</p>
           <ul class="ticks"><li>Fan, heatsink and vents cleaned</li><li>Fresh thermal paste</li><li>New liquid metal on PS5</li></ul>
           <a class="btn primary" href="#fix">Get a quote</a>
-          <p style="margin:14px 0 0"><a class="lm-more" href="/consoles">Console details<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+          <p style="margin:14px 0 0"><a class="lm-more" href="/consoles">Console details<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
         </div>
       </div>
       <ul class="svc-list">
         <li class="svc-card">
           <img src="/img/work-dualsense-board.webp" width="900" height="675" loading="lazy" decoding="async" alt="Close-up of a DualSense controller's inner frame showing both thumbsticks, the trigger motors and the button contacts">
-          <div><h3>Stick drift cleaning</h3><p class="svc-price">$30+</p><p>Any PlayStation or Xbox controller. Cleaning only for now.</p><a class="lm-more" href="/drift-test">Test yours for drift<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+          <div><h3>Stick drift cleaning</h3><p class="svc-price">$30+</p><p>Any PlayStation or Xbox controller. Cleaning only for now.</p><a class="lm-more" href="/drift-test">Test yours for drift<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
         </li>
         <li class="svc-card">
           <img src="/img/work-dualsense-open.webp" width="900" height="675" loading="lazy" decoding="async" alt="A PS5 DualSense controller taken apart, with the circuit board, sticks and front shell laid out on a mat">
-          <div><h3>Battery replacement</h3><p class="svc-price">$40+</p><p>PS5 controllers, battery included. AA swaps on Xbox controllers are free.</p><a class="lm-more" href="/controllers">Controller details<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+          <div><h3>Battery replacement</h3><p class="svc-price">$40+</p><p>PS5 controllers, battery included. AA swaps on Xbox controllers are free.</p><a class="lm-more" href="/controllers">Controller details<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
         </li>
         <li class="svc-card">
           <img class="cut" src="/img/xbox-pad.webp?v=2" width="180" height="180" loading="lazy" decoding="async" alt="An Xbox controller">
-          <div><h3>Bumper repair</h3><p class="svc-price">$25+</p><p>Any PlayStation or Xbox controller, if it doesn't need soldering.</p><a class="lm-more" href="/controllers">Controller details<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+          <div><h3>Bumper repair</h3><p class="svc-price">$25+</p><p>Any PlayStation or Xbox controller, if it doesn't need soldering.</p><a class="lm-more" href="/controllers">Controller details<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
         </li>
       </ul>
       <p class="fine">"+" is the starting price. It only goes up if it needs more work, and I text you first. Edge and Elite controllers cost more, priced after I see them.</p>
@@ -1041,7 +1039,7 @@ ol.steps li:not(:last-child)::after{content:"";position:absolute;top:20px;left:5
         <p>Console cleaning prices that other repair shops in Massachusetts posted online, checked November 2026. Shops change prices often, so treat it as a rough guide. Prices for stick drift, bumpers and batteries vary too much between shops to compare fairly, so I don't claim a savings number for them.</p>
       </details>
       <div class="soon-row" id="phones">
-        <p><b>Paused:</b> <span id="soldering">soldering</span> and HDMI ports. <b id="soonTxt">Coming soon:</b> phone and laptop repair. <a href="#fix" data-pause="hdmi">See shops that do HDMI ports</a></p>
+        <p><b>Paused:</b> <span id="soldering">soldering</span> and HDMI ports. <b>Coming soon:</b> phone and laptop repair. <a href="#fix" data-pause="hdmi">See shops that do HDMI ports</a></p>
         <a class="btn ghost soon-btn" href="sms:+18572441258?&amp;body=Hi%2C%20let%20me%20know%20when%20phone%20repair%2C%20laptop%20repair%20or%20soldering%20is%20available.">Get notified</a>
       </div>
     </div>
@@ -1943,10 +1941,13 @@ document.addEventListener('click',function(e){
 /* Reloading always starts at the top. In-page links still jump to their section,
    then the #section part is cleared from the address so a reload doesn't jump back. */
 (function(){
-  if('scrollRestoration' in history) history.scrollRestoration='manual';
+  /* Back from another page is not a reload: keep the visitor's place */
+  var nav=performance.getEntriesByType('navigation')[0], back=!!nav&&nav.type==='back_forward';
+  if('scrollRestoration' in history) history.scrollRestoration=back?'auto':'manual';
+  if(back) window.addEventListener('pagehide',function(){ history.scrollRestoration='manual'; });
   function clean(){ if(location.hash && history.replaceState) history.replaceState(null,'',location.pathname+location.search); }
   if(location.hash){ window.addEventListener('load',function(){ setTimeout(clean,600); }); }
-  else { window.scrollTo(0,0); }
+  else if(!back){ window.scrollTo(0,0); }
   document.addEventListener('click',function(e){
     var a=e.target.closest&&e.target.closest('a[href^="#"]'); if(!a||a.getAttribute('href').length<2) return;
     if(a.getAttribute('href')==='#top'&&!a.classList.contains('skip')){ e.preventDefault(); window.scrollTo(0,0); }
@@ -1970,8 +1971,9 @@ document.addEventListener('click',function(e){
   }
   /* Extra letter spacing or a bigger font can make the bar too wide: wrap it instead of cutting off Menu */
   var bar=hdr.querySelector('.wrap');
-  function fit(){ hdr.classList.remove('tight'); hdr.classList.toggle('tight',bar.scrollWidth>bar.clientWidth); }
-  fit(); window.addEventListener('resize',fit);
+  function fit(){ if(document.fonts&&document.fonts.status!=='loaded') return; hdr.classList.remove('tight'); hdr.classList.toggle('tight',bar.scrollWidth>bar.clientWidth); }
+  if(document.fonts) document.fonts.ready.then(fit); else fit();
+  window.addEventListener('resize',fit);
   if(window.ResizeObserver){ var ro=new ResizeObserver(fit); [].forEach.call(bar.children,function(el){ ro.observe(el); }); }
   btn.addEventListener('click',function(){ setOpen(panel.hidden); });
   panel.addEventListener('click',function(e){ if(e.target.closest('a')) setOpen(false); });
@@ -2090,8 +2092,6 @@ document.addEventListener('click',function(e){
 
   function seen(el,fn){ if(!el||!window.IntersectionObserver) return; var io=new IntersectionObserver(function(es){ if(es.some(function(e){ return e.isIntersecting; })){ io.disconnect(); fn(); } },{threshold:1,rootMargin:'0px 0px -8% 0px'}); io.observe(el); }
   seen(document.querySelector('.rv-ring'),function(){ window.LM&&LM.pop(document.querySelector('.rv-ring b')); });
-  var soon=document.getElementById('soonTxt');
-  seen(soon,function(){ soon.classList.add('lm-shimmer'); soon.addEventListener('animationend',function(){ soon.classList.remove('lm-shimmer'); }); });
 
   /* Row of reviewer initials, made from the review cards so it is never out of date */
   var cards=[].slice.call(document.querySelectorAll('#rvTrack>.rv-card')), acts=document.querySelector('.rv-actions'), MAX=7;

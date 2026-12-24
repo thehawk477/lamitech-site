@@ -2,7 +2,7 @@
 (function(){
   var mq=matchMedia('(prefers-reduced-motion: reduce)'), LM=window.LM={};
   function still(){ return mq.matches; }
-  function svg(d,c){ return '<svg viewBox="0 0 24 24" aria-hidden="true"'+(c?' class="'+c+'"':'')+'>'+d+'</svg>'; }
+  function svg(d,c){ return '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"'+(c?' class="'+c+'"':'')+'>'+d+'</svg>'; }
   var CHECK='<path pathLength="1" d="M5 12.5l4.5 4.5L19 7"/>', COPY='<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 5H6a2 2 0 0 0-2 2v9"/>';
   LM.still=still;
   /* Pop-ups cover the page, so toasts and confetti go inside the one that is open */
@@ -14,7 +14,7 @@
 
   /* Each character pops in, then the plain text goes back */
   LM.pop=function(el){
-    if(!el||still()) return; var t=el.textContent; if(!t.trim()) return;
+    if(!el||still()) return; var o=el.querySelector(':scope>.vh'), t=(o||el).textContent; if(!t.trim()) return;
     clearTimeout(el._pop); el.textContent='';
     var sr=document.createElement('span'); sr.className='vh'; sr.textContent=t;
     var box=document.createElement('span'); box.setAttribute('aria-hidden','true');
@@ -28,7 +28,7 @@
   LM.toast=function(text){
     var h=host(), w=h.querySelector(':scope>.lm-toasts');
     if(!w){ w=document.createElement('div'); w.className='lm-toasts'; w.setAttribute('role','status'); h.appendChild(w); }
-    clearTimeout(toastT); w.textContent='';
+    clearTimeout(toastT); document.querySelectorAll('.lm-toast').forEach(function(x){ x.remove(); });
     setTimeout(function(){
       var t=document.createElement('div'), s=document.createElement('span'); t.className='lm-toast'; s.textContent=text; t.append(LM.check(),s); w.replaceChildren(t);
       toastT=setTimeout(function(){ t.classList.add('out'); setTimeout(function(){ t.remove(); },still()?0:220); },2600);
@@ -63,7 +63,7 @@
 
   /* Pictures: moving placeholder until the file arrives, then a soft fade in */
   document.querySelectorAll('main img[loading=lazy]').forEach(function(im){
-    if(im.complete&&im.naturalWidth) return;
+    if(im.complete) return;
     im.classList.add('lm-sk');
     im.addEventListener('load',function(){ im.classList.remove('lm-sk'); im.classList.add('lm-got'); },{once:true});
     im.addEventListener('error',function(){ im.classList.remove('lm-sk'); },{once:true});
@@ -81,13 +81,14 @@
   }
 
   /* Gooey plus button (computers) */
-  var PHONE='(857) 244-1258', g=document.createElement('div'); g.className='goo'; g.setAttribute('role','group'); g.setAttribute('aria-label','Quick contact');
+  var PHONE='(857) 244-1258', g=document.createElement('div'); g.className='goo'; g.setAttribute('role','region'); g.setAttribute('aria-label','Quick contact');
   g.innerHTML='<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="lmGoo"><feGaussianBlur in="SourceGraphic" stdDeviation="6" result="b"/><feColorMatrix in="b" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 20 -9" result="g"/><feComposite in="SourceGraphic" in2="g" operator="atop"/></filter></svg>'+
     '<div class="goo-in"><button class="goo-t" type="button" aria-expanded="false" aria-controls="gooList" aria-label="Contact options">'+svg('<path d="M12 5v14M5 12h14"/>')+'</button>'+
     '<ul id="gooList"><li style="--n:1"><a href="'+(document.getElementById('fix')?'':'/')+'#fix">Get a quote</a></li><li style="--n:2"><a href="mailto:lamitechrepair@gmail.com">Email me</a></li><li style="--n:3"><button type="button">Copy my number</button></li></ul></div>';
   document.body.appendChild(g);
   var gt=g.querySelector('.goo-t');
-  function goo(o){ g.toggleAttribute('data-open',o); gt.setAttribute('aria-expanded',o); }
+  function goo(o){ g.toggleAttribute('data-open',o); gt.setAttribute('aria-expanded',o); g.querySelector('ul').inert=!o; }
+  goo(false);
   gt.addEventListener('click',function(){ goo(!g.hasAttribute('data-open')); });
   g.querySelector('a').addEventListener('click',function(){ goo(false); });
   g.querySelector('li button').addEventListener('click',function(){

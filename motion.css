@@ -42,7 +42,9 @@
   .goo[data-open] li{transform:none}
   .goo:not([data-open]) li>*{color:transparent}
   .goo li>*{display:block;padding:15px 20px}
-  .goo a:focus-visible,.goo button:focus-visible{outline:3px solid #fff;outline-offset:-5px;border-radius:999px}
+  .goo a:focus-visible,.goo button:focus-visible{outline:3px solid var(--accent-ink);outline-offset:-5px;border-radius:999px}
+  /* The closed list still takes up space: only the visible parts may catch clicks */
+  .goo{pointer-events:none}.goo-t,.goo[data-open] ul{pointer-events:auto}
 }
 /* Keep the last footer links clear of the plus button */
 @media (min-width:861px) and (max-width:1320px){.foot .in,footer .fbase{padding-right:96px}}
@@ -70,7 +72,8 @@
   .lm-w{display:inline-block;opacity:0;transform:translateY(.45em);filter:blur(5px)}
   .lm-go .lm-w{opacity:1;transform:none;filter:none;transition:opacity .45s ease,transform .5s cubic-bezier(.2,.8,.2,1),filter .45s ease;transition-delay:calc(var(--n)*55ms)}
 
-  img.lm-sk{color:transparent;background:linear-gradient(100deg,#1b2f4d 30%,#2c4870 50%,#1b2f4d 70%) 0 0/300% 100%!important;animation:lmSk 1.3s linear infinite}
+  img.lm-sk{color:transparent;background:linear-gradient(100deg,#1b2f4d 30%,#3a5f93 50%,#1b2f4d 70%) 0 0/300% 100%!important;animation:lmSk 1.3s linear infinite}
+  .mpic:has(img.lm-sk){background:#1b2f4d}
   img.lm-got{animation:lmGot .45s ease-out}
 
   .lm-shimmer{background:linear-gradient(100deg,var(--fg) 35%,var(--accent) 50%,var(--fg) 65%) 100% 0/300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:lmSk 1.5s linear 3}
@@ -97,7 +100,7 @@
   @starting-style{.menu-panel:not([hidden]){opacity:0;clip-path:inset(0 12% 92% 70% round 24px)}}
 }
 @media (forced-colors:active){.lm-shimmer{background:none;color:CanvasText}}
-@media print{main h1{animation:none!important}.lm-shimmer{background:none!important;color:inherit!important;animation:none!important}.lm-w{opacity:1!important;transform:none!important;filter:none!important}.menu-panel{transition:none!important}}
+@media print{main h1{animation:none!important}img.lm-sk,img.lm-got{background:none!important;animation:none!important}.lm-shimmer{background:none!important;color:inherit!important;animation:none!important}.lm-w{opacity:1!important;transform:none!important;filter:none!important}.menu-panel{transition:none!important}}
 
 @keyframes lmIn{from{opacity:0;transform:translateY(.5em);filter:blur(3px)}}
 @keyframes lmPop{from{opacity:0;transform:translateY(.4em) scale(.5)}}
