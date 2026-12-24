@@ -297,10 +297,14 @@ details.rules-d[open] summary{border-bottom:1px solid var(--line);margin-bottom:
 .rulebox h3{margin:0 0 8px;font-size:17px}
 .rule-list{margin:0 0 4px;padding-left:20px;display:grid;gap:6px}.rule-list li{color:var(--muted);font-size:15px}
 .rulebox details.rules-d{background:var(--panel2);margin:12px 0 4px}
+.acts .btn .lm-i{margin-right:8px}
+.fb p .lm-check{width:28px;height:28px;margin-right:8px;vertical-align:middle}.fb p .lm-check svg{width:18px;height:18px}
+@media (prefers-reduced-motion:no-preference){.item{transition:transform .18s ease-out}}
 .empty h3{margin:0 0 8px;font-size:19px}
 .empty .cta{display:flex;flex-wrap:wrap;gap:10px}
 @media (max-width:420px){.empty .cta .btn{flex:1 1 100%;justify-content:center}}
 </style>
+<link rel="stylesheet" href="/motion.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
@@ -426,7 +430,7 @@ details.rules-d[open] summary{border-bottom:1px solid var(--line);margin-bottom:
         <p data-desk-hint="Your email should open. Didn't? Copy this and email it to lamitechrepair@gmail.com, or text it to (857) 244-1258 from your phone."><b>Your text or email app should open.</b> Didn't? Copy this and text it to (857) 244-1258, or email it.</p>
         <label for="sMsg" class="vh">Your message</label>
         <textarea class="msgbox" id="sMsg" readonly rows="4"></textarea>
-        <div class="acts"><button class="btn ghost" type="button" id="sCopy">Copy</button><a class="btn ghost" id="sMail" href="mailto:lamitechrepair@gmail.com">Email it</a></div>
+        <div class="acts"><button class="btn ghost" type="button" id="sCopy" data-swap="copy">Copy</button><a class="btn ghost" id="sMail" href="mailto:lamitechrepair@gmail.com">Email it</a></div>
       </div>
     </form>
     <p class="hint">Nothing is sent from this page. Your text or email app sends it.</p>
@@ -446,7 +450,7 @@ details.rules-d[open] summary{border-bottom:1px solid var(--line);margin-bottom:
 
   <h2>Still have a question?</h2>
   <p>Text or email me. I answer fast.</p>
-  <div class="cta"><a class="btn primary" href="sms:+18572441258">Text me</a><a class="btn ghost" href="mailto:lamitechrepair@gmail.com" data-desk="Email me">Email me</a><a class="btn ghost" href="/#fix">Get a repair quote</a></div>
+  <div class="cta"><a class="btn primary" href="sms:+18572441258">Text me</a><a class="btn ghost" href="mailto:lamitechrepair@gmail.com" data-desk="Email me">Email me</a><a class="btn ghost lm-more" href="/#fix">Get a repair quote<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
 </main>
 <footer class="foot">
   <div class="in">
@@ -508,7 +512,7 @@ details.rules-d[open] summary{border-bottom:1px solid var(--line);margin-bottom:
         <p>Neither app opened? Copy this and send it to (857) 244-1258.</p>
         <label for="buyMsg" class="vh">Your message</label>
         <textarea class="msgbox" id="buyMsg" readonly rows="4"></textarea>
-        <div class="acts"><button class="btn ghost" type="button" id="buyCopy">Copy</button></div>
+        <div class="acts"><button class="btn ghost" type="button" id="buyCopy" data-swap="copy">Copy</button></div>
       </div>
       <p class="hint">Nothing is sent from this page. Your text or email app sends it.</p>
     </div>
@@ -535,10 +539,20 @@ var ITEMS=[
   var PHONE='+18572441258', EMAIL='lamitechrepair@gmail.com', $=function(id){return document.getElementById(id);};
   function sms(body){ return 'sms:'+PHONE+'?&body='+encodeURIComponent(body); }
   function copyFrom(btn,ta){
-    function done(ok){ btn.textContent=ok?'Copied':'Select the text above'; if(!ok){ ta.focus(); ta.select(); } setTimeout(function(){ btn.textContent='Copy'; },1800); }
+    function done(ok){ btn.textContent=ok?'Copied':'Select the text above'; if(ok) window.LM&&LM.toast('Message copied'); else{ ta.focus(); ta.select(); } setTimeout(function(){ btn.textContent='Copy'; },1800); }
     try{ navigator.clipboard.writeText(ta.value).then(function(){done(true);},function(){done(false);}); }catch(x){ done(false); }
   }
+  /* The page may still be scrolling to the spot, so wait until it stops or the movement is missed */
+  function settled(el,fn,y){ if(!el.offsetParent) return; var t=el.getBoundingClientRect().top; if(t===y) fn(el); else setTimeout(function(){ settled(el,fn,t); },100); }
+  function shake(id){ if(window.LM) settled($(id),LM.shake); }
   function money(n){ return '$'+n; }
+
+  /* Cards lean toward the mouse. Computers only, and not when motion is turned off */
+  var TILT=window.matchMedia&&matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
+  function tilt(c){
+    c.addEventListener('pointermove',function(e){ if(!TILT||!TILT.matches) return; var r=c.getBoundingClientRect(); c.style.transform='perspective(800px) rotateX('+((.5-(e.clientY-r.top)/r.height)*8).toFixed(1)+'deg) rotateY('+(((e.clientX-r.left)/r.width-.5)*8).toFixed(1)+'deg)'; });
+    c.addEventListener('pointerleave',function(){ c.style.transform=''; });
+  }
 
   /* For sale list */
   var list=$('items'), empty=$('empty'), buyBtns=[];
@@ -555,7 +569,7 @@ var ITEMS=[
       var pr=document.createElement('p'); pr.className='price'; pr.textContent=money(it.price); bd.appendChild(pr);
       var b=document.createElement('button'); b.type='button'; b.className='btn primary'; b.textContent='Buy this'; b.setAttribute('aria-label','Buy this: '+it.name+' for '+money(it.price)); b.setAttribute('data-i',i);
       b.addEventListener('click',function(){ openBuy(i,b); });
-      bd.appendChild(b); c.appendChild(bd); list.appendChild(c);
+      bd.appendChild(b); c.appendChild(bd); tilt(c); list.appendChild(c);
     });
   }
   $('notify').href=sms("Hi Lami Tech Repair, please text me when you have something for sale.");
@@ -571,13 +585,13 @@ var ITEMS=[
     step(1);
   }
   $('buyNext').addEventListener('click',function(){
-    if(!$('buyAgree').checked){ $('buyErr1').textContent='Tick the box to agree to the rules first.'; $('buyAgree').focus(); return; }
+    if(!$('buyAgree').checked){ $('buyErr1').textContent='Tick the box to agree to the rules first.'; $('buyAgree').focus(); shake('buyErr1'); return; }
     $('buyErr1').textContent='';
     var msg='Hi Lami Tech Repair, I want to buy the '+cur.name+' for '+money(cur.price)+'. I read and agree to your buying rules.';
     $('buyName').textContent=cur.name; $('buyPrice').textContent=money(cur.price);
     $('buySms').href=sms(msg); $('buyMsg').value=msg;
     $('buyMail2').href='mailto:'+EMAIL+'?subject='+encodeURIComponent('Buying: '+cur.name)+'&body='+encodeURIComponent(msg);
-    step(2);
+    step(2); window.LM&&LM.pop($('buyPrice'));
   });
   $('buyAgree').addEventListener('change',function(){ if(this.checked) $('buyErr1').textContent=''; });
   $('buyCopy').addEventListener('click',function(){ copyFrom(this,$('buyMsg')); });
@@ -606,13 +620,13 @@ var ITEMS=[
   sf.addEventListener('submit',function(e){
     e.preventDefault();
     var what=picked('sWhat'), on=picked('sOn'), crack=picked('sCrack'), acct=picked('sAcct'), errs=[], first=null;
-    function need(ok,set,msg){ mark(set,!ok); if(!ok){ errs.push(msg); if(!first) first=$(set).querySelector('input'); } }
+    function need(ok,set,msg){ mark(set,!ok); if(!ok){ errs.push(msg); shake(set); if(!first) first=$(set).querySelector('input'); } }
     need(!!what,'sWhatSet','what it is');
     need(!!on,'sOnSet','if it turns on');
     need(!!crack,'sCrackSet','if it has cracks');
     if(!isPad()) need(!!acct,'sAcctSet','if your accounts are signed out');
-    if(errs.length){ $('sellErr').textContent='Tap an answer for '+andList(errs)+'.'; first.focus(); return; }
-    if(!ag.checked){ $('sellRulebox').classList.add('invalid'); $('sellErr').textContent='Tick the box to agree to the rules for selling.'; ag.focus(); return; }
+    if(errs.length){ $('sellErr').textContent='Tap an answer for '+andList(errs)+'.'; shake('sellErr'); first.focus(); return; }
+    if(!ag.checked){ $('sellRulebox').classList.add('invalid'); $('sellErr').textContent='Tick the box to agree to the rules for selling.'; shake('sellErr'); shake('sellRulebox'); ag.focus(); return; }
     $('sellErr').textContent='';
     var tidy=function(v){ return v.trim().replace(/[\s.!?,;:]+$/,''); };
     var model=tidy($('sModel').value).replace(/^\((.*)\)$/,'$1'), name=tidy($('sName').value), price=tidy($('sPrice').value), info=$('sInfo').value.trim();
@@ -623,9 +637,10 @@ var ITEMS=[
       (price?' Price in mind: '+price+'.':'')+
       ' I read and agree to your selling rules.';
     $('sMsg').value=msg; $('sMail').href='mailto:'+EMAIL+'?subject='+encodeURIComponent('Selling a device')+'&body='+encodeURIComponent(msg);
-    $('sellFb').hidden=false; try{$('sellFb').scrollIntoView({block:'center'});}catch(e){}
+    var fresh=$('sellFb').hidden; $('sellFb').hidden=false; try{$('sellFb').scrollIntoView({block:'center'});}catch(e){}
     var via=(e.submitter&&e.submitter.getAttribute('data-via'))||'text';
     var hp=$('sellFb').querySelector('p'), DESK=!!(window.matchMedia&&matchMedia('(hover:hover) and (pointer:fine)').matches); if(hp){ hp.innerHTML=via==='email'?'<b>Your email should open.</b> Didn\'t? Copy this and email it to lamitechrepair@gmail.com, or text it to (857) 244-1258.':(DESK?'<b>Texting works from a phone.</b> Copy this and text it to (857) 244-1258 from your phone, or use the Email button.':'<b>Your text app should open.</b> Didn\'t? Copy this and text it to (857) 244-1258, or email it.'); }
+    if(hp&&window.LM){ var ck=LM.check(); hp.prepend(ck); if(fresh) settled(ck,LM.confetti); }
     if(via==='email') $('sMail').click(); else window.location.href=sms(msg);
   });
   $('sCopy').addEventListener('click',function(){ copyFrom(this,$('sMsg')); });
@@ -729,5 +744,6 @@ var ITEMS=[
   document.querySelectorAll('[data-desk-hint]').forEach(function(h){ h.textContent=h.getAttribute('data-desk-hint'); });
 })();
 </script>
+<script src="/motion.js"></script>
 </body>
 </html>

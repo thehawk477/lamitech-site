@@ -210,6 +210,7 @@ html.locked{overflow:hidden}
 @media (min-width:861px){.menu-panel .mgrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;padding-top:22px}.menu-panel .mfoot{padding-left:max(28px,env(safe-area-inset-left,0px));padding-right:max(28px,env(safe-area-inset-right,0px))}}
 @media (max-width:340px){.menu-panel .mgrid{grid-template-columns:1fr}}
 </style>
+<link rel="stylesheet" href="/motion.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
@@ -727,5 +728,6 @@ html.locked{overflow:hidden}
   var mp=document.getElementById('menuPanel'); if(mp) watch(mp,function(e){ return !e.hidden; });
 })();
 </script>
+<script src="/motion.js"></script>
 </body>
 </html>

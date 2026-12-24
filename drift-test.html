@@ -267,11 +267,13 @@ html.locked{overflow:hidden}
 .dt-btns li.ok{color:var(--fg);border-color:#34d399}
 .dt-btns li.ok::before{content:"\2713";background:#34d399;border-color:#34d399;color:var(--accent-ink)}
 .dt-btns li.on{border-color:var(--accent);background:rgba(34,211,238,.14)}
+#dtBtnCount .lm-check{width:22px;height:22px;margin-left:4px;vertical-align:middle}#dtBtnCount .lm-check svg{width:14px;height:14px;stroke-width:3}
 @media (max-width:640px){.dt-next{grid-template-columns:1fr}.dt-num{font-size:30px}}
 @media (max-width:420px){.dt-sticks{gap:10px}.dt-stick{padding:8px}}
 @media (forced-colors:active){.pb.on{fill:Highlight;stroke:Highlight}.dt-bar i{background:Highlight}}
 @media print{.dt-card,.dt-btns{display:none!important}}
 </style>
+<link rel="stylesheet" href="/motion.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
@@ -378,7 +380,7 @@ html.locked{overflow:hidden}
 
     <div class="dt-actions">
       <a class="btn primary" href="#next" id="dtNextBtn" hidden>What's next?</a>
-      <button class="btn ghost" type="button" id="dtDemo" aria-pressed="false">Show an example</button>
+      <button class="btn ghost" type="button" id="dtDemo" data-swap="1" aria-pressed="false">Show an example</button>
       <button class="btn ghost" type="button" id="dtAgain" hidden>Test again</button>
     </div>
     <p class="dt-demo-note" id="dtDemoNote" hidden>Example only. This is a made-up controller with a drifting left stick, not yours.</p>
@@ -570,10 +572,12 @@ html.locked{overflow:hidden}
   var ul=$('dtBtns'), lis=[], tested={}, padBtns=document.querySelectorAll('#dtPad .pb[data-b]');
   var lays=[].slice.call(document.querySelectorAll('#dtPad .lay')), pickBtns=[].slice.call(document.querySelectorAll('#dtPick button'));
   var capsL=document.querySelectorAll('#dtPad .capL'), capsR=document.querySelectorAll('#dtPad .capR');
-  var warned=false, idx=null, demo=false, running=false, fam='', guess=false, picked=false, nBtn=17, state='wait', tStill=0, tMeasure=0, hist=[], samples=[], last='', t0=0, std=true, hasL=true, hasR=true, was=[], raf=0;
+  var cheered=false, warned=false, idx=null, demo=false, running=false, fam='', guess=false, picked=false, nBtn=17, state='wait', tStill=0, tMeasure=0, hist=[], samples=[], last='', t0=0, std=true, hasL=true, hasR=true, was=[], raf=0;
   var TXT0=txt.getAttribute('href'), mailA=$('dtMail'), MAIL0=mailA.getAttribute('href');
 
-  function say(m,cls){ if(m!==last){status.textContent=m;last=m;} banner.className='dt-banner '+cls; }
+  // The text shimmers only while it is really measuring
+  function shimmer(on){ status.classList.toggle('lm-shimmer',on); status.classList.toggle('live',on); }
+  function say(m,cls){ if(m!==last){status.textContent=m;last=m;} shimmer(state==='measure'); banner.className='dt-banner '+cls; }
   // Reads the name the browser gives the controller (and its USB vendor and product ids when shown).
   // Returns [family, guessed]. Unknown controllers get a best guess.
   function family(id){ id=(id||'').toLowerCase();
@@ -609,7 +613,8 @@ html.locked{overflow:hidden}
     NAMES[f].slice(0,nBtn).forEach(function(name,i){if(!std) name='Button '+(i+1);var li=document.createElement('li');var s=document.createElement('span');s.textContent=name;li.appendChild(s);ul.appendChild(li);lis.push(li);});
     tested={}; count();
   }
-  function count(){ var k=Object.keys(tested).length; $('dtBtnCount').textContent=k+' of '+lis.length+' tested.'; }
+  function count(){ var k=Object.keys(tested).length; $('dtBtnCount').textContent=k+' of '+lis.length+' tested.';
+    if(k&&k===lis.length&&window.LM){ $('dtBtnCount').append(LM.check()); if(!cheered){ cheered=true; LM.confetti($('dtBtnCount')); } } }
   function getPad(){
     if(demo) return null;
     var ps=[]; try{ ps=navigator.getGamepads()||[]; }catch(e){}
@@ -626,7 +631,7 @@ html.locked{overflow:hidden}
     $('dtVer'+side).textContent=c==='ok'?'No drift':c==='slight'?'Slight drift':v>0.6?'Severe drift (unless something is pushing the stick)':'Drift';
   }
   var holdT=[], stuck='', tJit=0, jitter=false, STUCK_MS=8000; // a worn stick can jitter and a button can stick: after this long, measure anyway
-  function reset(){ warned=false; tJit=0; jitter=false; state='settle'; tStill=0; tMeasure=0; hist=[]; samples=[]; verdict('L',null); verdict('R',null); again.hidden=true; $('dtNextBtn').hidden=true; bar.style.width='0'; txt.setAttribute('href',TXT0); mailA.setAttribute('href',MAIL0); }
+  function reset(){ shimmer(false); warned=false; tJit=0; jitter=false; state='settle'; tStill=0; tMeasure=0; hist=[]; samples=[]; verdict('L',null); verdict('R',null); again.hidden=true; $('dtNextBtn').hidden=true; bar.style.width='0'; txt.setAttribute('href',TXT0); mailA.setAttribute('href',MAIL0); }
   function moveCap(caps,x,y){ var r=Math.hypot(x,y), k=r>1?11/r:11; caps.forEach(function(c){ c.setAttribute('cx',(x*k).toFixed(1)); c.setAttribute('cy',(y*k).toFixed(1)); }); }
   function demoAxes(t){
     if(t<1.4){ var a=t*6; return [0.7*Math.cos(a),0.7*Math.sin(a),0.02,0.01]; } // pretend someone is still holding the stick
@@ -635,7 +640,7 @@ html.locked{overflow:hidden}
   function frame(ts){
     var p=getPad(), ax, bt=[];
     if(demo){ ax=demoAxes((ts-t0)/1000); }
-    else if(p){ ax=p.axes; bt=p.buttons; if(which.dataset.id!==p.index+' '+p.id){ which.dataset.id=p.index+' '+p.id; holdT=[]; picked=false; var fg=family(p.id); std=p.mapping==='standard'; hasL=p.axes.length>1; hasR=std&&p.axes.length>3; layout(fg[0],fg[1],Math.min(NAMES[fg[0]].length,p.buttons.length)); reset(); } }
+    else if(p){ ax=p.axes; bt=p.buttons; if(which.dataset.id!==p.index+' '+p.id){ which.dataset.id=p.index+' '+p.id; holdT=[]; picked=cheered=false; var fg=family(p.id); std=p.mapping==='standard'; hasL=p.axes.length>1; hasR=std&&p.axes.length>3; layout(fg[0],fg[1],Math.min(NAMES[fg[0]].length,p.buttons.length)); reset(); } }
     else if(state==='done'){ running=false; which.dataset.id=''; which.textContent='Controller unplugged. These are your last results.'; return; }
     else { std=hasL=hasR=true; reset(); running=false; state='wait'; which.dataset.id=''; picked=false; layout(fam||'ps5'); say('Plug in your controller or connect it by Bluetooth, then press any button on it.','wait'); bar.style.width='0'; return; }
     var lx=ax[0]||0, ly=ax[1]||0, rx=hasR&&ax[2]||0, ry=hasR&&ax[3]||0;
@@ -677,7 +682,7 @@ html.locked{overflow:hidden}
     var n=samples.length||1, s=[0,0,0,0]; samples.forEach(function(v){for(var k=0;k<4;k++)s[k]+=v[k];});
     var L=Math.hypot(s[0]/n,s[1]/n), R=Math.hypot(s[2]/n,s[3]/n);
     L=Math.round(L*100)/100; R=Math.round(R*100)/100;
-    state='done'; if(!hasL) L=null; if(!hasR) R=null; verdict('L',L); verdict('R',R); again.hidden=false; $('dtNextBtn').hidden=false; bar.style.width='100%';
+    state='done'; if(!hasL) L=null; if(!hasR) R=null; verdict('L',L); verdict('R',R); if(window.LM){ if(hasL) LM.pop($('dtNumL')); if(hasR) LM.pop($('dtNumR')); } again.hidden=false; $('dtNextBtn').hidden=false; bar.style.width='100%';
     var worst=Math.max(L,R), lt=L==null?'not readable':L.toFixed(2), rt=R==null?'not readable':R.toFixed(2);
     say((demo?'Example result: ':'Done. ')+(!hasL&&!hasR?'This browser can’t read sticks on this controller. You can still test the buttons.':worst<=0.05?'No drift found. Left '+lt+', right '+rt+'.':worst<=0.15?'Slight drift. Left '+lt+', right '+rt+'. See what’s next below.':'Drift found. Left '+lt+', right '+rt+'. See what’s next below.')+(jitter?' A stick also moved during the test. If nobody touched it, it may be worn or dirty.':'')+(stuck?' '+stuck+' looks stuck down.':''),'done');
     if(!demo){ var dtMsg='Hi, I tested my '+(fam&&!guess&&!picked?LABEL[fam]:'controller')+' on your site. Left stick drift '+lt+', right stick drift '+rt+'. '+(jitter?'A stick moved during the test. ':'')+(stuck?stuck+' looks stuck. ':'')+(!hasL&&!hasR?'The test couldn\'t read the sticks. Can you take a look?':worst<=0.05&&!jitter&&!stuck?'The test found no drift, but something still feels off. Can you take a look?':'Can you fix it?'); txt.setAttribute('href','sms:+18572441258?&body='+encodeURIComponent(dtMsg)); mailA.setAttribute('href','mailto:lamitechrepair@gmail.com?subject='+encodeURIComponent('Drift test results')+'&body='+encodeURIComponent(dtMsg)); }
@@ -716,5 +721,6 @@ html.locked{overflow:hidden}
   document.querySelectorAll('[data-desk-hint]').forEach(function(h){ h.textContent=h.getAttribute('data-desk-hint'); });
 })();
 </script>
+<script src="/motion.js"></script>
 </body>
 </html>

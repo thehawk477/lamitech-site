@@ -812,7 +812,81 @@ ol.steps li:not(:last-child)::after{content:"";position:absolute;top:20px;left:5
 @media (min-width:1721px){.hero::before{-webkit-mask:linear-gradient(90deg,#000 70%,transparent);mask:linear-gradient(90deg,#000 70%,transparent)}}
 @media (prefers-reduced-motion:reduce){.picker .dev-card{transition:none}}
 @media (forced-colors:active){.picker .dev-card,.svc-card,.svc-main,.meet{border:1px solid ButtonText}}
+/* ---------- motion for this page (shared parts are in motion.css) ---------- */
+.ready{display:flex;align-items:center;gap:14px;margin:0 0 12px}.ready p{margin:0}
+/* softer glow and lighter small text, so the price box stays easy to read while it plays */
+.qprice-for{color:#dbe5f0}.qprice.lm-organic::before{background:rgba(34,211,238,.2)}.qprice.lm-organic::after{background:rgba(52,211,153,.2)}
+.rv-more .lm-t{text-decoration:underline;text-underline-offset:3px}
+.rv-ring b span{font:inherit;color:inherit;margin:0}
+/* search box with its own clear button */
+.q-box{flex:1;min-width:0;position:relative;display:flex}
+.search .q-box input{width:100%;padding-right:46px}
+#q::-webkit-search-cancel-button{display:none}
+.hero-find .search .q-x{position:absolute;right:5px;top:50%;margin-top:-17px;width:34px;height:34px;min-height:0;padding:0;border:0;border-radius:8px;background:none;color:var(--fg);display:grid;place-items:center}
+.hero-find .search .q-x:hover{background:rgba(34,211,238,.14)}
+.q-x svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+.q-ghost{position:absolute;inset:0 46px 0 0;padding:12px 0 12px 15px;font:500 16px var(--body);line-height:normal;display:flex;align-items:center;white-space:pre;overflow:hidden;color:var(--fg);pointer-events:none}
+.q-box:has(.q-ghost) input::placeholder{color:transparent}
+/* reviewer initials */
+.rv-actions{max-width:400px}
+.rv-faces{list-style:none;display:flex;flex:1 0 100%;margin:0;padding:0 0 0 9px}
+.rv-faces li{position:relative;margin-left:-9px}
+.rv-faces li:hover,.rv-faces li:focus-within{z-index:1}
+.rv-faces button{all:unset;box-sizing:border-box;position:relative;display:block;width:38px;height:38px;border-radius:50%;cursor:pointer}
+.rv-faces button:focus-visible{outline:3px solid #fff;outline-offset:2px;border-radius:50%}
+.rv-face{display:grid;place-items:center;width:100%;height:100%;box-sizing:border-box;border-radius:50%;border:2px solid var(--panel);background:var(--accent);color:var(--accent-ink);font:800 15px var(--body)}
+.rv-faces li:nth-child(3n+2) .rv-face{background:var(--ok)}.rv-faces li:nth-child(3n) .rv-face{background:var(--star)}
+.rv-faces li:nth-child(8) .rv-face{background:#22344f;color:var(--fg);font-size:14px}
+.rv-name{position:absolute;left:0;bottom:calc(100% + 8px);padding:4px 10px;border-radius:8px;background:#0b1422;border:1px solid #6b84a3;color:var(--fg);font:600 14px/1.3 var(--body);white-space:nowrap;visibility:hidden;opacity:0}
+.rv-faces li:nth-child(n+5) .rv-name{left:auto;right:0}
+.rv-faces button:hover .rv-name,.rv-faces button:focus-visible .rv-name{visibility:visible;opacity:1}
+.rv-card.hit:focus{outline:3px solid var(--accent);outline-offset:-3px}
+@media (max-width:860px){.rv-faces{margin-top:12px}}
+/* star in "Write a review" */
+.rv-like{position:relative;display:grid;width:20px;height:20px;flex:none}
+.rv-like svg{width:100%;height:100%;fill:transparent;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.btn:hover>.rv-like svg,.btn:focus-visible>.rv-like svg,.btn:active>.rv-like svg{fill:currentColor}
+.rv-like::after{content:"";position:absolute;inset:-9px;opacity:0;background:radial-gradient(circle,currentColor 1.6px,transparent 2px) 50% 0/6px 6px no-repeat,radial-gradient(circle,currentColor 1.6px,transparent 2px) 100% 28%/6px 6px no-repeat,radial-gradient(circle,currentColor 1.6px,transparent 2px) 88% 92%/6px 6px no-repeat,radial-gradient(circle,currentColor 1.6px,transparent 2px) 12% 92%/6px 6px no-repeat,radial-gradient(circle,currentColor 1.6px,transparent 2px) 0 28%/6px 6px no-repeat}
+/* pictures in the buy and sell box, computers only */
+.bs-stack{display:none}
+@media (min-width:1080px){
+ .bs-hero{position:relative}
+ .bs-stack{display:block;position:absolute;top:40px;right:127px;width:112px;height:112px;pointer-events:none}
+ .bs-stack img{position:absolute;inset:0;width:112px;height:112px;box-sizing:border-box;padding:12px;object-fit:contain;border-radius:16px;background:#1b2f4d;border:1px solid #35507a;box-shadow:0 12px 24px -14px rgba(0,0,0,.8)}
+ .bs-stack img:nth-child(1){transform:rotate(-7deg) translate(-8px,2px)}.bs-stack img:nth-child(3){transform:rotate(6deg) translate(8px,3px)}
+}
+@media print{.rv-faces,.bs-stack{display:none!important}}
+@media (forced-colors:active){.rv-face,.rv-name,.bs-stack img{border:1px solid CanvasText}.rv-like svg{fill:none!important}}
+@media (prefers-reduced-motion:no-preference){
+ .picker .dev-card{transition:background-color .15s ease,border-color .15s ease,transform .45s cubic-bezier(.2,.8,.2,1)}
+ .svc-card{transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+ .picker .dev-card.tilt,.svc-card.tilt{transition-duration:.15s}
+ .dev-pic img,.dev-pic svg,.svc-card img{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+ .dev-card.tilt .dev-pic>*{transform:translateY(-5px) scale(1.05)}
+ .svc-card.tilt img{transform:scale(1.04)}
+ .q-ghost{animation:qGone .42s ease-in forwards}
+ .rv-face{transition:transform .28s cubic-bezier(.2,1.4,.4,1)}.rv-name{transition:opacity .15s ease}
+ .rv-faces li:hover .rv-face,.rv-faces li:has(:focus-visible) .rv-face{transform:translateY(-6px) scale(1.12)}
+ .rv-faces li:hover+li .rv-face,.rv-faces li:has(:focus-visible)+li .rv-face{transform:translateX(5px)}
+ .rv-faces li:has(+li:hover) .rv-face,.rv-faces li:has(+li :focus-visible) .rv-face{transform:translateX(-5px)}
+ .btn:hover>.rv-like svg,.btn:focus-visible>.rv-like svg{animation:likePop .45s cubic-bezier(.2,1.5,.4,1)}
+ .btn:hover>.rv-like::after,.btn:focus-visible>.rv-like::after{animation:likeBurst .5s ease-out}
+ .btn:active>.rv-like svg{animation:likePress .45s cubic-bezier(.2,1.5,.4,1)}
+ .btn:active>.rv-like::after{animation:likeBurst2 .5s ease-out}
+ .bs-stack img{transition:transform .4s cubic-bezier(.2,1.2,.4,1)}
+ .bs-hero:hover .bs-stack img:nth-child(1),.bs-hero:focus-within .bs-stack img:nth-child(1){transform:rotate(-12deg) translate(-80px,-6px)}
+ .bs-hero:hover .bs-stack img:nth-child(2),.bs-hero:focus-within .bs-stack img:nth-child(2){transform:translateY(-8px)}
+ .bs-hero:hover .bs-stack img:nth-child(3),.bs-hero:focus-within .bs-stack img:nth-child(3){transform:rotate(12deg) translate(80px,-6px)}
+}
+/* ".soon-row b" sets a color that would hide the shimmer */
+@media screen and (prefers-reduced-motion:no-preference) and (forced-colors:none){.soon-row b.lm-shimmer{color:transparent}}
+@keyframes qGone{to{opacity:0;filter:blur(9px);transform:translateX(10px)}}
+@keyframes likePop{0%{transform:scale(.5) rotate(-25deg)}100%{transform:none}}
+@keyframes likePress{0%{transform:scale(.6)}100%{transform:none}}
+@keyframes likeBurst{0%{opacity:0;transform:scale(.3)}35%{opacity:1}100%{opacity:0;transform:scale(1.25)}}
+@keyframes likeBurst2{0%{opacity:0;transform:scale(.3)}30%{opacity:1}100%{opacity:0;transform:scale(1.35)}}
 </style>
+<link rel="stylesheet" href="/motion.css">
 </head>
 <body style="margin:0">
 
@@ -911,7 +985,7 @@ ol.steps li:not(:last-child)::after{content:"";position:absolute;top:20px;left:5
     <form class="search" id="siteSearch" autocomplete="off">
       <label for="q">Search repairs, devices and info</label>
       <div class="search-row">
-        <input id="q" type="search" placeholder="Try &quot;stick drift&quot;" aria-describedby="searchMsg" aria-controls="sugg"><script>(function(){var q=document.getElementById('q');function f(){q.placeholder=window.innerWidth>=560?'Search "PS5 cleaning" or "stick drift"':'Try "stick drift"';}f();window.addEventListener('resize',f);})();</script>
+        <span class="q-box"><input id="q" type="search" placeholder="Try &quot;stick drift&quot;" aria-describedby="searchMsg" aria-controls="sugg"><script>(function(){var q=document.getElementById('q');function f(){q.placeholder=window.innerWidth>=560?'Search "PS5 cleaning" or "stick drift"':'Try "stick drift"';}f();window.addEventListener('resize',f);})();</script><button class="q-x" type="button" id="qClear" aria-label="Clear search" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></span>
         <button type="submit">Search</button>
       </div>
       <ul class="sugg" id="sugg" hidden></ul>
@@ -944,21 +1018,21 @@ ol.steps li:not(:last-child)::after{content:"";position:absolute;top:20px;left:5
           <p>Any PlayStation or Xbox, old or new, from the PS1 and original Xbox to the PS5 and Series X|S. Nintendo Switch too.</p>
           <ul class="ticks"><li>Fan, heatsink and vents cleaned</li><li>Fresh thermal paste</li><li>New liquid metal on PS5</li></ul>
           <a class="btn primary" href="#fix">Get a quote</a>
-          <p style="margin:14px 0 0"><a href="/consoles">Console details</a></p>
+          <p style="margin:14px 0 0"><a class="lm-more" href="/consoles">Console details<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
         </div>
       </div>
       <ul class="svc-list">
         <li class="svc-card">
           <img src="/img/work-dualsense-board.webp" width="900" height="675" loading="lazy" decoding="async" alt="Close-up of a DualSense controller's inner frame showing both thumbsticks, the trigger motors and the button contacts">
-          <div><h3>Stick drift cleaning</h3><p class="svc-price">$30+</p><p>Any PlayStation or Xbox controller. Cleaning only for now.</p><a href="/drift-test">Test yours for drift</a></div>
+          <div><h3>Stick drift cleaning</h3><p class="svc-price">$30+</p><p>Any PlayStation or Xbox controller. Cleaning only for now.</p><a class="lm-more" href="/drift-test">Test yours for drift<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
         </li>
         <li class="svc-card">
           <img src="/img/work-dualsense-open.webp" width="900" height="675" loading="lazy" decoding="async" alt="A PS5 DualSense controller taken apart, with the circuit board, sticks and front shell laid out on a mat">
-          <div><h3>Battery replacement</h3><p class="svc-price">$40+</p><p>PS5 controllers, battery included. AA swaps on Xbox controllers are free.</p><a href="/controllers">Controller details</a></div>
+          <div><h3>Battery replacement</h3><p class="svc-price">$40+</p><p>PS5 controllers, battery included. AA swaps on Xbox controllers are free.</p><a class="lm-more" href="/controllers">Controller details<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
         </li>
         <li class="svc-card">
           <img class="cut" src="/img/xbox-pad.webp?v=2" width="180" height="180" loading="lazy" decoding="async" alt="An Xbox controller">
-          <div><h3>Bumper repair</h3><p class="svc-price">$25+</p><p>Any PlayStation or Xbox controller, if it doesn't need soldering.</p><a href="/controllers">Controller details</a></div>
+          <div><h3>Bumper repair</h3><p class="svc-price">$25+</p><p>Any PlayStation or Xbox controller, if it doesn't need soldering.</p><a class="lm-more" href="/controllers">Controller details<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
         </li>
       </ul>
       <p class="fine">"+" is the starting price. It only goes up if it needs more work, and I text you first. Edge and Elite controllers cost more, priced after I see them.</p>
@@ -966,7 +1040,7 @@ ol.steps li:not(:last-child)::after{content:"";position:absolute;top:20px;left:5
         <p>Console cleaning prices that other repair shops in Massachusetts posted online, checked November 2026. Shops change prices often, so treat it as a rough guide. Prices for stick drift, bumpers and batteries vary too much between shops to compare fairly, so I don't claim a savings number for them.</p>
       </details>
       <div class="soon-row" id="phones">
-        <p><b>Paused:</b> <span id="soldering">soldering</span> and HDMI ports. <b>Coming soon:</b> phone and laptop repair. <a href="#fix" data-pause="hdmi">See shops that do HDMI ports</a></p>
+        <p><b>Paused:</b> <span id="soldering">soldering</span> and HDMI ports. <b id="soonTxt">Coming soon:</b> phone and laptop repair. <a href="#fix" data-pause="hdmi">See shops that do HDMI ports</a></p>
         <a class="btn ghost soon-btn" href="sms:+18572441258?&amp;body=Hi%2C%20let%20me%20know%20when%20phone%20repair%2C%20laptop%20repair%20or%20soldering%20is%20available.">Get notified</a>
       </div>
     </div>
@@ -985,7 +1059,7 @@ ol.steps li:not(:last-child)::after{content:"";position:absolute;top:20px;left:5
           </div>
         </div>
         <div class="rv-actions">
-          <a class="btn primary" href="https://g.page/r/Ce7PV6UOvdixEBM/review" target="_blank" rel="noopener">Write a review</a>
+          <a class="btn primary" href="https://g.page/r/Ce7PV6UOvdixEBM/review" target="_blank" rel="noopener"><span class="rv-like" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.2 4.1 1 5.8L12 16.9l-5.3 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></span>Write a review</a>
           <a class="btn ghost" href="https://www.google.com/search?q=Lami+Tech+Repair+Peabody+MA+reviews" target="_blank" rel="noopener">Read all on Google</a>
         </div>
       </div>
@@ -997,77 +1071,77 @@ ol.steps li:not(:last-child)::after{content:"";position:absolute;top:20px;left:5
             <div class="rv-stars" role="img" aria-label="5 out of 5 stars"><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg></div>
             <p class="rtag">Great service</p>
             <blockquote class="rv-text">"the best business around, great service, great product, and a better company"</blockquote>
-            <button class="rv-more" type="button" aria-expanded="false" hidden>Read more</button>
+            <button class="rv-more" type="button" data-swap="1" aria-expanded="false" hidden>Read more</button>
           </li>
           <li class="rv-card">
             <div class="rv-who"><span class="rv-av" aria-hidden="true">L</span><div><b>Luis L.</b><span>Google review &middot; Nov 2026</span></div></div>
             <div class="rv-stars" role="img" aria-label="5 out of 5 stars"><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg></div>
             <p class="rtag">Controller repair</p>
             <blockquote class="rv-text">"He did my controller that wasn’t able to turn on, and with a reasonable price he did it while everyone else was charging an arm and a leg"</blockquote>
-            <button class="rv-more" type="button" aria-expanded="false" hidden>Read more</button>
+            <button class="rv-more" type="button" data-swap="1" aria-expanded="false" hidden>Read more</button>
           </li>
           <li class="rv-card">
             <div class="rv-who"><span class="rv-av" aria-hidden="true">I</span><div><b>Ibrahima F.</b><span>Google review &middot; Nov 2026</span></div></div>
             <div class="rv-stars" role="img" aria-label="5 out of 5 stars"><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg></div>
             <p class="rtag">PS5 repair</p>
             <blockquote class="rv-text">"I am ngl I had issues with my El cinco specially with gta coming up 😭😭 but he fixed my sh#t, he's my goat hit him up if u got issues with ur ps5."</blockquote>
-            <button class="rv-more" type="button" aria-expanded="false" hidden>Read more</button>
+            <button class="rv-more" type="button" data-swap="1" aria-expanded="false" hidden>Read more</button>
           </li>
           <li class="rv-card">
             <div class="rv-who"><span class="rv-av" aria-hidden="true">J</span><div><b>Jet V.</b><span>Google review &middot; Nov 2026</span></div></div>
             <div class="rv-stars" role="img" aria-label="5 out of 5 stars"><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg></div>
             <p class="rtag">Controller cleaning</p>
             <blockquote class="rv-text">"I’ve gone here to clean my controller and it works like brand new"</blockquote>
-            <button class="rv-more" type="button" aria-expanded="false" hidden>Read more</button>
+            <button class="rv-more" type="button" data-swap="1" aria-expanded="false" hidden>Read more</button>
           </li>
           <li class="rv-card">
             <div class="rv-who"><span class="rv-av" aria-hidden="true">R</span><div><b>Ricardo S.</b><span>Google review &middot; Nov 2026</span></div></div>
             <div class="rv-stars" role="img" aria-label="5 out of 5 stars"><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg></div>
             <p class="rtag">PS5 repair</p>
             <blockquote class="rv-text">"He fixed my ps5, it was amazing, he was very nice and understanding will come again"</blockquote>
-            <button class="rv-more" type="button" aria-expanded="false" hidden>Read more</button>
+            <button class="rv-more" type="button" data-swap="1" aria-expanded="false" hidden>Read more</button>
           </li>
           <li class="rv-card">
             <div class="rv-who"><span class="rv-av" aria-hidden="true">B</span><div><b>Bobby F.</b><span>Google review &middot; Nov 2026</span></div></div>
             <div class="rv-stars" role="img" aria-label="5 out of 5 stars"><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg></div>
             <p class="rtag">Console cleaning</p>
             <blockquote class="rv-text">"Very easy to work with. I was able to reach out for a quote and was immediately contacted. My console was worked upon and cleaned in a timely fashion. I would recommend reaching out for repair and cleaning on the console."</blockquote>
-            <button class="rv-more" type="button" aria-expanded="false" hidden>Read more</button>
+            <button class="rv-more" type="button" data-swap="1" aria-expanded="false" hidden>Read more</button>
           </li>
           <li class="rv-card">
             <div class="rv-who"><span class="rv-av" aria-hidden="true">H</span><div><b>Henry H.</b><span>Google review &middot; Nov 2026</span></div></div>
             <div class="rv-stars" role="img" aria-label="4 out of 5 stars"><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg class="off" aria-hidden="true"><use href="#i-star"/></svg></div>
             <p class="rtag">Stick drift</p>
             <blockquote class="rv-text">"My controller had a stick drift badly looking for someone to fix it, Luckily I came across Lami Tech Repair. Fixed my controller in an efficient, timely manner and got it back like it was a brand-new controller."</blockquote>
-            <button class="rv-more" type="button" aria-expanded="false" hidden>Read more</button>
+            <button class="rv-more" type="button" data-swap="1" aria-expanded="false" hidden>Read more</button>
           </li>
           <li class="rv-card">
             <div class="rv-who"><span class="rv-av" aria-hidden="true">C</span><div><b>Comlan A.</b><span>Google review &middot; Nov 2026</span></div></div>
             <div class="rv-stars" role="img" aria-label="5 out of 5 stars"><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg></div>
             <p class="rtag">Xbox repair</p>
             <blockquote class="rv-text">"Got my Xbox fixed and I'm very happy with the results! Excellent service, great work, and everything was done right. If you need your Xbox or PS5 repaired, I highly recommend going to him. You won't be disappointed! <span aria-hidden="true">&#x1F4AF;&#x1F3AE;</span>"</blockquote>
-            <button class="rv-more" type="button" aria-expanded="false" hidden>Read more</button>
+            <button class="rv-more" type="button" data-swap="1" aria-expanded="false" hidden>Read more</button>
           </li>
           <li class="rv-card">
             <div class="rv-who"><span class="rv-av" aria-hidden="true">H</span><div><b>Hunter M.</b><span>Google review &middot; Nov 2026</span></div></div>
             <div class="rv-stars" role="img" aria-label="5 out of 5 stars"><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg></div>
             <p class="rtag">PS5 repair</p>
             <blockquote class="rv-text">"Lami Tech Repair really came through for me. I was in a rough spot with damage to my PS5. Upon finding this site, I texted the support chat using the phone number on the site and it was super easy! I was able to correctly identify the issues I was having and sent it to be fixed promptly. Sajjad, you are a lifesaver, my console is back working perfectly! 5/5 experience. Will be bringing future consoles that may need it in the future."</blockquote>
-            <button class="rv-more" type="button" aria-expanded="false" hidden>Read more</button>
+            <button class="rv-more" type="button" data-swap="1" aria-expanded="false" hidden>Read more</button>
           </li>
           <li class="rv-card">
             <div class="rv-who"><span class="rv-av" aria-hidden="true">J</span><div><b>Jay G.</b><span>Google review &middot; Nov 2026</span></div></div>
             <div class="rv-stars" role="img" aria-label="5 out of 5 stars"><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg></div>
             <p class="rtag">PS5 Pro and PS5 Slim cleaning</p>
             <blockquote class="rv-text">"I paid for a cleaning and everything went super smooth from the transaction to the final product (ps5 pro and slim)"</blockquote>
-            <button class="rv-more" type="button" aria-expanded="false" hidden>Read more</button>
+            <button class="rv-more" type="button" data-swap="1" aria-expanded="false" hidden>Read more</button>
           </li>
           <li class="rv-card">
             <div class="rv-who"><span class="rv-av" aria-hidden="true">S</span><div><b>Steven Michael H.</b><span>Google review &middot; Nov 2026</span></div></div>
             <div class="rv-stars" role="img" aria-label="5 out of 5 stars"><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg></div>
             <p class="rtag">Controller repair</p>
             <blockquote class="rv-text">"Very helpful! My controller was fixed in a very timely manner! Sajjad was incredibly welcoming and made me feel heard. I would recommend if you need tech help in the Peabody, North Reading, or Baghdad area. #quickfix #Sajjad #goodservice"</blockquote>
-            <button class="rv-more" type="button" aria-expanded="false" hidden>Read more</button>
+            <button class="rv-more" type="button" data-swap="1" aria-expanded="false" hidden>Read more</button>
           </li>
         </ul>
         <button class="rv-nav" type="button" id="rvNext" aria-controls="rvTrack" aria-label="Next reviews"><span aria-hidden="true">&rsaquo;</span></button>
@@ -1122,6 +1196,7 @@ ol.steps li:not(:last-child)::after{content:"";position:absolute;top:20px;left:5
         </ul>
         <div class="bs-btns"><a class="btn primary" href="/shop#sell">Get an offer</a><a class="btn ghost" href="/shop#for-sale">See what's for sale</a></div>
         <p class="bs-note">Everything I sell has a fixed price, is tested, and comes with a 30-day guarantee.</p>
+        <div class="bs-stack" aria-hidden="true"><img src="/img/ps5.webp?v=2" alt="" width="180" height="180" loading="lazy" decoding="async"><img src="/img/xbox-x.webp?v=2" alt="" width="180" height="180" loading="lazy" decoding="async"><img src="/img/dualsense.webp?v=2" alt="" width="180" height="180" loading="lazy" decoding="async"></div>
       </div>
       <p class="fine">Meetups happen in a public place. The full rules are in the <a href="/legal#terms-selling-a-device-to-me">Terms of Service</a>.</p>
     </div>
@@ -1172,9 +1247,9 @@ ol.steps li:not(:last-child)::after{content:"";position:absolute;top:20px;left:5
           <p>Tell me the device and what's wrong. A photo or video helps.</p>
           <div class="ct-quick">
             <div class="ct-item"><span class="label">Call or text</span><a class="value" href="tel:+18572441258">(857)&nbsp;244&#8209;1258</a>
-              <div class="row"><a class="small-btn" href="sms:+18572441258">Text</a><a class="small-btn" href="tel:+18572441258">Call</a><button class="small-btn" type="button" data-copy="(857) 244-1258">Copy</button></div></div>
+              <div class="row"><a class="small-btn" href="sms:+18572441258">Text</a><a class="small-btn" href="tel:+18572441258">Call</a><button class="small-btn" type="button" data-swap="copy" data-copy="(857) 244-1258">Copy</button></div></div>
             <div class="ct-item"><span class="label">Email</span><a class="value" href="mailto:lamitechrepair@gmail.com">lamitechrepair@gmail.com</a>
-              <div class="row"><button class="small-btn" type="button" data-copy="lamitechrepair@gmail.com">Copy</button></div></div>
+              <div class="row"><button class="small-btn" type="button" data-swap="copy" data-copy="lamitechrepair@gmail.com">Copy</button></div></div>
             <div class="ct-item"><span class="label">Hours</span><span class="value">Every day, 9 AM to 7 PM</span><span class="ct-note">Text anytime. I reply as fast as I can during these hours.</span></div>
             <div class="ct-item"><span class="label">Location</span><span class="value">Peabody, MA</span><span class="ct-note">North Shore and beyond. No storefront.</span></div>
           </div>
@@ -1274,7 +1349,7 @@ ol.steps li:not(:last-child)::after{content:"";position:absolute;top:20px;left:5
       </div>
       <div class="qstep" data-step="price" hidden>
         <h3 class="qh" id="qPriceH" tabindex="-1">Your price</h3>
-        <div class="qprice"><p class="qprice-big" id="qPriceBig"></p><p class="qprice-for" id="qPriceFor"></p></div>
+        <div class="qprice lm-organic"><p class="qprice-big" id="qPriceBig"></p><p class="qprice-for" id="qPriceFor"></p></div>
         <p class="live-est" id="liveEst" role="status"></p>
         <ul class="qperks"><li>You approve the exact price first</li><li>No fix, no fee</li><li>30-day guarantee</li></ul>
       </div>
@@ -1294,7 +1369,7 @@ ol.steps li:not(:last-child)::after{content:"";position:absolute;top:20px;left:5
         </div>
         <p class="hint">We meet at a public spot we agree on by text. I confirm the exact time when I reply.</p>
       </div>
-      <div class="qnav"><button class="btn ghost" type="button" id="qBack" hidden>Back</button><button class="btn primary" type="submit" id="qNext">Next</button></div>
+      <div class="qnav"><button class="btn ghost" type="button" id="qBack" hidden>Back</button><button class="btn primary" type="submit" id="qNext" data-swap="1">Next</button></div>
     </form>
     <div class="diag" id="diagList" hidden>
       <h3 id="diagListTitle" tabindex="-1">What do you notice?</h3>
@@ -1316,12 +1391,12 @@ ol.steps li:not(:last-child)::after{content:"";position:absolute;top:20px;left:5
     </div>
     <div class="result" id="issueResult" hidden>
       <p class="estimate" id="estimate"></p>
-      <p><b>Ready to send.</b> Add a photo or video. I'll reply with your exact price.</p>
+      <div class="ready" id="readyRow"><p><b>Ready to send.</b> Add a photo or video. I'll reply with your exact price.</p></div>
       <label for="msgText" style="font:600 14px var(--body);display:block;margin:10px 0 6px">Message</label>
       <textarea id="msgText" readonly></textarea>
       <div class="dlg-actions">
         <a class="btn primary" id="smsLink" href="#">Open text message</a>
-        <button class="btn ghost" type="button" id="copyMsg">Copy message</button>
+        <button class="btn ghost" type="button" id="copyMsg" data-swap="copy">Copy message</button>
         <a class="btn ghost" id="mailLink" href="#" data-desk="Email it to me">Email instead</a>
       </div>
       <p class="hint" data-desk-hint="On a computer? Email it, or copy it and text (857) 244-1258 from your phone.">Goes to (857) 244-1258. Button not working? Copy and send it yourself.</p>
@@ -1393,7 +1468,7 @@ ol.steps li:not(:last-child)::after{content:"";position:absolute;top:20px;left:5
 document.querySelectorAll('[data-copy]').forEach(function(b){
   b.addEventListener('click',function(){
     var t=b.getAttribute('data-copy'),old=b.dataset.label||(b.dataset.label=b.textContent);
-    function done(ok){b.textContent=ok?'Copied':'Select it';setTimeout(function(){b.textContent=old},1600)}
+    function done(ok){b.textContent=ok?'Copied':'Select it';if(ok&&window.LM)LM.toast(t+' copied');setTimeout(function(){b.textContent=old},1600)}
     try{navigator.clipboard.writeText(t).then(function(){done(true)},function(){done(false)})}catch(e){done(false)}
   });
 });
@@ -1478,7 +1553,7 @@ document.addEventListener('click',function(e){
     el.innerHTML=m?estText(pick.value):'<b>Pick your model</b> above to see the price.';
   }
   function openDevice(key,from,model){
-    var d=DEVICES[key]; if(!d) return; current=d; currentKey=key; diagKeep=null; opener=from||document.activeElement;
+    var d=DEVICES[key]; if(!d) return; current=d; currentKey=key; diagKeep=null; cheered=false; opener=from||document.activeElement;
     modelOpts.innerHTML='';
     if(d.models){
       d.models.concat([['Other or not sure','other']]).forEach(function(m,i){
@@ -1581,7 +1656,7 @@ document.addEventListener('click',function(e){
   function showErrs(list){
     err.innerHTML='<b>Fix '+(list.length>1?'these':'this')+' to get your quote:</b><ul>'+list.map(function(x){ return '<li>'+x[0]+'</li>'; }).join('')+'</ul>';
     err.hidden=false; list.forEach(function(x){ x[1].classList.add('invalid'); if(x[1].tagName!=='FIELDSET') x[1].setAttribute('aria-invalid','true'); });
-    dlgBox.scrollTop=0; err.focus({preventScroll:true});
+    dlgBox.scrollTop=0; err.focus({preventScroll:true}); window.LM&&LM.shake(err);
   }
   otherText.addEventListener('input',function(){ if(otherText.value.trim().length>=3) fixed(otherText); });
   modelOther.addEventListener('input',function(){ if(modelOther.value.trim()) fixed(modelOther); });
@@ -1608,6 +1683,7 @@ document.addEventListener('click',function(e){
     var c=pick?cardPrice(pick.value):'', mt=c.match(/\$\d+/);
     big.textContent=mt?'From '+mt[0]:/Free/.test(c)?'Free AA swap':'Price after I see it';
     forEl.textContent=devName()+(pick?', '+(pick.value==='Other'?'something else':(pick.dataset.label||pick.value).toLowerCase()):'');
+    window.LM&&LM.pop(big);
     liveEst();
   }
   /* A slow double-tap must not answer the screen that just appeared under the finger */
@@ -1622,7 +1698,7 @@ document.addEventListener('click',function(e){
     form.querySelectorAll('.qstep').forEach(function(el){ el.hidden=el.dataset.step!==name; });
     qStepTxt.textContent='Step '+(i+1)+' of '+n;
     qBar.innerHTML=''; for(var k=0;k<n;k++){ var sp=document.createElement('span'); if(k<=i) sp.className='on'; qBar.appendChild(sp); }
-    qBack.hidden=i===0; qNext.textContent=i===n-1?'Get my quote':'Next';
+    qBack.hidden=i===0; var nt=i===n-1?'Get my quote':'Next'; if(qNext.textContent!==nt) qNext.textContent=nt;
     if(name==='issue'){ refreshCards(); var pm=pickedModel(); if(diagCta) diagCta.hidden=!!current.other||!!(pm&&/^(PS[1-4]|Xbox 360|original Xbox)$/.test(pm.value)); } /* the self-check steps are for newer consoles */
     if(name==='price') renderPrice();
     clearErrs(); dlgBox.scrollTop=0;
@@ -1678,12 +1754,14 @@ document.addEventListener('click',function(e){
     out+=' Timing: '+(w?WHEN[w.value]:'flexible, let\'s set it by text')+'.';
     return out;
   }
+  var readyRow=document.getElementById('readyRow'), cheered=false; /* one burst per opened form, not again after "Change something" */
   function showMsg(msg){
     stepAt=Date.now();
     msgText.value=msg;
     sms.href='sms:'+PHONE+'?&body='+encodeURIComponent(msg);
     mail.href='mailto:'+EMAIL+'?subject='+encodeURIComponent(current.other?'Repair quote':'Repair quote: '+current.name)+'&body='+encodeURIComponent(msg);
     form.hidden=true; diagList.hidden=true; diagRes.hidden=true; result.hidden=false; msgText.focus(); try{msgText.setSelectionRange(0,0);}catch(e){} msgText.scrollTop=0;
+    if(window.LM){ var old=readyRow.querySelector('.lm-check'), ck=LM.check(); if(old) old.remove(); readyRow.insertBefore(ck,readyRow.firstChild); if(!cheered){ cheered=true; LM.confetti(ck); } }
   }
   function showDiagList(){ stepAt=Date.now();
     var list=DIAG[DIAG_OF[currentKey]]||[]; symptomsEl.innerHTML='';
@@ -1723,7 +1801,7 @@ document.addEventListener('click',function(e){
   document.getElementById('backBtn').addEventListener('click',function(){ result.hidden=true; form.hidden=false; showStep(current.other||diagKeep||opts.querySelector('input:checked')?STEPS.length-1:STEPS.indexOf('issue')); });
   document.getElementById('copyMsg').addEventListener('click',function(){
     var b=this, old=b.dataset.label||(b.dataset.label=b.textContent);
-    function done(ok){ b.textContent=ok?'Copied':'Select the message above'; if(!ok){msgText.select();} setTimeout(function(){b.textContent=old},1800); }
+    function done(ok){ b.textContent=ok?'Copied':'Select the message above'; if(!ok){msgText.select();} else if(window.LM) LM.toast('Message copied'); setTimeout(function(){b.textContent=old},1800); }
     try{ navigator.clipboard.writeText(msgText.value).then(function(){done(true)},function(){done(false)}); }catch(x){ done(false); }
   });
   var lastTap=0; document.addEventListener('click',function(e){ if(e.target.tagName!=='DIALOG') lastTap=Date.now(); });
@@ -1809,7 +1887,7 @@ document.addEventListener('click',function(e){
   function rank(q){ if(/^\s*repairs?\s*$/i.test(q)) q='prices'; if(/^\s*screen\s*$/i.test(q)) q='phone'; if(/^ xbox( wont work| not working| repair)? $/.test(norm(q))) q='xbox cleaning'; return IDX.map(function(e){return {e:e,s:score(q,e)};}).filter(function(r){return r.s>0;}).sort(function(a,b){return b.s-a.s;}).map(function(r){return r.e;}); }
   var input=document.getElementById('q'), list=document.getElementById('sugg'), msg=document.getElementById('searchMsg'), sform=document.getElementById('siteSearch');
   function goTo(e){
-    var go=sform.querySelector('button'); if(go) go.focus({preventScroll:true}); /* pop-ups return focus here when they close; the button, so phones don't open the keyboard */
+    var go=sform.querySelector('button[type=submit]'); if(go) go.focus({preventScroll:true}); /* pop-ups return focus here when they close; the button, so phones don't open the keyboard */
     list.hidden=true;
     track('site_search',{result:e.label});
     if(e.paused){ openPause(e.paused,true); return; }
@@ -1844,7 +1922,17 @@ document.addEventListener('click',function(e){
   document.addEventListener('click',function(e){ if(!sform.contains(e.target)){ list.hidden=true; } });
   sform.addEventListener('focusout',function(e){ if(e.relatedTarget&&!sform.contains(e.relatedTarget)) list.hidden=true; });
   input.addEventListener('click',function(){ if(list.hidden) render(); });
-  sform.addEventListener('submit',function(e){ e.preventDefault(); var q=input.value.trim(); if(!q){ input.focus(); return; } var r=results(q); if(r.length) goTo(r[0]); else render(); });
+  sform.addEventListener('submit',function(e){ e.preventDefault(); var q=input.value.trim(); if(!q){ input.focus(); return; } var r=results(q); if(r.length) goTo(r[0]); else { render(); window.LM&&LM.shake(sform.querySelector('.search-row')); } });
+  /* Clear button: the box empties right away, a copy of the text blurs out on top */
+  var qx=document.getElementById('qClear'), qBox=input.parentNode, ghost=null;
+  function dropGhost(){ if(ghost){ ghost.remove(); ghost=null; } }
+  function syncX(){ qx.hidden=!input.value; if(input.value) dropGhost(); }
+  input.addEventListener('input',syncX); window.addEventListener('pageshow',syncX); syncX();
+  qx.addEventListener('click',function(){
+    dropGhost();
+    if(window.LM&&!LM.still()){ ghost=document.createElement('span'); ghost.className='q-ghost'; ghost.setAttribute('aria-hidden','true'); ghost.textContent=input.value; qBox.appendChild(ghost); ghost.scrollLeft=input.scrollLeft; ghost.addEventListener('animationend',dropGhost); }
+    input.value=''; render(); input.focus(); syncX();
+  });
   water.addEventListener('close',function(){ document.getElementById('waterBack').textContent='Pick a different problem'; });
  
 })();
@@ -1985,5 +2073,44 @@ document.addEventListener('click',function(e){
   document.querySelectorAll('[data-desk-hint]').forEach(function(h){ h.textContent=h.getAttribute('data-desk-hint'); });
 })();
 </script>
+<script>
+/* Motion for this page only. Everything here is extra: the page works the same without it. */
+(function(){
+  /* Cards tilt toward the mouse. The side under the mouse comes closer, so the edge never slips away from it. */
+  var fine=matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
+  document.querySelectorAll('.dev-card,.svc-card').forEach(function(c){
+    c.addEventListener('pointermove',function(e){
+      if(!fine.matches||e.pointerType!=='mouse') return;
+      var r=c.getBoundingClientRect(), x=Math.max(-1,Math.min(1,(e.clientX-r.left)/r.width*2-1)), y=Math.max(-1,Math.min(1,(e.clientY-r.top)/r.height*2-1));
+      c.classList.add('tilt'); c.style.transform='perspective(800px) rotateX('+(y*5).toFixed(2)+'deg) rotateY('+(-x*5).toFixed(2)+'deg)';
+    });
+    c.addEventListener('pointerleave',function(){ c.classList.remove('tilt'); c.style.transform=''; });
+  });
+
+  function seen(el,fn){ if(!el||!window.IntersectionObserver) return; var io=new IntersectionObserver(function(es){ if(es.some(function(e){ return e.isIntersecting; })){ io.disconnect(); fn(); } },{threshold:1,rootMargin:'0px 0px -8% 0px'}); io.observe(el); }
+  seen(document.querySelector('.rv-ring'),function(){ window.LM&&LM.pop(document.querySelector('.rv-ring b')); });
+  var soon=document.getElementById('soonTxt');
+  seen(soon,function(){ soon.classList.add('lm-shimmer'); soon.addEventListener('animationend',function(){ soon.classList.remove('lm-shimmer'); }); });
+
+  /* Row of reviewer initials, made from the review cards so it is never out of date */
+  var cards=[].slice.call(document.querySelectorAll('#rvTrack>.rv-card')), acts=document.querySelector('.rv-actions'), MAX=7;
+  if(!cards.length||!acts) return;
+  var ul=document.createElement('ul'); ul.className='rv-faces'; ul.setAttribute('aria-label','Jump to a review');
+  function go(card){
+    if(!card.getClientRects().length) document.getElementById('rvMore').click(); /* phones start with four reviews showing */
+    card.classList.add('hit'); card.setAttribute('tabindex','-1'); card.focus({preventScroll:true});
+    card.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center',inline:'start'});
+  }
+  function face(text,name,label,card){
+    var li=document.createElement('li'), b=document.createElement('button'), f=document.createElement('span'), t=document.createElement('span');
+    b.type='button'; b.setAttribute('aria-label',label); f.className='rv-face'; f.textContent=text; t.className='rv-name'; t.textContent=name;
+    b.append(f,t); b.addEventListener('click',function(){ go(card); }); li.appendChild(b); ul.appendChild(li);
+  }
+  cards.slice(0,MAX).forEach(function(c){ var n=c.querySelector('.rv-who b').textContent; face(c.querySelector('.rv-av').textContent,n,n+', go to review',c); });
+  var more=cards.length-MAX; if(more>0) face('+'+more,more+' more','+'+more+' more reviews',cards[MAX]);
+  acts.insertBefore(ul,acts.firstChild);
+})();
+</script>
+<script src="/motion.js"></script>
 </body>
 </html>

@@ -182,6 +182,7 @@ html.locked{overflow:hidden}
 @media (min-width:861px){.menu-panel .mgrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;padding-top:22px}.menu-panel .mfoot{padding-left:max(28px,env(safe-area-inset-left,0px));padding-right:max(28px,env(safe-area-inset-right,0px))}}
 @media (max-width:340px){.menu-panel .mgrid{grid-template-columns:1fr}}
 </style>
+<link rel="stylesheet" href="/motion.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
@@ -251,10 +252,10 @@ html.locked{overflow:hidden}
     <p class="updated">The link may be old or mistyped.</p>
   </div>
   <article>
-    <p><a href="/">Go to the home page</a></p>
-    <p><a href="/#fix">Get a repair quote</a></p>
-    <p><a href="/#prices">See prices</a></p>
-    <p><a href="/legal">Terms, privacy and accessibility</a></p>
+    <p><a class="lm-more" href="/">Go to the home page<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+    <p><a class="lm-more" href="/#fix">Get a repair quote<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+    <p><a class="lm-more" href="/#prices">See prices<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+    <p><a class="lm-more" href="/legal">Terms, privacy and accessibility<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
     <p>Or text me at <a href="sms:+18572441258">(857)&nbsp;244&#8209;1258</a>.</p>
   </article>
 </main>
@@ -361,5 +362,6 @@ html.locked{overflow:hidden}
   var mp=document.getElementById('menuPanel'); if(mp) watch(mp,function(e){ return !e.hidden; });
 })();
 </script>
+<script src="/motion.js"></script>
 </body>
 </html>
