@@ -69,8 +69,8 @@
     im.addEventListener('error',function(){ im.classList.remove('lm-sk'); },{once:true});
   });
 
-  /* Headings below the screen: words rise in when scrolled to */
-  if(!still()&&window.IntersectionObserver){
+  /* Home only: headings below the screen rise in when scrolled to */
+  if(document.getElementById('fix')&&!still()&&window.IntersectionObserver){
     var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(!e.isIntersecting) return; var h=e.target; io.unobserve(h); h.classList.add('lm-go'); setTimeout(function(){ h.textContent=h._t; h.classList.remove('lm-go'); },1500); }); },{rootMargin:'0px 0px -8% 0px'});
     document.querySelectorAll('main h2').forEach(function(h){
       if(h.children.length||h.getBoundingClientRect().top<innerHeight) return;
@@ -99,3 +99,17 @@
   document.addEventListener('click',function(e){ if(g.hasAttribute('data-open')&&!g.contains(e.target)&&!(e.target.closest&&e.target.closest('dialog'))) goo(false); });
   g.addEventListener('focusout',function(e){ if(e.relatedTarget&&!g.contains(e.relatedTarget)&&!e.relatedTarget.closest('dialog')) goo(false); });
 })();
+
+/* Count taps on Call, Text, Email and social buttons in Google Analytics */
+document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a[href]'); if(!a||typeof gtag!=='function') return;
+  var h=a.getAttribute('href'), ev=null, where=a.closest('.callbar')?'phone_bar':(a.closest('header')?'header':(a.closest('section')||{}).id||'page');
+  if(h.indexOf('tel:')===0) ev='click_call';
+  else if(h.indexOf('sms:')===0) ev='click_text';
+  else if(h.indexOf('mailto:')===0) ev='click_email';
+  else if(/facebook\.com/.test(h)) ev='click_facebook';
+  else if(/yelp\.com/.test(h)) ev='click_yelp';
+  else if(/g\.page\/r\//.test(h)) ev='click_google_review';
+  else if(/maps\.apple\.com|google\.com\/maps/.test(h)) ev='click_maps';
+  if(ev) gtag('event',ev,{link_location:where});
+});

@@ -9,6 +9,8 @@
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
+  /* Browser asks not to be tracked: Google Analytics stays off */
+  if(navigator.globalPrivacyControl||navigator.doNotTrack==='1') window['ga-disable-G-7TWFJ6V5KK']=true;
   gtag('js', new Date());
   gtag('config', 'G-7TWFJ6V5KK');
 </script>
@@ -861,18 +863,15 @@ ol.steps li:not(:last-child)::after{content:"";position:absolute;top:20px;left:5
 @media (prefers-reduced-motion:no-preference){
  .picker .dev-card{transition:background-color .15s ease,border-color .15s ease,transform .45s cubic-bezier(.2,.8,.2,1),scale .26s cubic-bezier(.3,1.5,.5,1)}
  .picker .dev-card:active{transition-duration:.05s}
- .svc-card{transition:transform .45s cubic-bezier(.2,.8,.2,1)}
- .picker .dev-card.tilt,.svc-card.tilt{transition-duration:.15s}
- .dev-pic img,.dev-pic svg,.svc-card img{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+ .picker .dev-card.tilt{transition-duration:.15s}
+ .dev-pic img,.dev-pic svg{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
  .dev-card.tilt .dev-pic>*{transform:translateY(-5px) scale(1.05)}
- .svc-card.tilt img{transform:scale(1.04)}
  .q-ghost{animation:qGone .42s ease-in forwards}
  .rv-face{transition:transform .28s cubic-bezier(.2,1.4,.4,1)}.rv-name{transition:opacity .15s ease}
  .rv-faces li:hover .rv-face,.rv-faces li:has(:focus-visible) .rv-face{transform:translateY(-6px) scale(1.12)}
  .rv-faces li:hover+li .rv-face,.rv-faces li:has(:focus-visible)+li .rv-face{transform:translateX(5px)}
  .rv-faces li:has(+li:hover) .rv-face,.rv-faces li:has(+li :focus-visible) .rv-face{transform:translateX(-5px)}
  .btn:hover>.rv-like svg,.btn:focus-visible>.rv-like svg{animation:likePop .45s cubic-bezier(.2,1.5,.4,1)}
- .btn:hover>.rv-like::after,.btn:focus-visible>.rv-like::after{animation:likeBurst .5s ease-out}
  .btn:active>.rv-like svg{animation:likePress .45s cubic-bezier(.2,1.5,.4,1)}
  .btn:active>.rv-like::after{animation:likeBurst2 .5s ease-out}
  .bs-stack img{transition:transform .4s cubic-bezier(.2,1.2,.4,1)}
@@ -883,7 +882,6 @@ ol.steps li:not(:last-child)::after{content:"";position:absolute;top:20px;left:5
 @keyframes qGone{to{opacity:0;filter:blur(9px);transform:translateX(10px)}}
 @keyframes likePop{0%{transform:scale(.5) rotate(-25deg)}100%{transform:none}}
 @keyframes likePress{0%{transform:scale(.6)}100%{transform:none}}
-@keyframes likeBurst{0%{opacity:0;transform:scale(.3)}35%{opacity:1}100%{opacity:0;transform:scale(1.25)}}
 @keyframes likeBurst2{0%{opacity:0;transform:scale(.3)}30%{opacity:1}100%{opacity:0;transform:scale(1.35)}}
 /* questions open and close smoothly */
 .faq{interpolate-size:allow-keywords}
@@ -1262,7 +1260,7 @@ ol.steps li:not(:last-child)::after{content:"";position:absolute;top:20px;left:5
         <details><summary>What if you can't fix it?</summary><p>You pay nothing. I put it back together the way it came and return it.</p></details>
         <details><summary>Do you pick up or meet me?</summary><p>We meet at a public spot we agree on by text. I don't do pickups, and I don't take devices at my home.</p></details>
         <details><summary>How do I pay?</summary><p>Cash or Zelle, after you've seen it working. Nothing up front.</p></details>
-        <details><summary>What if it breaks again?</summary><p>If the same problem comes back within 30 days, I fix it free. Drops and spills aren't covered. See the <a href="/legal#terms-30-day-guarantee">guarantee terms</a>.</p></details>
+        <details><summary>What if it breaks again?</summary><p>If the same problem comes back within 30 days, I fix it free. If I can't, you get your money back. Drops and spills aren't covered. See the <a href="/legal#terms-30-day-guarantee">guarantee terms</a>.</p></details>
         <details><summary>Can I test for drift myself?</summary><p>Yes, use the free <a href="/drift-test">drift tester</a>. It runs in your browser and nothing is sent to me.</p></details>
         <details><summary>Do you buy or sell devices?</summary><p>Yes. I buy electronics in any condition and sell ones I've repaired and tested. See the <a href="/shop">Buy &amp; sell page</a>.</p></details>
         <details><summary>Is my data private?</summary><p>I don't look through your files and never need your passwords. Back up anything important first.</p></details>
@@ -1506,21 +1504,6 @@ document.querySelectorAll('[data-copy]').forEach(function(b){
     function done(ok){b.textContent=ok?'Copied':'Select it';if(ok&&window.LM)LM.toast(t+' copied');setTimeout(function(){b.textContent=old},1600)}
     try{navigator.clipboard.writeText(t).then(function(){done(true)},function(){done(false)})}catch(e){done(false)}
   });
-});
-</script>
-<script>
-/* Count taps on Call, Text, Email and social buttons in Google Analytics */
-document.addEventListener('click',function(e){
-  var a=e.target.closest&&e.target.closest('a[href]'); if(!a||typeof gtag!=='function') return;
-  var h=a.getAttribute('href'), ev=null, where=a.closest('.callbar')?'phone_bar':(a.closest('header')?'header':(a.closest('section')||{}).id||'page');
-  if(h.indexOf('tel:')===0) ev='click_call';
-  else if(h.indexOf('sms:')===0) ev='click_text';
-  else if(h.indexOf('mailto:')===0) ev='click_email';
-  else if(/facebook\.com/.test(h)) ev='click_facebook';
-  else if(/yelp\.com/.test(h)) ev='click_yelp';
-  else if(/g\.page\/r\//.test(h)) ev='click_google_review';
-  else if(/maps\.apple\.com|google\.com\/maps/.test(h)) ev='click_maps';
-  if(ev) gtag('event',ev,{link_location:where});
 });
 </script>
 <script>
@@ -2123,7 +2106,7 @@ document.addEventListener('click',function(e){
 (function(){
   /* Cards tilt toward the mouse. The side under the mouse comes closer, so the edge never slips away from it. */
   var fine=matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
-  document.querySelectorAll('.dev-card,.svc-card').forEach(function(c){
+  document.querySelectorAll('.dev-card').forEach(function(c){
     c.addEventListener('pointermove',function(e){
       if(!fine.matches||e.pointerType!=='mouse') return;
       var r=c.getBoundingClientRect(), x=Math.max(-1,Math.min(1,(e.clientX-r.left)/r.width*2-1)), y=Math.max(-1,Math.min(1,(e.clientY-r.top)/r.height*2-1));
