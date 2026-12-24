@@ -919,7 +919,7 @@ ol.steps li:not(:last-child)::after{content:"";position:absolute;top:20px;left:5
 }
 @media (forced-colors:active){.rv-carousel .rv-track{-webkit-mask:none!important;mask:none!important}}
 </style>
-<link rel="stylesheet" href="/motion.css">
+<link rel="stylesheet" href="/motion.css?v=2">
 </head>
 <body style="margin:0">
 
@@ -1559,6 +1559,7 @@ document.querySelectorAll('[data-copy]').forEach(function(b){
     if(m&&m.value==='other'&&!con&&issue==='Battery dies fast') v=null;
     else if(e){ if(e.c&&(currentKey==='ps5'||currentKey==='xbox')) v=e.c; else if(e.p&&(currentKey==='dualsense'||currentKey==='xbox-pad')&&kind!=='edge'&&kind!=='elite') v=e.p; }
     if(issue==='Battery dies fast'&&currentKey==='xbox-pad'&&m&&m.value!=='other'&&kind!=='elite') return '<b>Free.</b> This controller takes AA batteries, and I swap them at no charge.';
+    if(issue==='Battery dies fast'&&currentKey==='xbox-pad'&&m&&m.value==='other') return '<b>Free if it takes AA batteries.</b> If not, I\'ll give you a price once I see it.';
     if(PAUSED[issue]) return '<b>Paused right now.</b> I\'m not doing this one while I upgrade my tools.';
     return v?'<b>Estimated price: '+v+'.</b> It can change once I see it, and you approve the exact price before any work.':'<b>About the price:</b> I\'ll give you a price once I see it. Quotes are free.';
   }
@@ -1690,7 +1691,7 @@ document.querySelectorAll('[data-copy]').forEach(function(b){
     if(PAUSED[issue]) return 'Paused right now &middot; see shops that do it';
     if(issue==='Button or D-pad not working') return 'Price after I see it &middot; no soldering needed';
     if(issue==='Other') return 'Price after I see it &middot; no soldering jobs right now';
-    if(pad&&m&&m.value==='other'&&issue==='Battery dies fast') return 'Price after I see it';
+    if(pad&&m&&m.value==='other'&&issue==='Battery dies fast') return currentKey==='xbox-pad'?'Free if it takes AA batteries':'Price after I see it';
     if(issue==='Needs a cleaning (dusty or overheating)'&&!pad) v='$60';
     else if(issue==='Stick drift'&&pad&&kind!=='edge'&&kind!=='elite') return '<b>From $30</b> &middot; cleaning only for now';
     else if(issue==='Bumper not working'&&((currentKey==='xbox-pad'&&kind!=='elite')||(currentKey==='dualsense'&&kind!=='edge'))) return '<b>From $25</b> &middot; if it doesn\'t need soldering';
@@ -1856,7 +1857,7 @@ document.querySelectorAll('[data-copy]').forEach(function(b){
     {label:'Controller repair',note:'Controllers',go:'#controllers',k:['controller','controllers','controler','gamepad','joystick','joy stick','analog','thumbstick']},
     {label:'Bumper repair',note:'From $25, if it doesn\'t need soldering',go:'#prices',k:['bumper','bumpers','rb','lb','r1','l1']},
     {label:'PlayStation controller buttons',note:'Price after I see it, no soldering',dev:'dualsense',k:['button','buttons','stuck button','sticky button','dpad','d-pad','x button','circle button','square button','triangle button','ps5 button','ps4 button']},
-    {label:'Trigger or Xbox button repair',note:'Paused right now',paused:'button',k:['trigger','triggers','button','buttons','stuck button','sticky button','rt','lt','r2','l2']},
+    {label:'Trigger or Xbox button repair',note:'Paused right now',paused:'button',k:['xbox button','xbox buttons','xbox controller button','xbox controller buttons','trigger','triggers','button','buttons','stuck button','sticky button','rt','lt','r2','l2']},
     {label:'Controller charging or connection',note:'Paused right now',paused:'pad',k:['charging','wont charge','charging port','wont connect','pairing']},
     {label:'Console cleaning',note:'Consoles',go:'#consoles',k:['console','consoles','console repair','game console','gaming','clean','cleaning','dust','dusty','overheat','overheating','hot','loud','noise','noisy','fan','thermal paste','repaste','liquid metal','wont turn on','shuts off']},
     {label:'Won\'t turn on or disc drive',note:'Paused right now',paused:'power',k:['wont turn on','dead console','no power','disc drive','disc','wont read disc']},
@@ -2137,6 +2138,6 @@ document.querySelectorAll('[data-copy]').forEach(function(b){
   acts.insertBefore(ul,acts.firstChild);
 })();
 </script>
-<script src="/motion.js"></script>
+<script src="/motion.js?v=2"></script>
 </body>
 </html>
