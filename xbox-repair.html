@@ -232,7 +232,7 @@ html.locked{overflow:hidden}
 <header>
   <div class="wrap">
     <a class="brand" href="/" aria-label="Lami Tech Repair, home"><svg aria-hidden="true"><use href="#logo"/></svg><span>Lami Tech <b>Repair</b></span></a>
-    <a class="nav-quote" href="/#fix">Get a quote</a>
+    <nav class="hnav" aria-label="Main"><a href="/#prices">Prices</a><a href="/#reviews">Reviews</a><a href="/#how">How it works</a><a href="/shop">Buy &amp; sell</a><a href="/drift-test">Drift test</a></nav><a class="nav-quote" href="/#fix">Get a quote</a>
     <a class="nav-call" href="tel:+18572441258">(857)&nbsp;244&#8209;1258</a>
     <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menuPanel"><span class="bars" aria-hidden="true"><i></i></span><span class="lbl">Menu</span></button>
   </div>
@@ -271,12 +271,13 @@ html.locked{overflow:hidden}
   </div>
 </header>
 <noscript><p style="margin:0;padding:12px 20px;text-align:center">The menu and quote form need JavaScript. Call or text <a href="tel:+18572441258" style="color:inherit">(857) 244-1258</a>, or see <a href="/consoles" style="color:inherit">consoles</a>, <a href="/controllers" style="color:inherit">controllers</a> and <a href="/shop" style="color:inherit">buy and sell</a>.</p></noscript>
-<main class="page townp" id="main">
+<main class="page townp has-pic" id="main">
   <p class="eyebrow">Xbox Series X|S</p>
   <h1>Xbox repair in Peabody.</h1>
   <p class="lede">I deep clean Xbox consoles (Series X, Series S, One, 360 and the original) in Peabody. You get the price before I touch anything.</p>
   <p class="pause-note"><b>No soldering jobs right now.</b> Cleanings, bumpers and batteries are still on. HDMI ports, power problems, charging ports, new sticks, buttons and triggers are paused while I upgrade my tools.</p>
   <div class="cta"><a class="btn primary lm-more" href="/#quote-xbox">Get a quote online<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn ghost" href="sms:+18572441258">Text me for a price</a></div>
+  <img class="sv-pic xbox" src="/img/work-xbox-teardown.webp?v=2" alt="An Xbox Series X fully taken apart on the bench" width="900" height="675" decoding="async">
 
   <h2>Problems I fix</h2>
   <table>
@@ -373,8 +374,9 @@ html.locked{overflow:hidden}
   }
   /* Extra letter spacing or a bigger font can make the bar too wide: wrap it instead of cutting off Menu */
   var bar=hdr.querySelector('.wrap');
-  function fit(){ hdr.classList.remove('tight'); hdr.classList.toggle('tight',bar.scrollWidth>bar.clientWidth); }
-  fit(); window.addEventListener('resize',fit);
+  function fit(){ if(document.fonts&&document.fonts.status!=='loaded') return; hdr.classList.remove('tight'); hdr.classList.toggle('tight',bar.scrollWidth>bar.clientWidth); }
+  if(document.fonts) document.fonts.ready.then(fit); else fit();
+  window.addEventListener('resize',fit);
   if(window.ResizeObserver){ var ro=new ResizeObserver(fit); [].forEach.call(bar.children,function(el){ ro.observe(el); }); }
   btn.addEventListener('click',function(){ setOpen(panel.hidden); });
   panel.addEventListener('click',function(e){ if(e.target.closest('a')) setOpen(false); });

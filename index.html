@@ -859,7 +859,8 @@ ol.steps li:not(:last-child)::after{content:"";position:absolute;top:20px;left:5
 @media print{.rv-faces,.bs-stack{display:none!important}}
 @media (forced-colors:active){.rv-face,.rv-name,.bs-stack img{border:1px solid CanvasText}.rv-like svg{fill:none!important}}
 @media (prefers-reduced-motion:no-preference){
- .picker .dev-card{transition:background-color .15s ease,border-color .15s ease,transform .45s cubic-bezier(.2,.8,.2,1)}
+ .picker .dev-card{transition:background-color .15s ease,border-color .15s ease,transform .45s cubic-bezier(.2,.8,.2,1),scale .26s cubic-bezier(.3,1.5,.5,1)}
+ .picker .dev-card:active{transition-duration:.05s}
  .svc-card{transition:transform .45s cubic-bezier(.2,.8,.2,1)}
  .picker .dev-card.tilt,.svc-card.tilt{transition-duration:.15s}
  .dev-pic img,.dev-pic svg,.svc-card img{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
@@ -884,6 +885,37 @@ ol.steps li:not(:last-child)::after{content:"";position:absolute;top:20px;left:5
 @keyframes likePress{0%{transform:scale(.6)}100%{transform:none}}
 @keyframes likeBurst{0%{opacity:0;transform:scale(.3)}35%{opacity:1}100%{opacity:0;transform:scale(1.25)}}
 @keyframes likeBurst2{0%{opacity:0;transform:scale(.3)}30%{opacity:1}100%{opacity:0;transform:scale(1.35)}}
+/* questions open and close smoothly */
+.faq{interpolate-size:allow-keywords}
+.faq summary::after,.faq details[open] summary::after{content:"+"}
+.faq details[open] summary::after{transform:rotate(45deg)}
+@media screen and (prefers-reduced-motion:no-preference){
+ .faq summary::after{transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+ .faq details::details-content{block-size:0;opacity:0;overflow:clip;transition:block-size .28s cubic-bezier(.2,.8,.2,1),opacity .2s ease,content-visibility .28s allow-discrete}
+ .faq details[open]::details-content{block-size:auto;opacity:1}
+}
+/* quote steps slide the way you are going, the bar fills */
+@media (prefers-reduced-motion:no-preference){
+ .qstep{transition:opacity .2s ease,transform .26s cubic-bezier(.2,.8,.2,1)}
+ @starting-style{.qstep:not([hidden]){opacity:0;transform:translateX(calc(28px*var(--dir,1)))}}
+ .qbar span.on:not(:has(+.on)){background:linear-gradient(var(--accent),var(--accent)) no-repeat,var(--line);animation:qFill .32s cubic-bezier(.2,.8,.2,1)}
+}
+@keyframes qFill{from{clip-path:inset(0 calc(100%*var(--fill,1)) 0 0)}}
+/* the line between the steps lights up as you scroll, where the browser can */
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference) and (min-width:701px){
+ ol.steps{view-timeline:--steps}
+ ol.steps li:not(:last-child) h3::before{content:"";position:absolute;top:20px;left:54px;right:-14px;height:1.5px;background:var(--accent);transform-origin:0 50%;animation:stepLine linear both;animation-timeline:--steps}
+ ol.steps li:nth-child(1) h3::before{animation-range:cover 18% cover 28%}
+ ol.steps li:nth-child(2) h3::before{animation-range:cover 28% cover 38%}
+ ol.steps li:nth-child(3) h3::before{animation-range:cover 38% cover 48%}
+}}
+@keyframes stepLine{from{transform:scaleX(0)}}
+/* reviews: arrows above the cards, and the row fades out while there is more */
+.rv-card{border-left:1px solid var(--line)}
+@media (min-width:601px){
+ .rv-carousel{grid-template-columns:1fr 44px 44px}.rv-track{grid-column:1/-1;grid-row:2}#rvPrev{grid-column:2;grid-row:1}#rvNext{grid-column:3;grid-row:1}
+ .rv-carousel:has(#rvNext:not([aria-disabled=true])) .rv-track:not(:focus-visible){-webkit-mask:linear-gradient(90deg,#000 calc(100% - 72px),transparent);mask:linear-gradient(90deg,#000 calc(100% - 72px),transparent)}
+}
 </style>
 <link rel="stylesheet" href="/motion.css">
 </head>
@@ -1577,7 +1609,10 @@ document.addEventListener('click',function(e){
     otherBox.hidden=!d.other; otherText.value=''; liveEst(); clearErrs(); result.hidden=true; diagList.hidden=true; diagRes.hidden=true; form.hidden=false;
     hoTown.value=''; form.querySelectorAll('input[name="hoWhen"]').forEach(function(r){ r.checked=false; });
     STEPS=d.other?['issue','meet']:['model','issue','price','meet'];
-    dlg.showModal(); showStep(d.other?0:(modelOpts.querySelector('input:checked')?1:0));
+    dlg.showModal(); si=0;
+    /* grow out of the tile that was pressed */
+    var r=from&&from.getBoundingClientRect(); dlg.style.transformOrigin=r?(r.left+r.width/2-dlg.offsetLeft)+'px '+(r.top+r.height/2-dlg.offsetTop)+'px':'';
+    showStep(d.other?0:(modelOpts.querySelector('input:checked')?1:0));
     track('quote_open',{device:d.name});
   }
   /* Repair pages link to /#quote-ps5 etc. to open that device's quote form */
@@ -1693,6 +1728,7 @@ document.addEventListener('click',function(e){
     if(Math.hypot(curP[0]-prevP[0],curP[1]-prevP[1])<30){ e.preventDefault(); e.stopImmediatePropagation(); }
   },true);
   function showStep(i){
+    form.style.setProperty('--dir',i<si?-1:1); form.style.setProperty('--fill',i<si?0:1);
     stepAt=Date.now(); si=i; var name=STEPS[i], n=STEPS.length;
     form.querySelectorAll('.qstep').forEach(function(el){ el.hidden=el.dataset.step!==name; });
     qStepTxt.textContent='Step '+(i+1)+' of '+n;

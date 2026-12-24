@@ -252,6 +252,7 @@ html.locked{overflow:hidden}
 .dt-demo-note{margin:12px 0 0;color:var(--accent);font-weight:600}
 .dt-scale{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:8px}
 .dt-scale li{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 16px;display:flex;flex-wrap:wrap;gap:4px 14px}
+.dt-scale li.you{border-color:var(--accent);background:rgba(34,211,238,.1)}.dt-scale li.you::after{content:attr(data-you);color:var(--accent);font-weight:700}
 .dt-scale b{min-width:112px;font-variant-numeric:tabular-nums}
 .dt-scale span{color:var(--muted);flex:1;min-width:200px}
 .dt-next{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:0 0 28px;align-items:start}
@@ -297,7 +298,7 @@ html.locked{overflow:hidden}
 <header>
   <div class="wrap">
     <a class="brand" href="/" aria-label="Lami Tech Repair, home"><svg aria-hidden="true"><use href="#logo"/></svg><span>Lami Tech <b>Repair</b></span></a>
-    <a class="nav-quote" href="/#fix">Get a quote</a>
+    <nav class="hnav" aria-label="Main"><a href="/#prices">Prices</a><a href="/#reviews">Reviews</a><a href="/#how">How it works</a><a href="/shop">Buy &amp; sell</a><a href="/drift-test">Drift test</a></nav><a class="nav-quote" href="/#fix">Get a quote</a>
     <a class="nav-call" href="tel:+18572441258">(857)&nbsp;244&#8209;1258</a>
     <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menuPanel"><span class="bars" aria-hidden="true"><i></i></span><span class="lbl">Menu</span></button>
   </div>
@@ -487,8 +488,9 @@ html.locked{overflow:hidden}
   }
   /* Extra letter spacing or a bigger font can make the bar too wide: wrap it instead of cutting off Menu */
   var bar=hdr.querySelector('.wrap');
-  function fit(){ hdr.classList.remove('tight'); hdr.classList.toggle('tight',bar.scrollWidth>bar.clientWidth); }
-  fit(); window.addEventListener('resize',fit);
+  function fit(){ if(document.fonts&&document.fonts.status!=='loaded') return; hdr.classList.remove('tight'); hdr.classList.toggle('tight',bar.scrollWidth>bar.clientWidth); }
+  if(document.fonts) document.fonts.ready.then(fit); else fit();
+  window.addEventListener('resize',fit);
   if(window.ResizeObserver){ var ro=new ResizeObserver(fit); [].forEach.call(bar.children,function(el){ ro.observe(el); }); }
   btn.addEventListener('click',function(){ setOpen(panel.hidden); });
   panel.addEventListener('click',function(e){ if(e.target.closest('a')) setOpen(false); });
@@ -623,8 +625,12 @@ html.locked{overflow:hidden}
     for(var i=0;i<ps.length;i++) if(ps[i]){idx=i;return ps[i];}
     idx=null; return null;
   }
+  /* Your own result is marked in the "What the number means" list */
+  function markScale(){ document.querySelectorAll('.dt-scale li').forEach(function(li,i){
+    var w=['L','R'].filter(function(s){ return $('dtBox'+s).classList.contains(['ok','slight','bad'][i]); });
+    li.classList.toggle('you',w.length>0); li.setAttribute('data-you',w.length>1?'Both sticks':w[0]==='L'?'Left stick':'Right stick'); }); }
   function verdict(side,v){
-    var box=$('dtBox'+side); box.classList.remove('ok','slight','bad');
+    var box=$('dtBox'+side); box.classList.remove('ok','slight','bad'); setTimeout(markScale,0);
     if(v==null){$('dtNum'+side).textContent='--';$('dtVer'+side).textContent=state==='done'?'Can’t read this stick':'Not tested yet';return;}
     $('dtNum'+side).textContent=v.toFixed(2);
     var c=v<=0.05?'ok':v<=0.15?'slight':'bad'; box.classList.add(c);

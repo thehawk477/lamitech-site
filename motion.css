@@ -68,7 +68,6 @@
   .lm-toast{animation:lmToast .32s cubic-bezier(.2,1.2,.4,1)}
   .lm-toast.out{opacity:0;transform:translateY(10px) scale(.96);transition:opacity .2s ease,transform .2s ease}
 
-  main h1{animation:lmRise .55s cubic-bezier(.2,.8,.2,1)}
   .lm-w{display:inline-block;opacity:0;transform:translateY(.45em);filter:blur(5px)}
   .lm-go .lm-w{opacity:1;transform:none;filter:none;transition:opacity .45s ease,transform .5s cubic-bezier(.2,.8,.2,1),filter .45s ease;transition-delay:calc(var(--n)*55ms)}
 
@@ -100,14 +99,73 @@
   @starting-style{.menu-panel:not([hidden]){opacity:0;clip-path:inset(0 12% 92% 70% round 24px)}}
 }
 @media (forced-colors:active){.lm-shimmer{background:none;color:CanvasText}}
-@media print{main h1{animation:none!important}img.lm-sk,img.lm-got{background:none!important;animation:none!important}.lm-shimmer{background:none!important;color:inherit!important;animation:none!important}.lm-w{opacity:1!important;transform:none!important;filter:none!important}.menu-panel{transition:none!important}}
+@media print{img.lm-sk,img.lm-got{background:none!important;animation:none!important}.lm-shimmer{background:none!important;color:inherit!important;animation:none!important}.lm-w{opacity:1!important;transform:none!important;filter:none!important}.menu-panel{transition:none!important}}
 
 @keyframes lmIn{from{opacity:0;transform:translateY(.5em);filter:blur(3px)}}
 @keyframes lmPop{from{opacity:0;transform:translateY(.4em) scale(.5)}}
 @keyframes lmScale{from{transform:scale(.4);opacity:0}}
 @keyframes lmDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 @keyframes lmToast{from{opacity:0;transform:translateY(24px) scale(.9)}}
-@keyframes lmRise{from{opacity:.2;transform:translateY(14px);filter:blur(5px)}}
 @keyframes lmSk{from{background-position:100% 0}to{background-position:0 0}}
 @keyframes lmGot{from{opacity:.25;filter:blur(8px)}}
 @keyframes lmBlob{0%{opacity:0;transform:none}25%,70%{opacity:1}50%{transform:translate(45%,30%) rotate(120deg) scale(1.25)}100%{opacity:0;transform:translate(90%,10%) rotate(220deg)}}
+
+/* Same edges and top links on every page */
+.page,.top,header .wrap,.foot .in{max-width:1080px}
+@media (min-width:1000px){.townp{max-width:1080px}.townp>*{max-width:780px}}
+.hnav{display:none;gap:4px;margin-right:8px}
+@media (min-width:1100px){.hnav{display:flex}}
+
+/* Changing page: the bars stay still, the rest glides */
+header{view-transition-name:site-header}.callbar{view-transition-name:callbar}.goo{view-transition-name:goo}
+a.card[href="/ps5-repair"] img,.sv-pic.ps5{view-transition-name:pic-ps5}
+a.card[href="/xbox-repair"] img,.sv-pic.xbox{view-transition-name:pic-xbox}
+::view-transition-old(pic-ps5),::view-transition-new(pic-ps5),::view-transition-old(pic-xbox),::view-transition-new(pic-xbox){width:100%;height:100%;object-fit:cover}
+@media (prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  ::view-transition-old(root){animation:lmOut .1s ease-in both}
+  ::view-transition-new(root){animation:lmPage .24s cubic-bezier(.2,.8,.2,1) .06s both}
+  ::view-transition-group(pic-ps5),::view-transition-group(pic-xbox){animation-duration:.36s;animation-timing-function:cubic-bezier(.3,.7,.2,1)}
+}
+@keyframes lmOut{to{opacity:0}}
+@keyframes lmPage{from{opacity:0;transform:translateY(10px)}}
+
+/* Bench photo beside the title on repair pages */
+.sv-pic{display:block;width:100%;height:220px;object-fit:cover;border-radius:18px;outline:1px solid rgba(255,255,255,.1);outline-offset:-1px;margin:26px 0 0}
+.sv-pic.ps5{object-position:50% 0}.sv-pic.pad{object-position:50% 12%}
+@media (min-width:1100px){
+  .has-pic{position:relative}
+  .sv-pic{position:absolute;top:48px;right:20px;width:380px;height:350px;margin:0}
+  .has-pic>.eyebrow,.has-pic>h1,.has-pic>.lede,.has-pic>.pause-note,.has-pic>.cta{max-width:620px}
+}
+
+/* Buttons go down fast and come back soft. "scale" doesn't fight the card tilt, which uses transform */
+@media (prefers-reduced-motion:no-preference){
+  .btn,.nav-quote,.nav-call,.menu-btn,.small-btn,.callbar a,.search button,.goo-t,.rv-nav,.dev-card,a.card,.x{transition-property:scale,background-color,border-color,transform,filter;transition-duration:.26s;transition-timing-function:cubic-bezier(.3,1.5,.5,1)}
+  .btn:active,.nav-quote:active,.nav-call:active,.menu-btn:active,.small-btn:active,.callbar a:active,.search button:active,.goo-t:active,.rv-nav:active,.x:active{scale:.96;transition-duration:.05s}
+  .dev-card:active,a.card:active{scale:.98;transition-duration:.05s}
+}
+.btn,.dev-card,a.card,.callbar a,.small-btn{-webkit-tap-highlight-color:transparent}
+.btn.ghost,.small-btn,.rv-nav{border-color:#4a6488}
+
+/* Pop-ups grow in and fade out. A closing one must not take taps */
+dialog:not([open]){pointer-events:none}
+@media (prefers-reduced-motion:no-preference){
+  dialog{opacity:0;transform:scale(.95);transition:opacity .16s ease,transform .16s ease,overlay .16s allow-discrete,display .16s allow-discrete}
+  dialog[open]{opacity:1;transform:none;transition-duration:.24s;transition-timing-function:cubic-bezier(.2,.8,.2,1)}
+  @starting-style{dialog[open]{opacity:0;transform:scale(.92)}}
+}
+
+/* Round choices drawn like the tick box */
+input[type=radio]{appearance:none;-webkit-appearance:none;display:grid;place-items:center;flex:none;width:20px;height:20px;border:2px solid #6b84a3;border-radius:50%;background:var(--bg);margin:0}
+input[type=radio]::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--accent);transform:scale(0)}
+input[type=radio]:checked{border-color:var(--accent)}input[type=radio]:checked::before{transform:none}
+@media (prefers-reduced-motion:no-preference){input[type=radio]::before{transition:transform .2s cubic-bezier(.2,1.5,.4,1)}}
+@media (forced-colors:active){input[type=radio]{appearance:auto;-webkit-appearance:auto}input[type=radio]::before{content:none}}
+
+/* Text and browser defaults */
+::selection{background:var(--accent);color:var(--accent-ink)}
+html{scrollbar-color:#35507a var(--bg)}
+p,li,figcaption,blockquote{text-wrap:pretty}
+.svc-price,.qprice-big,td.p,.rv-ring b{font-variant-numeric:tabular-nums}
+.gal img,.svc-card img:not(.cut){outline:1px solid rgba(255,255,255,.08);outline-offset:-1px}
