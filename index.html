@@ -587,6 +587,7 @@ div.rv-more{display:none;justify-content:center;margin-top:12px}div.rv-more .btn
 .ct-item{display:flex;flex-direction:column;gap:4px;min-width:0}
 .ct-item .label{font:600 14px var(--body);color:var(--muted)}
 .ct-item .value{font:700 18px var(--body);color:var(--fg);text-decoration:none;overflow-wrap:anywhere;padding-block:2px}
+@media (min-width:760px){.ct-item{min-width:auto}.ct-item .value{overflow-wrap:break-word}}
 .ct-item .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
 .ct-note{color:var(--muted);font-size:14px}
 .ct-form .field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px;min-width:0}
@@ -968,7 +969,7 @@ ol.steps li:not(:last-child)::after{content:"";position:absolute;top:20px;left:5
 <main id="top">
   <section class="hero" id="fix">
     <div class="wrap">
-      <p class="hero-rate"><a href="#reviews"><span class="hs" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> 4.9 on Google &middot; 14 reviews</a></p>
+      <p class="hero-rate"><a href="#reviews"><span class="hs" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> 4.9 on Google &middot; 14 ratings</a></p>
       <h1>Broken? <span>Fixed.</span></h1>
       <p class="hero-sub">PlayStation, Xbox and controller repair in Peabody, MA. You get the price before I touch anything.</p>
       <div class="picker" id="consoles">
@@ -1383,7 +1384,7 @@ ol.steps li:not(:last-child)::after{content:"";position:absolute;top:20px;left:5
       <p style="font-weight:700;margin:0 0 6px">Try this first</p>
       <ol id="diagSteps"></ol>
       <p class="src" id="diagSrc"></p>
-      <p class="warn" id="diagWarn">Unplug before cleaning vents. Don't open the console yourself. That can void your warranty and cause damage.</p>
+      <p class="warn" id="diagWarn">Unplug before cleaning vents. Don't open the console yourself. You could damage it, and the maker's warranty usually doesn't cover that damage.</p>
       <div class="dlg-actions">
         <button class="btn primary" type="button" id="diagText">Still not fixed? Text me</button>
         <button class="btn ghost" type="button" id="diagAgain">Pick a different symptom</button>
@@ -1427,7 +1428,7 @@ ol.steps li:not(:last-child)::after{content:"";position:absolute;top:20px;left:5
     <h2 id="pauseTitle" tabindex="-1" style="font-size:24px;margin:0 0 8px">I can't offer that right now.</h2>
     <p id="pauseWhy">Right now I only do console and controller cleanings while I upgrade my tools. These shops can help, closest to Peabody first:</p>
     <ul class="shops">
-      <li><b>The Tech Center<span class="tag">Danvers</span></b><span class="where">Liberty Tree Mall, 100 Independence Way, Danvers</span><span id="shopNote1" class="where">Does PS5 and Xbox HDMI port repairs.</span><a href="tel:+19787770405">(978) 777-0405</a><a href="https://www.techcenterdanvers.com/locations/the-tech-center-01923" target="_blank" rel="noopener">Website<span class="sr"> (opens in a new tab)</span></a></li>
+      <li><b>The Tech Center<span class="tag">Danvers</span></b><span class="where">Liberty Tree Mall, 100 Independence Way, Danvers</span><span id="shopNote1" class="where">Does PS5 HDMI port repairs. Ask about Xbox.</span><a href="tel:+19787770405">(978) 777-0405</a><a href="https://www.techcenterdanvers.com/locations/the-tech-center-01923" target="_blank" rel="noopener">Website<span class="sr"> (opens in a new tab)</span></a></li>
       <li><b>Batteries Plus</b><span class="where">405B Broadway, Saugus</span><span class="where">Game console repair, including HDMI ports. Free diagnostics.</span><a href="https://www.batteriesplus.com/store-locator/ma/saugus/batteries-plus-836/phone-repair/" target="_blank" rel="noopener">Website<span class="sr"> (opens in a new tab)</span></a></li>
       <li><b>Batteries Plus</b><span class="where">173A Cambridge Rd, Woburn</span><span class="where">Game console repair, including HDMI ports. Free diagnostics.</span><a href="https://www.batteriesplus.com/store-locator/ma/woburn/batteries-plus-392/phone-repair" target="_blank" rel="noopener">Website<span class="sr"> (opens in a new tab)</span></a></li>
     </ul>
@@ -1613,8 +1614,8 @@ document.addEventListener('click',function(e){
     hdmi:['HDMI port repair is paused right now.','Fixing an HDMI port takes soldering, and I\'m not doing soldering jobs while I upgrade my tools. These shops do it, closest to Peabody first:','PS5 Xbox HDMI port repair'],
     power:['Power and disc drive repairs are paused right now.','I\'m not doing board repairs while I upgrade my tools. These shops repair consoles, closest to Peabody first:','game console repair'],
     solder:['Soldering jobs are paused right now.','That includes new sticks, ports and board repair. These shops do it, closest to Peabody first:','game console repair'],
-    button:['Trigger and Xbox button repairs are paused right now.','These can need soldering, and I\'m not doing soldering jobs while I upgrade my tools. These shops repair controllers, closest to Peabody first:','game controller repair'],
-    pad:['Charging and connection repairs are paused right now.','These can need soldering, and I\'m not doing soldering jobs while I upgrade my tools. These shops repair controllers, closest to Peabody first:','game controller repair']
+    button:['Trigger and Xbox button repairs are paused right now.','These can need soldering, and I\'m not doing soldering jobs while I upgrade my tools. These shops repair game consoles, closest to Peabody first. Call and ask if they do controllers:','game controller repair'],
+    pad:['Charging and connection repairs are paused right now.','These can need soldering, and I\'m not doing soldering jobs while I upgrade my tools. These shops repair game consoles, closest to Peabody first. Call and ask if they do controllers:','game controller repair']
   };
   var pauseKind='hdmi', pauseFromSearch=false, nearTown=document.getElementById('nearTown'), nearLink=document.getElementById('nearLink');
   function nearHref(){
@@ -1629,7 +1630,7 @@ document.addEventListener('click',function(e){
     var t=PAUSE_TXT[kind]||PAUSE_TXT.hdmi; pauseKind=kind; pauseFromSearch=!!fromSearch;
     document.getElementById('pauseTitle').textContent=t[0];
     document.getElementById('pauseWhy').textContent=t[1];
-    document.getElementById('shopNote1').textContent=kind==='hdmi'?'Does PS5 and Xbox HDMI port repairs.':'Repairs PlayStation, Xbox and Nintendo.';
+    document.getElementById('shopNote1').textContent=kind==='hdmi'?'Does PS5 HDMI port repairs. Ask about Xbox.':'Repairs PlayStation, Xbox and Nintendo.';
     if(!nearTown.value&&hoTown&&hoTown.value) nearTown.value=hoTown.value.trim();
     nearHref();
     var pb=document.getElementById('pauseBack'); pb.textContent=fromSearch?'See cleaning prices':'Pick a cleaning instead';
