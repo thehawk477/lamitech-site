@@ -46,6 +46,8 @@
   /* The closed list still takes up space: only the visible parts may catch clicks */
   .goo{pointer-events:none}.goo-t,.goo[data-open] ul{pointer-events:auto}
 }
+/* Keep Search clear of the plus button when Home opens in a small window */
+@media (min-width:861px) and (max-width:1160px){#siteSearch .search-row{margin-right:48px}}
 /* Keep the last footer links clear of the plus button */
 @media (min-width:861px) and (max-width:1320px){.foot .in,footer .fbase{padding-right:96px}}
 @media (forced-colors:active){.goo-in{filter:none!important}.goo button,.goo a{border:2px solid ButtonText!important}}
@@ -123,9 +125,11 @@ a.card[href="/xbox-repair"] img,.sv-pic.xbox{view-transition-name:pic-xbox}
 ::view-transition-old(pic-ps5),::view-transition-new(pic-ps5),::view-transition-old(pic-xbox),::view-transition-new(pic-xbox){width:100%;height:100%;object-fit:cover}
 @media (prefers-reduced-motion:no-preference){
   @view-transition{navigation:auto}
-  ::view-transition-old(root){animation:lmOut .1s ease-in both}
-  ::view-transition-new(root){animation:lmPage .24s cubic-bezier(.2,.8,.2,1) .06s both}
-  ::view-transition-group(pic-ps5),::view-transition-group(pic-xbox){animation-duration:.36s;animation-timing-function:cubic-bezier(.3,.7,.2,1)}
+  /* short on purpose: nothing can be clicked until it ends */
+  ::view-transition-group(*){animation-duration:.15s}
+  ::view-transition-old(root){animation:lmOut .08s ease-in both}
+  ::view-transition-new(root){animation:lmPage .15s cubic-bezier(.2,.8,.2,1) both}
+  ::view-transition-group(pic-ps5),::view-transition-group(pic-xbox){animation-duration:.15s;animation-timing-function:cubic-bezier(.3,.7,.2,1)}
 }
 @keyframes lmOut{to{opacity:0}}
 @keyframes lmPage{from{opacity:0;transform:translateY(10px)}}

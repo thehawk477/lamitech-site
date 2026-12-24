@@ -816,7 +816,7 @@ ol.steps li:not(:last-child)::after{content:"";position:absolute;top:20px;left:5
 /* ---------- motion for this page (shared parts are in motion.css) ---------- */
 .ready{display:flex;align-items:center;gap:14px;margin:0 0 12px}.ready p{margin:0}
 /* softer glow and lighter small text, so the price box stays easy to read while it plays */
-.qprice-for{color:#dbe5f0}.qprice.lm-organic::before{background:rgba(34,211,238,.2)}.qprice.lm-organic::after{background:rgba(52,211,153,.2)}
+.qprice-for{color:#dbe5f0}
 .rv-more .lm-t{text-decoration:underline;text-underline-offset:3px}
 .rv-ring b span{font:inherit;color:inherit;margin:0}
 /* search box with its own clear button */
@@ -829,7 +829,7 @@ ol.steps li:not(:last-child)::after{content:"";position:absolute;top:20px;left:5
 .q-ghost{position:absolute;inset:0 46px 0 0;padding:12px 0 12px 15px;font:500 16px var(--body);line-height:normal;display:flex;align-items:center;white-space:pre;overflow:hidden;color:var(--fg);pointer-events:none}
 .q-box:has(.q-ghost) input::placeholder{color:transparent}
 /* reviewer initials */
-.rv-actions{max-width:400px}
+.rv-actions{max-width:389px}
 .rv-faces{list-style:none;display:flex;flex:1 0 100%;margin:0;padding:0 0 0 9px}
 .rv-faces li{position:relative;margin-left:-9px}
 .rv-faces li:hover,.rv-faces li:focus-within{z-index:1}
@@ -892,6 +892,8 @@ ol.steps li:not(:last-child)::after{content:"";position:absolute;top:20px;left:5
 @media screen and (prefers-reduced-motion:no-preference){
  .faq summary::after{transition:transform .28s cubic-bezier(.2,.8,.2,1)}
  .faq details::details-content{block-size:0;opacity:0;overflow:clip;transition:block-size .28s cubic-bezier(.2,.8,.2,1),opacity .2s ease,content-visibility .28s allow-discrete}
+ /* a closing answer must not take keyboard focus */
+ .faq details:not([open])::details-content{visibility:hidden}
  .faq details[open]::details-content{block-size:auto;opacity:1}
 }
 /* quote steps slide the way you are going, the bar fills */
@@ -914,8 +916,10 @@ ol.steps li:not(:last-child)::after{content:"";position:absolute;top:20px;left:5
 .rv-card{border-left:1px solid var(--line)}
 @media (min-width:601px){
  .rv-carousel{grid-template-columns:1fr 44px 44px}.rv-track{grid-column:1/-1;grid-row:2}#rvPrev{grid-column:2;grid-row:1}#rvNext{grid-column:3;grid-row:1}
- .rv-carousel:has(#rvNext:not([aria-disabled=true])) .rv-track:not(:focus-visible){-webkit-mask:linear-gradient(90deg,#000 calc(100% - 72px),transparent);mask:linear-gradient(90deg,#000 calc(100% - 72px),transparent)}
+ .rv-carousel:has(#rvNext:not([aria-disabled=true])) .rv-track:not(:focus-visible):not(:focus-within){-webkit-mask:linear-gradient(90deg,#000 calc(100% - 20px),transparent);mask:linear-gradient(90deg,#000 calc(100% - 20px),transparent)}
+ .rv-track:has(:focus-visible){scroll-snap-type:none}.rv-more{scroll-margin-inline:24px}
 }
+@media (forced-colors:active){.rv-carousel .rv-track{-webkit-mask:none!important;mask:none!important}}
 </style>
 <link rel="stylesheet" href="/motion.css">
 </head>
@@ -1646,7 +1650,7 @@ document.addEventListener('click',function(e){
   var PAUSE_TXT={
     hdmi:['HDMI port repair is paused right now.','Fixing an HDMI port takes soldering, and I\'m not doing soldering jobs while I upgrade my tools. These shops do it, closest to Peabody first:','PS5 Xbox HDMI port repair'],
     power:['Power and disc drive repairs are paused right now.','I\'m not doing board repairs while I upgrade my tools. These shops repair consoles, closest to Peabody first:','game console repair'],
-    solder:['Soldering jobs are paused right now.','That includes new sticks, ports and board repair. These shops do it, closest to Peabody first:','game console repair'],
+    solder:['Soldering jobs are paused right now.','That includes new sticks, ports and board repair. These shops repair game consoles, closest to Peabody first. Call and ask if they do your repair:','game console repair'],
     button:['Trigger and Xbox button repairs are paused right now.','These can need soldering, and I\'m not doing soldering jobs while I upgrade my tools. These shops repair game consoles, closest to Peabody first. Call and ask if they do controllers:','game controller repair'],
     pad:['Charging and connection repairs are paused right now.','These can need soldering, and I\'m not doing soldering jobs while I upgrade my tools. These shops repair game consoles, closest to Peabody first. Call and ask if they do controllers:','game controller repair']
   };
@@ -1980,11 +1984,13 @@ document.addEventListener('click',function(e){
   /* Back from another page is not a reload: keep the visitor's place */
   var nav=performance.getEntriesByType('navigation')[0], back=!!nav&&nav.type==='back_forward';
   if('scrollRestoration' in history) history.scrollRestoration=back?'auto':'manual';
-  if(back) window.addEventListener('pagehide',function(){ history.scrollRestoration='manual'; });
+  /* Firefox goes by the setting saved when you left, so keep the place only when leaving by a link */
+  var leave=false; window.addEventListener('pageshow',function(){ leave=false; }); window.addEventListener('pagehide',function(){ history.scrollRestoration=leave?'auto':'manual'; });
   function clean(){ if(location.hash && history.replaceState) history.replaceState(null,'',location.pathname+location.search); }
   if(location.hash){ window.addEventListener('load',function(){ setTimeout(clean,600); }); }
   else if(!back){ window.scrollTo(0,0); }
   document.addEventListener('click',function(e){
+    var l=e.target.closest&&e.target.closest('a[href^="/"]'); leave=!!l&&!l.target;
     var a=e.target.closest&&e.target.closest('a[href^="#"]'); if(!a||a.getAttribute('href').length<2) return;
     if(a.getAttribute('href')==='#top'&&!a.classList.contains('skip')){ e.preventDefault(); window.scrollTo(0,0); }
     setTimeout(clean,0);
