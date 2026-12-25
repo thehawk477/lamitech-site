@@ -135,8 +135,8 @@ a.card[href="/xbox-repair"] img,.sv-pic.xbox{view-transition-name:pic-xbox}
 @keyframes lmPage{from{opacity:0;transform:translateY(10px)}}
 
 /* Bench photo beside the title on repair pages */
-.sv-pic{display:block;width:100%;height:220px;object-fit:cover;border-radius:18px;outline:1px solid rgba(255,255,255,.1);outline-offset:-1px;margin:26px 0 0}
-.sv-pic.ps5{object-position:50% 0}.sv-pic.pad{object-position:50% 12%}
+.sv-pic{display:block;width:100%;height:220px;border-radius:18px;outline:1px solid rgba(255,255,255,.1);outline-offset:-1px;margin:26px 0 0}
+.sv-pic img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit}.sv-pic.ps5 img{object-position:50% 0}.sv-pic.pad img{object-position:50% 12%}
 @media (min-width:1100px){
   .has-pic{position:relative}
   .sv-pic{position:absolute;top:48px;right:20px;width:380px;height:350px;margin:0}
@@ -173,3 +173,13 @@ html{scrollbar-color:#35507a var(--bg)}
 p,li,figcaption,blockquote{text-wrap:pretty}
 .svc-price,.qprice-big,td.p,.rv-ring b{font-variant-numeric:tabular-nums}
 .gal img,.svc-card img:not(.cut){outline:1px solid rgba(255,255,255,.08);outline-offset:-1px}
+
+/* Bench photos open big. Without JavaScript the link opens the picture itself. */
+.zoom{cursor:zoom-in}.gal .zoom{position:absolute;inset:0;border-radius:15px}
+.gal .zoom:focus-visible{outline-offset:-4px}
+.zoom-dlg{border:0;padding:0;background:transparent;color:var(--fg);width:fit-content;max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px);overflow:visible}
+.zoom-dlg::backdrop{background:rgba(3,8,16,.88)}
+.zoom-dlg figure{margin:0}
+.zoom-dlg img{display:block;width:auto;height:auto;max-width:100%;max-height:calc(100dvh - 120px);margin:auto;border-radius:14px}
+.zoom-dlg figcaption{padding:12px 56px 0 2px;min-height:56px;font-size:15px;line-height:1.45;max-width:70ch}
+.zoom-dlg button{position:absolute;right:0;bottom:0;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--fg);font-size:24px;line-height:1;cursor:pointer}

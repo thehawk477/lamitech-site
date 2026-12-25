@@ -113,3 +113,24 @@ document.addEventListener('click',function(e){
   else if(/maps\.apple\.com|google\.com\/maps/.test(h)) ev='click_maps';
   if(ev) gtag('event',ev,{link_location:where});
 });
+
+/* Bench photos open big in a pop-up */
+(function(){
+  var links=document.querySelectorAll('a.zoom'), d, from, at=0, down; if(!links.length||!window.HTMLDialogElement) return;
+  function build(){
+    d=document.createElement('dialog'); d.className='zoom-dlg'; d.setAttribute('aria-label','Photo');
+    d.innerHTML='<figure><img alt=""><figcaption></figcaption></figure><button type="button" aria-label="Close photo">&times;</button>';
+    document.body.appendChild(d);
+    d.querySelector('button').addEventListener('click',function(){ d.close(); });
+    d.addEventListener('pointerdown',function(e){ down=e.target; });
+    d.addEventListener('click',function(e){ if(e.target===d&&down===d&&Date.now()-at>500) d.close(); });
+    d.addEventListener('close',function(){ document.documentElement.classList.remove('locked'); from.focus({preventScroll:true}); });
+  }
+  links.forEach(function(a){ a.setAttribute('aria-haspopup','dialog'); a.addEventListener('click',function(e){
+    if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey) return;
+    e.preventDefault(); if(!d) build(); from=a; at=Date.now();
+    var pic=a.parentNode.querySelector('img'), name=a.getAttribute('aria-label').replace('Open photo: ',''), im=d.querySelector('img');
+    im.src=a.href; im.alt=pic.alt||name; d.querySelector('figcaption').textContent=name;
+    document.documentElement.classList.add('locked'); d.showModal();
+  }); });
+})();
