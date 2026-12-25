@@ -179,7 +179,8 @@ p,li,figcaption,blockquote{text-wrap:pretty}
 .gal .zoom:focus-visible{outline-offset:-4px}
 .zoom-dlg{border:0;padding:0;background:transparent;color:var(--fg);width:fit-content;max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px);overflow:visible}
 .zoom-dlg::backdrop{background:rgba(3,8,16,.88)}
-.zoom-dlg figure{margin:0}
+html:has(.zoom-dlg[open]){overflow:hidden}
+.zoom-dlg figure{margin:0;max-height:calc(100dvh - 24px);overflow:auto}
 .zoom-dlg img{display:block;width:auto;height:auto;max-width:100%;max-height:calc(100dvh - 120px);margin:auto;border-radius:14px}
 .zoom-dlg figcaption{padding:12px 56px 0 2px;min-height:56px;font-size:15px;line-height:1.45;max-width:70ch}
 .zoom-dlg button{position:absolute;right:0;bottom:0;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--fg);font-size:24px;line-height:1;cursor:pointer}

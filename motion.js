@@ -123,14 +123,14 @@ document.addEventListener('click',function(e){
     document.body.appendChild(d);
     d.querySelector('button').addEventListener('click',function(){ d.close(); });
     d.addEventListener('pointerdown',function(e){ down=e.target; });
-    d.addEventListener('click',function(e){ if(e.target===d&&down===d&&Date.now()-at>500) d.close(); });
-    d.addEventListener('close',function(){ document.documentElement.classList.remove('locked'); from.focus({preventScroll:true}); });
+    d.addEventListener('click',function(e){ if((e.target===d||e.target.localName==='figure')&&down===e.target&&Date.now()-at>500) d.close(); });
+    d.addEventListener('close',function(){ from.focus({preventScroll:true}); });
   }
   links.forEach(function(a){ a.setAttribute('aria-haspopup','dialog'); a.addEventListener('click',function(e){
     if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey) return;
     e.preventDefault(); if(!d) build(); from=a; at=Date.now();
     var pic=a.parentNode.querySelector('img'), name=a.getAttribute('aria-label').replace('Open photo: ',''), im=d.querySelector('img');
-    im.src=a.href; im.alt=pic.alt||name; d.querySelector('figcaption').textContent=name;
-    document.documentElement.classList.add('locked'); d.showModal();
+    im.removeAttribute('src'); im.src=a.href; im.alt=pic.alt||name; d.querySelector('figcaption').textContent=name;
+    d.showModal();
   }); });
 })();

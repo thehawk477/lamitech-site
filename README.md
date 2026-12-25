@@ -16,6 +16,7 @@ Cloudflare Pages settings:
 ## Files
 - `index.html` - home page; other pages: shop, legal, drift-test, consoles, controllers, which-model and the 4 repair pages (styles and script inline)
 - `motion.css`, `motion.js` - animations and the plus contact button shared by every page. `motion.js` has its own copy of the phone number and email: change them there too. When either file changes, raise the `?v=3` number on every page, because the live site lets browsers keep the old file for 4 hours
+- Uptime Kuma on the mini PC looks for the words "What needs fixing?" on Home. If that heading changes, change the keyword there too, or it reports the site as down
 - `_redirects` - old page addresses forwarded to current ones
 - `favicon.ico`, `favicon.png`, `apple-touch-icon.png` - browser and phone icons
 - `og-image.png` - preview image when the link is shared on Facebook or in texts
