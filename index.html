@@ -1283,7 +1283,7 @@ ol.steps li:not(:last-child)::after{content:"";position:absolute;top:20px;left:5
               <div class="row"><a class="small-btn" href="sms:+18572441258">Text</a><a class="small-btn" href="tel:+18572441258">Call</a><button class="small-btn" type="button" data-swap="copy" data-copy="(857) 244-1258">Copy</button></div></div>
             <div class="ct-item"><span class="label">Email</span><a class="value" href="mailto:lamitechrepair@gmail.com">lamitechrepair@gmail.com</a>
               <div class="row"><button class="small-btn" type="button" data-swap="copy" data-copy="lamitechrepair@gmail.com">Copy</button></div></div>
-            <div class="ct-item"><span class="label">Hours</span><span class="value">Every day, 9 AM to 7 PM</span><span class="ct-note">Text anytime. I reply as fast as I can during these hours.</span></div>
+            <div class="ct-item"><span class="label">Hours</span><span class="value">Every day, 9 AM to 7 PM</span><span class="ct-note"><span id="jan1">Open January 1, 9 AM to 7 PM. </span>Text anytime. I reply as fast as I can during these hours.</span></div>
             <div class="ct-item"><span class="label">Location</span><span class="value">Peabody, MA</span><span class="ct-note">North Shore and beyond. No storefront.</span></div>
           </div>
         </div>
@@ -2138,6 +2138,8 @@ document.querySelectorAll('[data-copy]').forEach(function(b){
   acts.insertBefore(ul,acts.firstChild);
 })();
 </script>
+<script>/* The January 1 note removes itself after that day */
+if(Date.now()>new Date("2027-01-02T00:00:00-05:00").getTime()){var j=document.getElementById("jan1");if(j)j.remove();}</script>
 <script src="/motion.js?v=3"></script>
 </body>
 </html>
