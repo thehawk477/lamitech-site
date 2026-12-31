@@ -919,7 +919,7 @@ ol.steps li:not(:last-child)::after{content:"";position:absolute;top:20px;left:5
 }
 @media (forced-colors:active){.rv-carousel .rv-track{-webkit-mask:none!important;mask:none!important}}
 </style>
-<link rel="stylesheet" href="/motion.css?v=8">
+<link rel="stylesheet" href="/motion.css?v=9">
 </head>
 <body style="margin:0">
 
@@ -992,7 +992,7 @@ ol.steps li:not(:last-child)::after{content:"";position:absolute;top:20px;left:5
           <li><a href="/legal#accessibility">Accessibility</a></li>
         </ul></div>
       </div>
-      <p class="mfoot">Questions? Call or text <a href="tel:+18572441258">(857) 244-1258</a> &middot; Every day, 9 AM to 7 PM</p>
+      <p class="mfoot">Questions? Call or text <a href="tel:+18572441258">(857) 244-1258</a> <span class="mf-h">Every day, 9 AM to 7 PM</span></p>
     </nav>
   </div>
 </header>
@@ -1456,6 +1456,7 @@ ol.steps li:not(:last-child)::after{content:"";position:absolute;top:20px;left:5
 
 <dialog id="pauseDlg" role="alertdialog" aria-labelledby="pauseTitle" aria-describedby="pauseWhy">
   <div class="dlg">
+    <button class="x pause-x" type="button" data-close aria-label="Close">&times;</button>
     <div class="alert-ico" aria-hidden="true">!</div>
     <h2 id="pauseTitle" tabindex="-1" style="font-size:24px;margin:0 0 8px">I can't offer that right now.</h2>
     <p id="pauseWhy">Right now I do cleanings, bumpers, batteries, PlayStation controller buttons and free AA swaps while I upgrade my tools. These shops can help, closest to Peabody first:</p>
