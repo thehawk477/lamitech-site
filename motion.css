@@ -218,3 +218,5 @@ footer .fbase a{min-width:44px;justify-content:center}
 .rv-also a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px}
 .foot .in a{min-width:44px;justify-content:center}
 .credit a{display:inline-flex;align-items:center;min-height:44px}
+@media (max-width:640px){.nav-quote{display:none}}
+@media (max-width:480px){.nav-call{display:none}}
