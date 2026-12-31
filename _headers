@@ -49,3 +49,7 @@
 # Repo notes are not pages: keep them out of search results
 /*.md
   X-Robots-Tag: noindex
+
+# The free Cloudflare address shows the same site: only the .com belongs in search
+https://lamitechrepair.pages.dev/*
+  X-Robots-Tag: noindex

@@ -221,3 +221,10 @@ footer .fbase a{min-width:44px;justify-content:center}
 @media (max-width:640px){.nav-quote{display:none}}
 @media (max-width:480px){.nav-call{display:none}}
 .rv-faces{flex-wrap:wrap;row-gap:6px}
+
+/* Phone bar: fully solid, so page text never shows through it */
+.callbar{background:#0b1422}
+
+/* Keep the plus button beside the text, not on it, on small computer screens */
+@media (min-width:861px) and (max-width:1019px){main.page.townp{padding-right:92px}}
+@media (min-width:1000px) and (max-width:1279px){main.page:has(.toc){padding-right:92px}}
