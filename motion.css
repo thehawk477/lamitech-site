@@ -184,3 +184,35 @@ html:has(.zoom-dlg[open]){overflow:hidden}
 .zoom-dlg img{display:block;width:auto;height:auto;max-width:100%;max-height:calc(100dvh - 120px);margin:auto;border-radius:14px}
 .zoom-dlg figcaption{padding:12px 56px 0 2px;min-height:56px;font-size:15px;line-height:1.45;max-width:70ch}
 .zoom-dlg button{position:absolute;right:0;bottom:0;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--fg);font-size:24px;line-height:1;cursor:pointer}
+
+/* Tap targets: every standalone button/link is at least 44px tall (and wide
+   where it stands alone), measured 2026-12-30 at 320-1920px. Inline links
+   inside sentences and radio/checkbox inputs inside their big labels are
+   left as they are. */
+.menu-btn{min-height:44px;min-width:44px;justify-content:center}
+.brand{min-height:44px}
+.nav-quote,.nav-call{display:inline-flex;align-items:center;min-height:44px}
+.hnav a,nav a{display:inline-flex;align-items:center;min-height:44px}
+.menu-panel a{display:flex;align-items:center;min-height:44px}
+.menu-panel .mfoot a{display:inline-flex;align-items:center;min-height:44px}
+.btn{min-height:44px}
+.small-btn{display:inline-flex;align-items:center;min-height:44px}
+.lm-more{min-height:44px}
+.hero-rate a{display:inline-flex;align-items:center;min-height:44px}
+.near a,.jump a{display:inline-flex;align-items:center;min-height:44px}
+.toc a{display:flex;align-items:center;min-height:44px}
+footer li a{display:flex;align-items:center;min-height:44px}
+footer .fbase a{display:inline-flex;align-items:center;min-height:44px}
+.foot .in a{display:inline-flex;align-items:center;min-height:44px}
+.totop{display:inline-flex;align-items:center;min-height:44px}
+.print{min-height:44px}
+.dt-pick button{min-height:44px;padding-inline:16px}
+.rv-more{min-height:44px}
+.rv-faces button{width:44px;height:44px}
+.x{width:44px;height:44px;box-sizing:border-box}
+.hero-find .search .q-x{width:44px;height:44px;margin-top:-22px;right:2px}
+.skip{min-height:44px;display:inline-flex;align-items:center}
+.social a{min-height:44px}
+.ct-item .value{display:inline-flex;align-items:center;min-height:44px}
+footer .fbase a{min-width:44px;justify-content:center}
+.rv-also a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px}
