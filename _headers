@@ -3,6 +3,28 @@
   Cache-Control: public, max-age=0, must-revalidate
 /*.html
   Cache-Control: public, max-age=0, must-revalidate
+/consoles
+  Cache-Control: public, max-age=0, must-revalidate
+/controllers
+  Cache-Control: public, max-age=0, must-revalidate
+/drift-test
+  Cache-Control: public, max-age=0, must-revalidate
+/legal
+  Cache-Control: public, max-age=0, must-revalidate
+/ps5-controller-repair
+  Cache-Control: public, max-age=0, must-revalidate
+/ps5-repair
+  Cache-Control: public, max-age=0, must-revalidate
+/shop
+  Cache-Control: public, max-age=0, must-revalidate
+/which-model
+  Cache-Control: public, max-age=0, must-revalidate
+/xbox-controller-repair
+  Cache-Control: public, max-age=0, must-revalidate
+/xbox-repair
+  Cache-Control: public, max-age=0, must-revalidate
+/robots.txt
+  Cache-Control: public, max-age=0, must-revalidate
 /sitemap.xml
   Cache-Control: public, max-age=0, must-revalidate
 /motion.css
