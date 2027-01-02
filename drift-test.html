@@ -464,7 +464,7 @@ html.locked{overflow:hidden}
     </nav>
   </div>
 </footer>
-<div class="callbar three" role="group" aria-label="Quick contact">
+<div class="callbar three" role="region" aria-label="Quick contact">
   <a class="call" href="tel:+18572441258">Call</a>
   <a class="text" href="sms:+18572441258">Text</a>
   <a class="text mail" href="mailto:lamitechrepair@gmail.com">Email</a>
@@ -634,6 +634,7 @@ html.locked{overflow:hidden}
   ['L','R'].forEach(function(s){ for(var k=0;k<8;k++){ var a=(k*45-20)*Math.PI/180, b=(k*45+20)*Math.PI/180, p=document.createElementNS('http://www.w3.org/2000/svg','path');
     p.setAttribute('class','dt-arc'); p.setAttribute('d','M'+(105*Math.cos(a)).toFixed(1)+' '+(105*Math.sin(a)).toFixed(1)+' A105 105 0 0 1 '+(105*Math.cos(b)).toFixed(1)+' '+(105*Math.sin(b)).toFixed(1)); $('dtBox'+s).querySelector('svg').appendChild(p); arcs[s].push(p); } });
   function roll(s,x,y){ if(Math.hypot(x,y)<0.85) return; var k=(Math.round(Math.atan2(y,x)/(Math.PI/4))+8)%8; if(!reach[s][k]){ reach[s][k]=1; mark(); } }
+  function gap(no){ return no.length<5?'doesn’t reach the '+list(no):'only reaches the '+list(SIDES.filter(function(x){return no.indexOf(x)<0;})); }
   function list(a){ return a.length>1?a.slice(0,-1).join(', ')+' and '+a[a.length-1]:a[0]; }
   // The PS, Xbox, Home, touchpad and Share buttons (16 and up) are often kept by the computer, so they are never called broken
   function mark(){
@@ -641,16 +642,16 @@ html.locked{overflow:hidden}
     ['L','R'].forEach(function(s){
       var has=s==='L'?hasL:hasR, no=SIDES.filter(function(_,k){return !reach[s][k];}), n=8-no.length, name=s==='L'?'Left stick':'Right stick', box=$('dtBox'+s), out=$('dtReach'+s), red=checked&&has&&n<8;
       arcs[s].forEach(function(p,k){ p.setAttribute('class','dt-arc'+(reach[s][k]?' hit':red?' miss':'')); });
-      out.textContent=!has?'':n===8?'Reaches all the way around':!checked?'Roll it around the edge: '+n+' of 8 sides':n?'Doesn’t reach the '+list(no):'Never reached the edge';
-      out.classList.toggle('bad',red); if(red) bad.push(n?name+' doesn’t reach the '+list(no):name+' never reached the edge');
+      out.textContent=!has?'':n===8?'Reaches all the way around':!checked?'Roll it around the edge: '+n+' of 8 sides':n?gap(no).replace(/^./,function(c){return c.toUpperCase();}):'Never reached the edge';
+      out.classList.toggle('bad',red); if(red) bad.push(n?name+' '+gap(no):name+' never reached the edge');
       (s==='L'?capsL:capsR).forEach(function(c){ var b=c.previousElementSibling.classList, d=red||box.classList.contains('bad'); b.toggle('bad',d); b.toggle('slight',!d&&box.classList.contains('slight')); });
     });
     lis.forEach(function(li,i){ var m=checked&&!tested[i], q=m&&i>15; li.classList.toggle('miss',(m&&!q)||!!stuckB[i]); li.classList.toggle('maybe',q);
       if(stuckB[i]) stk.push(li.textContent); else if(q) maybe.push(li.textContent); else if(m) btn.push(li.textContent); });
     padBtns.forEach(function(el){ var i=+el.getAttribute('data-b'), m=std&&checked&&i<lis.length&&!tested[i]; el.classList.toggle('miss',m&&i<16); el.classList.toggle('stuck',std&&!!stuckB[i]); el.classList.toggle('maybe',m&&i>15); });
-    if(btn.length) bad.unshift('No reaction from '+list(btn)); if(stk.length) bad.unshift(list(stk)+(stk.length>1?' look':' looks')+' stuck down');
+    if(btn.length) bad.unshift(btn.length>6?btn.length+' of '+lis.length+' buttons never reacted':'No reaction from '+list(btn)); if(stk.length) bad.unshift(list(stk)+(stk.length>1?' look':' looks')+' stuck down');
     miss.hidden=!checked; miss.classList.toggle('bad',bad.length>0);
-    var m=!checked?'':(bad.length?bad.join('. ')+'.':hasL||hasR?'Every button and stick side reacted.':'Every button reacted.')+(maybe.length?' Not seen: '+list(maybe)+'. Your computer may be keeping '+(maybe.length>1?'those':'that one')+' for itself.':'');
+    var m=!checked?'':(bad.length?bad.join('. ')+'.':!lis.length?'This browser can’t read the buttons on this controller.':hasL||hasR?'Every button and stick side reacted.':'Every button reacted.')+(maybe.length?' Not seen: '+list(maybe)+'. Your computer may be keeping '+(maybe.length>1?'those':'that one')+' for itself.':'');
     if(miss.textContent!==m) miss.textContent=m;
     if(state==='done') links(checked&&bad.length?bad.join('. ')+'. ':'');
   }
