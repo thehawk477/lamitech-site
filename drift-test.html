@@ -248,6 +248,11 @@ html.locked{overflow:hidden}
 .dt-verdict{font-weight:600;font-size:15px;color:var(--muted)}
 .dt-stick.ok .dt-verdict{color:#34d399}.dt-stick.slight .dt-verdict{color:#fbbf24}.dt-stick.bad .dt-verdict{color:#f87171}
 .dt-stick.bad .dt-dot{fill:#f87171}
+.ps-base.slight{stroke:#fbbf24;stroke-width:5}.ps-base.bad{stroke:#f87171;stroke-width:5}
+.pb.miss:not(.on){fill:#7f1d1d;stroke:#f87171}.pb.stuck{fill:#f87171;stroke:#f87171}.pb.maybe:not(.on){stroke:#fbbf24}
+.dt-arc{fill:none;stroke:var(--line);stroke-width:7}.dt-arc.hit{stroke:#34d399}.dt-arc.miss{stroke:#f87171}
+.dt-reach{color:var(--muted);font-size:14px;line-height:1.35;min-height:2.7em}.dt-reach.bad{color:#f87171}
+.dt-miss{margin:0 0 14px;padding:12px 16px;border-radius:12px;border:1px solid #34d399;font-weight:600;line-height:1.45}.dt-miss.bad{border-color:#f87171}
 .dt-actions{display:flex;flex-wrap:wrap;gap:10px}
 .dt-actions .btn{cursor:pointer}
 .dt-actions .btn[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
@@ -269,6 +274,9 @@ html.locked{overflow:hidden}
 .dt-btns li::before{content:"";flex:none;width:18px;height:18px;border:1.5px solid var(--muted);border-radius:50%;font:800 12px/15px var(--body);text-align:center}
 .dt-btns li.ok{color:var(--fg);border-color:#34d399}
 .dt-btns li.ok::before{content:"\2713";background:#34d399;border-color:#34d399;color:var(--accent-ink)}
+.dt-btns li.miss{color:var(--fg);border-color:#f87171}.dt-btns li.miss::before{content:"\2715";background:#f87171;border-color:#f87171;color:var(--accent-ink)}
+.dt-btns li.miss.on{border-color:#f87171;background:rgba(248,113,113,.14)}
+.dt-btns li.maybe{border-color:#fbbf24}.dt-btns li.maybe::before{content:"?";border-color:#fbbf24;color:#fbbf24}
 .dt-btns li.on{border-color:var(--accent);background:rgba(34,211,238,.14)}
 #dtBtnCount .lm-check{width:22px;height:22px;margin-left:4px;vertical-align:middle}#dtBtnCount .lm-check svg{width:14px;height:14px;stroke-width:3}
 @media (max-width:640px){.dt-next{grid-template-columns:1fr}.dt-num{font-size:30px}}
@@ -367,27 +375,29 @@ html.locked{overflow:hidden}
           <circle r="100" class="dt-edge"/><line x1="-100" x2="100" class="dt-axis"/><line y1="-100" y2="100" class="dt-axis"/>
           <circle r="5" class="dt-zone z5"/><circle r="15" class="dt-zone"/><circle r="7" class="dt-dot" id="dtDotL"/>
         </svg>
-        <figcaption><span class="dt-lbl">Left stick drift</span><b class="dt-num" id="dtNumL">--</b><span class="dt-verdict" id="dtVerL">Not tested yet</span></figcaption>
+        <figcaption><span class="dt-lbl">Left stick drift</span><b class="dt-num" id="dtNumL">--</b><span class="dt-verdict" id="dtVerL">Not tested yet</span><span class="dt-reach" id="dtReachL"></span></figcaption>
       </figure>
       <figure class="dt-stick" id="dtBoxR">
         <svg viewBox="-110 -110 220 220" role="img" aria-labelledby="dtRT"><title id="dtRT">Right stick close-up</title>
           <circle r="100" class="dt-edge"/><line x1="-100" x2="100" class="dt-axis"/><line y1="-100" y2="100" class="dt-axis"/>
           <circle r="5" class="dt-zone z5"/><circle r="15" class="dt-zone"/><circle r="7" class="dt-dot" id="dtDotR"/>
         </svg>
-        <figcaption><span class="dt-lbl">Right stick drift</span><b class="dt-num" id="dtNumR">--</b><span class="dt-verdict" id="dtVerR">Not tested yet</span></figcaption>
+        <figcaption><span class="dt-lbl">Right stick drift</span><b class="dt-num" id="dtNumR">--</b><span class="dt-verdict" id="dtVerR">Not tested yet</span><span class="dt-reach" id="dtReachR"></span></figcaption>
       </figure>
     </div>
 
     <h2 class="dt-btnh">Buttons</h2>
-    <p class="dt-btnp">Press each button once. It gets a check mark when it works. <b id="dtBtnCount">0 of 17 tested.</b></p>
+    <p class="dt-btnp">Press each button once and roll both sticks around the edge. Then tap "I tried everything". What didn't react turns red. <b id="dtBtnCount">0 of 17 tested.</b></p>
     <ul class="dt-btns" id="dtBtns"></ul>
+    <p class="dt-miss" id="dtMiss" role="status" tabindex="-1" hidden></p>
 
     <div class="dt-actions">
       <a class="btn primary" href="#next" id="dtNextBtn" hidden>What's next?</a>
+      <button class="btn primary" type="button" id="dtCheck" hidden>I tried everything</button>
       <button class="btn ghost" type="button" id="dtDemo" data-swap="1" aria-pressed="false">Show an example</button>
       <button class="btn ghost" type="button" id="dtAgain" hidden>Test again</button>
     </div>
-    <p class="dt-demo-note" id="dtDemoNote" hidden>Example only. This is a made-up controller with a drifting left stick, not yours.</p>
+    <p class="dt-demo-note" id="dtDemoNote" hidden>Example only. This is a made-up controller, not yours. Its left stick drifts, its right stick doesn't reach the left side, and Circle is dead.</p>
   </section>
 
   <h2>How to test your controller</h2>
@@ -395,7 +405,8 @@ html.locked{overflow:hidden}
     <li>Plug the controller into a computer with a USB cable, or connect it by Bluetooth to a computer or phone.</li>
     <li>Press any button so your browser can see it.</li>
     <li>For the stick drift test, let go of both sticks and set the controller down for about 5 seconds. You get a drift number for each stick.</li>
-    <li>For the button test, press each button once. Anything that never gets a check mark isn't reaching your browser.</li>
+    <li>Press each button once, and roll each stick all the way around the edge.</li>
+    <li>Tap "I tried everything". Buttons and stick sides that never reached your browser turn red.</li>
   </ol>
 
   <h2>What the number means</h2>
@@ -616,8 +627,35 @@ html.locked{overflow:hidden}
     which.textContent=caption();
     ul.textContent=''; lis=[];
     NAMES[f].slice(0,nBtn).forEach(function(name,i){if(!std) name='Button '+(i+1);var li=document.createElement('li');var s=document.createElement('span');s.textContent=name;li.appendChild(s);ul.appendChild(li);lis.push(li);});
-    tested={}; count();
+    tested={}; stuckB=[]; count(); mark();
   }
+  /* What never reacted: each stick has 8 sides, a side counts once the stick gets 85% of the way out there */
+  var SIDES=['right','bottom right','bottom','bottom left','left','top left','top','top right'], reach={L:[],R:[]}, arcs={L:[],R:[]}, res={L:null,R:null}, checked=false, stuckB=[], tDone=0, checkBtn=$('dtCheck'), miss=$('dtMiss');
+  ['L','R'].forEach(function(s){ for(var k=0;k<8;k++){ var a=(k*45-20)*Math.PI/180, b=(k*45+20)*Math.PI/180, p=document.createElementNS('http://www.w3.org/2000/svg','path');
+    p.setAttribute('class','dt-arc'); p.setAttribute('d','M'+(105*Math.cos(a)).toFixed(1)+' '+(105*Math.sin(a)).toFixed(1)+' A105 105 0 0 1 '+(105*Math.cos(b)).toFixed(1)+' '+(105*Math.sin(b)).toFixed(1)); $('dtBox'+s).querySelector('svg').appendChild(p); arcs[s].push(p); } });
+  function roll(s,x,y){ if(Math.hypot(x,y)<0.85) return; var k=(Math.round(Math.atan2(y,x)/(Math.PI/4))+8)%8; if(!reach[s][k]){ reach[s][k]=1; mark(); } }
+  function list(a){ return a.length>1?a.slice(0,-1).join(', ')+' and '+a[a.length-1]:a[0]; }
+  // The PS, Xbox, Home, touchpad and Share buttons (16 and up) are often kept by the computer, so they are never called broken
+  function mark(){
+    var bad=[], maybe=[], btn=[], stk=[];
+    ['L','R'].forEach(function(s){
+      var has=s==='L'?hasL:hasR, no=SIDES.filter(function(_,k){return !reach[s][k];}), n=8-no.length, name=s==='L'?'Left stick':'Right stick', box=$('dtBox'+s), out=$('dtReach'+s), red=checked&&has&&n<8;
+      arcs[s].forEach(function(p,k){ p.setAttribute('class','dt-arc'+(reach[s][k]?' hit':red?' miss':'')); });
+      out.textContent=!has?'':n===8?'Reaches all the way around':!checked?'Roll it around the edge: '+n+' of 8 sides':n?'Doesn’t reach the '+list(no):'Never reached the edge';
+      out.classList.toggle('bad',red); if(red) bad.push(n?name+' doesn’t reach the '+list(no):name+' never reached the edge');
+      (s==='L'?capsL:capsR).forEach(function(c){ var b=c.previousElementSibling.classList, d=red||box.classList.contains('bad'); b.toggle('bad',d); b.toggle('slight',!d&&box.classList.contains('slight')); });
+    });
+    lis.forEach(function(li,i){ var m=checked&&!tested[i], q=m&&i>15; li.classList.toggle('miss',(m&&!q)||!!stuckB[i]); li.classList.toggle('maybe',q);
+      if(stuckB[i]) stk.push(li.textContent); else if(q) maybe.push(li.textContent); else if(m) btn.push(li.textContent); });
+    padBtns.forEach(function(el){ var i=+el.getAttribute('data-b'), m=std&&checked&&i<lis.length&&!tested[i]; el.classList.toggle('miss',m&&i<16); el.classList.toggle('stuck',std&&!!stuckB[i]); el.classList.toggle('maybe',m&&i>15); });
+    if(btn.length) bad.unshift('No reaction from '+list(btn)); if(stk.length) bad.unshift(list(stk)+(stk.length>1?' look':' looks')+' stuck down');
+    miss.hidden=!checked; miss.classList.toggle('bad',bad.length>0);
+    var m=!checked?'':(bad.length?bad.join('. ')+'.':hasL||hasR?'Every button and stick side reacted.':'Every button reacted.')+(maybe.length?' Not seen: '+list(maybe)+'. Your computer may be keeping '+(maybe.length>1?'those':'that one')+' for itself.':'');
+    if(miss.textContent!==m) miss.textContent=m;
+    if(state==='done') links(checked&&bad.length?bad.join('. ')+'. ':'');
+  }
+  function check(){ checked=true; checkBtn.hidden=true; mark(); }
+  checkBtn.addEventListener('click',function(){ check(); miss.focus(); });
   function count(){ var k=Object.keys(tested).length; $('dtBtnCount').textContent=k+' of '+lis.length+' tested.';
     if(k&&k===lis.length&&window.LM){ $('dtBtnCount').append(LM.check()); if(!cheered){ cheered=true; LM.confetti($('dtBtnCount')); } } }
   function getPad(){
@@ -640,15 +678,18 @@ html.locked{overflow:hidden}
     $('dtVer'+side).textContent=c==='ok'?'No drift':c==='slight'?'Slight drift':v>0.6?'Severe drift (unless something is pushing the stick)':'Drift';
   }
   var holdT=[], stuck='', tJit=0, jitter=false, STUCK_MS=8000; // a worn stick can jitter and a button can stick: after this long, measure anyway
-  function reset(){ shimmer(false); warned=false; tJit=0; jitter=false; state='settle'; tStill=0; tMeasure=0; hist=[]; samples=[]; verdict('L',null); verdict('R',null); again.hidden=true; $('dtNextBtn').hidden=true; bar.style.width='0'; txt.setAttribute('href',TXT0); mailA.setAttribute('href',MAIL0); }
+  function reset(){ shimmer(false); warned=false; tJit=0; jitter=false; state='settle'; tStill=0; tMeasure=0; hist=[]; samples=[]; verdict('L',null); verdict('R',null); again.hidden=true; $('dtNextBtn').hidden=true; bar.style.width='0'; txt.setAttribute('href',TXT0); mailA.setAttribute('href',MAIL0); checkBtn.hidden=true; checked=false; reach={L:[],R:[]}; mark(); }
   function moveCap(caps,x,y){ var r=Math.hypot(x,y), k=r>1?11/r:11; caps.forEach(function(c){ c.setAttribute('cx',(x*k).toFixed(1)); c.setAttribute('cy',(y*k).toFixed(1)); }); }
   function demoAxes(t){
     if(t<1.4){ var a=t*6; return [0.7*Math.cos(a),0.7*Math.sin(a),0.02,0.01]; } // pretend someone is still holding the stick
+    var d=state==='done'?(performance.now()-tDone)/1000-4:-1;
+    if(d>0&&d<2){ var c=Math.cos(d*3.5), s=Math.sin(d*3.5); return [c,s,Math.max(c,-0.55),s]; }
+    if(d>=2&&!checked) check();
     return [0.17+0.004*Math.sin(t*9),-0.08+0.004*Math.cos(t*7),0.012+0.003*Math.sin(t*5),0.018+0.003*Math.cos(t*6)];
   }
   function frame(ts){
     var p=getPad(), ax, bt=[];
-    if(demo){ ax=demoAxes((ts-t0)/1000); }
+    if(demo){ ax=demoAxes((ts-t0)/1000); if(state==='done'){ var dk=Math.floor((ts-tDone)/210); if(dk!==1&&dk>=0) bt[dk]={pressed:true,value:1}; } }
     else if(p){ ax=p.axes; bt=p.buttons; if(which.dataset.id!==p.index+' '+p.id){ which.dataset.id=p.index+' '+p.id; holdT=[]; picked=cheered=false; var fg=family(p.id); std=p.mapping==='standard'; hasL=p.axes.length>1; hasR=std&&p.axes.length>3; layout(fg[0],fg[1],Math.min(NAMES[fg[0]].length,p.buttons.length)); reset(); } }
     else if(state==='done'){ running=false; which.dataset.id=''; which.textContent='Controller unplugged. These are your last results.'; return; }
     else { std=hasL=hasR=true; reset(); running=false; state='wait'; which.dataset.id=''; picked=false; layout(fam||'ps5'); say('Plug in your controller or connect it by Bluetooth, then press any button on it.','wait'); bar.style.width='0'; return; }
@@ -657,9 +698,11 @@ html.locked{overflow:hidden}
     moveCap(capsL,lx,ly); moveCap(capsR,rx,ry);
     $('dtDotL').setAttribute('cx',(lx*100).toFixed(1)); $('dtDotL').setAttribute('cy',(ly*100).toFixed(1));
     $('dtDotR').setAttribute('cx',(rx*100).toFixed(1)); $('dtDotR').setAttribute('cy',(ry*100).toFixed(1));
+    if(hasL) roll('L',lx,ly); if(hasR) roll('R',rx,ry);
     var held=false; stuck='';
     for(var i=0;i<lis.length;i++){ var b=bt[i], on=!!(b&&(b.pressed||b.value>0.5)); if(!on) holdT[i]=0; else { if(!holdT[i]) holdT[i]=ts; if(ts-holdT[i]>STUCK_MS) stuck=lis[i].textContent; else held=true; }
-      if(lis[i]){ lis[i].classList.toggle('on',on); if(on&&!tested[i]){tested[i]=1;lis[i].classList.add('ok');count();} } }
+      var sb=on&&ts-holdT[i]>STUCK_MS; if(sb!==!!stuckB[i]){ stuckB[i]=sb; mark(); }
+      lis[i].classList.toggle('on',on); if(on&&!tested[i]){tested[i]=1;lis[i].classList.add('ok');count();mark();} }
     padBtns.forEach(function(el){ var b=std&&bt[+el.getAttribute('data-b')]; el.classList.toggle('on',!!(b&&(b.pressed||b.value>0.5))); });
     // is anyone touching it? compare with where the sticks were 150 ms ago
     hist.push([ts,lx,ly,rx,ry]); while(hist.length>2&&ts-hist[0][0]>150) hist.shift();
@@ -691,10 +734,15 @@ html.locked{overflow:hidden}
     var n=samples.length||1, s=[0,0,0,0]; samples.forEach(function(v){for(var k=0;k<4;k++)s[k]+=v[k];});
     var L=Math.hypot(s[0]/n,s[1]/n), R=Math.hypot(s[2]/n,s[3]/n);
     L=Math.round(L*100)/100; R=Math.round(R*100)/100;
-    state='done'; if(!hasL) L=null; if(!hasR) R=null; verdict('L',L); verdict('R',R); if(window.LM){ if(hasL) LM.pop($('dtNumL')); if(hasR) LM.pop($('dtNumR')); } again.hidden=false; $('dtNextBtn').hidden=false; bar.style.width='100%';
+    state='done'; tDone=performance.now(); if(!hasL) L=null; if(!hasR) R=null; res={L:L,R:R}; verdict('L',L); verdict('R',R); if(window.LM){ if(hasL) LM.pop($('dtNumL')); if(hasR) LM.pop($('dtNumR')); } again.hidden=false; $('dtNextBtn').hidden=false; bar.style.width='100%';
     var worst=Math.max(L,R), lt=L==null?'not readable':L.toFixed(2), rt=R==null?'not readable':R.toFixed(2);
     say((demo?'Example result: ':'Done. ')+(!hasL&&!hasR?'This browser can’t read sticks on this controller. You can still test the buttons.':worst<=0.05?'No drift found. Left '+lt+', right '+rt+'.':worst<=0.15?'Slight drift. Left '+lt+', right '+rt+'. See what’s next below.':'Drift found. Left '+lt+', right '+rt+'. See what’s next below.')+(jitter?' A stick also moved during the test. If nobody touched it, it may be worn or dirty.':'')+(stuck?' '+stuck+' looks stuck down.':''),'done');
-    if(!demo){ var dtMsg='Hi, I tested my '+(fam&&!guess&&!picked?LABEL[fam]:'controller')+' on your site. Left stick drift '+lt+', right stick drift '+rt+'. '+(jitter?'A stick moved during the test. ':'')+(stuck?stuck+' looks stuck. ':'')+(!hasL&&!hasR?'The test couldn\'t read the sticks. Can you take a look?':worst<=0.05&&!jitter&&!stuck?'The test found no drift, but something still feels off. Can you take a look?':'Can you fix it?'); txt.setAttribute('href','sms:+18572441258?&body='+encodeURIComponent(dtMsg)); mailA.setAttribute('href','mailto:lamitechrepair@gmail.com?subject='+encodeURIComponent('Drift test results')+'&body='+encodeURIComponent(dtMsg)); }
+    checkBtn.hidden=demo; mark();
+  }
+  // the text and email buttons carry the results
+  function links(more){
+    var L=res.L, R=res.R, worst=Math.max(L,R), lt=L==null?'not readable':L.toFixed(2), rt=R==null?'not readable':R.toFixed(2);
+    if(!demo){ var dtMsg='Hi, I tested my '+(fam&&!guess&&!picked?LABEL[fam]:'controller')+' on your site. Left stick drift '+lt+', right stick drift '+rt+'. '+(jitter?'A stick moved during the test. ':'')+(more||(stuck?stuck+' looks stuck. ':''))+(!hasL&&!hasR?'The test couldn\'t read the sticks. Can you take a look?':worst<=0.05&&!jitter&&!stuck&&!more?'The test found no drift, but something still feels off. Can you take a look?':'Can you fix it?'); txt.setAttribute('href','sms:+18572441258?&body='+encodeURIComponent(dtMsg)); mailA.setAttribute('href','mailto:lamitechrepair@gmail.com?subject='+encodeURIComponent('Drift test results')+'&body='+encodeURIComponent(dtMsg)); }
   }
   function loop(){ cancelAnimationFrame(raf); raf=requestAnimationFrame(frame); }
   function start(){ if(!running){ running=true; t0=performance.now(); loop(); } }
@@ -710,7 +758,7 @@ html.locked{overflow:hidden}
   // "Not your controller? Pick yours" switches the picture and button names
   pickBtns.forEach(function(b){ b.addEventListener('click',function(){
     var f=b.getAttribute('data-lay'); picked=!!getPad()&&!demo;
-    var keep=nBtn; var t=tested; layout(f,false,Math.min(NAMES[f].length,keep)); Object.keys(t).forEach(function(i){ if(lis[i]){ tested[i]=1; lis[i].classList.add('ok'); } }); count();
+    var keep=nBtn; var t=tested; layout(f,false,Math.min(NAMES[f].length,keep)); Object.keys(t).forEach(function(i){ if(lis[i]){ tested[i]=1; lis[i].classList.add('ok'); } }); count(); mark();
   }); });
   layout('ps5');
   if(!('getGamepads' in navigator)) say("This browser can't read controllers. Try an up-to-date Chrome, Edge, Firefox or Safari.",'stop');
